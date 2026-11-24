@@ -8,6 +8,7 @@ venue: "EMNLP 2026 System Demonstrations"
 display_venue: "EMNLP 2026 System Demo"
 paper_card: true
 paper_image: "tracefork-paper-page1.png"
+paperurl: "https://aclanthology.org/2026.emnlp-demos.15.pdf"
 authors: "Yuzhang Zhong and Stephen Xia"
 ---
 

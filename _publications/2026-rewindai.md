@@ -8,6 +8,7 @@ venue: "UIST 2026 Poster Track"
 display_venue: "UIST 2026 Poster"
 paper_card: true
 paper_image: "rewindai-paper-page1.png"
+paperurl: "https://yuzhang-zhong.github.io/files/rewindai-uist-2026.pdf"
 authors: "Yuzhang Zhong, Min Kim, and Rangjiacheng Lu"
 ---
 
