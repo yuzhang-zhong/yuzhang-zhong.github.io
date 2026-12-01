@@ -22,7 +22,6 @@ redirect_from:
   <a href="#news">News</a>
   <a href="#research">Research</a>
   <a href="#projects">Projects</a>
-  <a href="#blog">Blog</a>
   <a href="#beyond-research">Beyond Research</a>
   <a href="#other-ideas">Ideas</a>
 </nav>
@@ -54,16 +53,6 @@ redirect_from:
 
 - <span class="project-name">SNS-Grasp</span> uses semantic information about an object to guide robotic grasp generation. It favors grasps that fit what the person plans to do with the object.
 - <span class="project-name">Flexible Smart Glasses</span> lets wearers decide which sensors the AI uses. The project explores how that choice affects robot control and awareness of bodily signals.
-
-</section>
-
-<section id="blog" class="home-blog" markdown="1">
-
-## Blog
-
-{{ site.data.blog.intro }}
-
-{% include blog-list.html %}
 
 </section>
 

@@ -20,13 +20,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-{% if page.blog or page.url == "/" %}
-<link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-{% endif %}
-{% if page.chinese_url and page.english_url %}
-<link rel="alternate" hreflang="zh-Hans" href="{{ page.chinese_url | absolute_url }}">
-<link rel="alternate" hreflang="en" href="{{ page.english_url | absolute_url }}">
-{% endif %}
 
 <style>
   :root {
@@ -272,7 +265,6 @@
   .page__content #research,
   .page__content #projects,
   .page__content #news,
-  .page__content #blog,
   .page__content #beyond-research,
   .page__content #other-ideas {
     scroll-margin-top: 5.9rem;
