@@ -4,7 +4,7 @@ title: Blog
 permalink: /blog/
 description: "Research reading notes by Yuzhang Zhong on the systems around AI agents."
 ---
-{% assign notes = site.pages | where_exp: "note", "note.blog_part != nil" | sort: "blog_part" %}
+{% assign notes = site.pages | where_exp: "note", "note.blog_part != nil" | where_exp: "note", "note.blog_lang != 'zh-CN'" | sort: "blog_part" %}
 <link rel="stylesheet" href="{{ '/assets/css/research-blog.css' | relative_url }}">
 <main id="main" class="research-blog">
   <header>

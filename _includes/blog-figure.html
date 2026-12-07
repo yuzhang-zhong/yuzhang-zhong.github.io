@@ -1,5 +1,5 @@
 <figure class="blog-figure">
   {% assign figure_url = include.file | prepend: '/images/blog/' | relative_url %}
-  <a href="{{ figure_url }}" aria-label="Open full-size figure: {{ include.caption | escape }}"><img src="{{ figure_url }}" alt="{{ include.caption | escape }}" loading="lazy" decoding="async"></a>
-  <figcaption>{{ include.caption | escape }}{% if include.source %} · <a href="{{ include.source }}">Source</a>{% endif %}{% if include.license_url %} · <a href="{{ include.license_url }}">{{ include.license }}</a>{% endif %}</figcaption>
+  <a href="{{ figure_url }}" aria-label="{% if page.blog_lang == 'zh-CN' %}查看原尺寸图片{% else %}Open full-size figure{% endif %}: {{ include.caption | escape }}"><img src="{{ figure_url }}" alt="{{ include.caption | escape }}" loading="lazy" decoding="async"></a>
+  <figcaption>{{ include.caption | escape }}{% if include.source %} · <a href="{{ include.source }}">{% if page.blog_lang == 'zh-CN' %}来源{% else %}Source{% endif %}</a>{% endif %}{% if include.license_url %} · <a href="{{ include.license_url }}">{{ include.license }}</a>{% endif %}</figcaption>
 </figure>

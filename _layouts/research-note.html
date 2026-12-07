@@ -2,19 +2,39 @@
 layout: default
 ---
 {% assign notes = site.pages | where_exp: "note", "note.blog_part != nil" | sort: "blog_part" %}
+{% if page.blog_lang == "zh-CN" %}
+  {% assign notes = notes | where: "blog_lang", "zh-CN" %}
+  {% assign alternate_url = page.english_url %}
+  {% assign alternate_lang = "en" %}
+  {% assign alternate_label = "English" %}
+{% else %}
+  {% assign notes = notes | where_exp: "note", "note.blog_lang != 'zh-CN'" %}
+  {% assign alternate_url = page.url | append: 'zh/' %}
+  {% assign alternate_lang = "zh-CN" %}
+  {% assign alternate_label = "中文" %}
+{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/research-blog.css' | relative_url }}">
 <main id="main" class="research-blog">
   <article class="research-note">
     <header>
-      <p class="blog-kicker"><a href="{{ '/blog/' | relative_url }}">Blog</a><span aria-hidden="true"> / </span>Agent Harness Notes · Part {{ page.blog_part }}</p>
+      <div class="blog-heading-row">
+        <p class="blog-kicker"><a href="{{ '/blog/' | relative_url }}">Blog</a><span aria-hidden="true"> / </span>Agent Harness Notes · {% if page.blog_lang == "zh-CN" %}第 {{ page.blog_part }} 篇{% else %}Part {{ page.blog_part }}{% endif %}</p>
+        <a class="blog-language-switch" href="{{ alternate_url | relative_url }}" lang="{{ alternate_lang }}" hreflang="{{ alternate_lang }}">{{ alternate_label }}</a>
+      </div>
       <h1>{{ page.title | escape }}</h1>
-      <p class="blog-dek">{{ page.blog_summary | escape }}</p>
-      <p class="blog-meta">Yuzhang Zhong · {{ content | strip_html | number_of_words | plus: 219 | divided_by: 220 }} min read<br>
-      Originally created in Notion: <time datetime="{{ page.original_created }}">{{ page.original_created | date: '%B %-d, %Y' }}</time><br>
-      English edition published: <time datetime="{{ page.english_published }}">{{ page.english_published | date: '%B %-d, %Y' }}</time></p>
+      {% if page.blog_summary %}<p class="blog-dek">{{ page.blog_summary | escape }}</p>{% endif %}
+      {% if page.blog_lang == "zh-CN" %}
+        <p class="blog-meta">Yuzhang Zhong · 中文原版<br>
+        原文创建于：<time datetime="{{ page.original_created }}">{{ page.original_created | date: '%Y 年 %-m 月 %-d 日' }}</time><br>
+        英文版发布于：<time datetime="{{ page.english_published }}">{{ page.english_published | date: '%Y 年 %-m 月 %-d 日' }}</time></p>
+      {% else %}
+        <p class="blog-meta">Yuzhang Zhong · {{ content | strip_html | number_of_words | plus: 219 | divided_by: 220 }} min read<br>
+        Originally created in Notion: <time datetime="{{ page.original_created }}">{{ page.original_created | date: '%B %-d, %Y' }}</time><br>
+        English edition published: <time datetime="{{ page.english_published }}">{{ page.english_published | date: '%B %-d, %Y' }}</time></p>
+      {% endif %}
     </header>
     <div class="research-prose">{{ content }}</div>
-    <nav class="blog-series" aria-label="All parts in Agent Harness Notes">
+    <nav class="blog-series" aria-label="{% if page.blog_lang == 'zh-CN' %}Agent Harness Notes 系列目录{% else %}All parts in Agent Harness Notes{% endif %}">
       <h2>Agent Harness Notes</h2>
       <ol>
       {% for note in notes %}

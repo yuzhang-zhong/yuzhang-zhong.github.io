@@ -3,6 +3,12 @@
 <meta charset="utf-8">
 
 {% include seo.html %}
+{% if page.blog_part %}
+  {% assign en_blog_url = page.english_url | default: page.url %}
+  {% assign zh_blog_url = en_blog_url | append: "zh/" %}
+  <link rel="alternate" hreflang="en" href="{{ en_blog_url | absolute_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ zh_blog_url | absolute_url }}">
+{% endif %}
 
 <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
 
