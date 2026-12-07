@@ -1,7 +1,5 @@
 <figure class="blog-figure">
   {% assign figure_url = include.file | prepend: '/images/blog/' | relative_url %}
-  <a href="{{ figure_url }}" aria-label="Open full-size figure: {{ include.alt | escape }}"><img src="{{ figure_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async"></a>
-  <figcaption>{{ include.caption | escape }}
-    <a href="{{ include.source }}">Source</a>{% unless include.original %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · figure unchanged{% endunless %}
-  </figcaption>
+  <a href="{{ figure_url }}" aria-label="Open full-size figure: {{ include.caption | escape }}"><img src="{{ figure_url }}" alt="{{ include.caption | escape }}" loading="lazy" decoding="async"></a>
+  <figcaption>{{ include.caption | escape }}{% if include.source %} · <a href="{{ include.source }}">Source</a>{% endif %}{% if include.license_url %} · <a href="{{ include.license_url }}">{{ include.license }}</a>{% endif %}</figcaption>
 </figure>

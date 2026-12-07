@@ -17,3 +17,7 @@
 .research-blog .blog-series{margin-top:2.8rem;padding-top:1.15rem;border-top:1px solid rgba(130,130,130,.28);font-size:.85rem}
 .research-blog .blog-series [aria-current]{font-weight:700}
 .research-blog a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.research-blog .research-prose table{display:block;max-width:100%;overflow-x:auto;font-size:.77rem}
+.research-blog .research-prose details{margin:1.2rem 0;padding:.65rem .9rem;border:1px solid rgba(130,130,130,.35);border-radius:.35rem;font-size:.9rem}
+.research-blog .research-prose summary{cursor:pointer;font-weight:700}
+.research-blog .research-prose .MathJax{overflow:auto;max-width:100%}
