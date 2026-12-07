@@ -13,7 +13,7 @@ layout: default
 <main id="main" class="research-blog">
   <article class="research-note">
     <header>
-      <p class="blog-kicker"><a href="{{ '/blog/' | relative_url }}">Blog</a><span aria-hidden="true"> / </span>Agent Harness Notes · {% if page.blog_lang == "zh-CN" %}第 {{ page.blog_part }} 篇{% else %}Part {{ page.blog_part }}{% endif %}</p>
+      <p class="blog-back-link"><a href="{{ '/blog/' | relative_url }}">Blog</a></p>
       <div class="blog-title-row">
         <h1>{{ page.title | escape }}</h1>
         <details class="blog-language-picker">
@@ -34,12 +34,10 @@ layout: default
       </div>
       {% if page.blog_summary %}<p class="blog-dek">{{ page.blog_summary | escape }}</p>{% endif %}
       {% if page.blog_lang == "zh-CN" %}
-        <p class="blog-meta">Yuzhang Zhong · 中文原版<br>
-        原文创建于：<time datetime="{{ page.original_created }}">{{ page.original_created | date: '%Y 年 %-m 月 %-d 日' }}</time><br>
+        <p class="blog-meta">原文创建于：<time datetime="{{ page.original_created }}">{{ page.original_created | date: '%Y 年 %-m 月 %-d 日' }}</time><br>
         英文版发布于：<time datetime="{{ page.english_published }}">{{ page.english_published | date: '%Y 年 %-m 月 %-d 日' }}</time></p>
       {% else %}
-        <p class="blog-meta">Yuzhang Zhong · {{ content | strip_html | number_of_words | plus: 219 | divided_by: 220 }} min read<br>
-        Originally created in Notion: <time datetime="{{ page.original_created }}">{{ page.original_created | date: '%B %-d, %Y' }}</time><br>
+        <p class="blog-meta">Originally created in Notion: <time datetime="{{ page.original_created }}">{{ page.original_created | date: '%B %-d, %Y' }}</time><br>
         English edition published: <time datetime="{{ page.english_published }}">{{ page.english_published | date: '%B %-d, %Y' }}</time></p>
       {% endif %}
     </header>

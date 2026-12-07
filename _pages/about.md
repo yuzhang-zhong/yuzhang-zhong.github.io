@@ -11,7 +11,6 @@ redirect_from:
 ---
 
 <section id="about" class="homepage-welcome" markdown="1">
-<p class="welcome-kicker"><strong>🎆 Welcome to my homepage.</strong></p>
 <p class="welcome-lead">I am a <strong>senior undergraduate student in Computer Science</strong> at the <a href="https://www.um.edu.mo/">University of Macau</a> (Honours College), where I am advised by Dr. <a href="https://fic.um.edu.mo/people/mcosta/">Miguel Gomes da Costa Junior</a> and Prof. <a href="https://ccbs.iaibs.um.edu.mo/professor/prof-christian-montag/">Christian Montag</a>. I expect to graduate in 2027.</p>
 <p>My research focuses on <strong>Human-Agent Interaction</strong>, especially how human experience and expert knowledge can inform reliable agent behavior. I have built tools to compare agent behavior and help people inspect and revise how agents model human decisions. My long-term goal is to develop agents that learn from feedback and apply what they learn across tasks, supporting human-AI collaboration with less repeated guidance.</p>
 <p>I have been fortunate enough to work with Prof. <a href="https://www.stephenxia.com/">Stephen Xia</a> at Northwestern University, Prof. <a href="https://www.cs.cmu.edu/~sherryw/">Sherry Wu</a>'s WInE Lab at Carnegie Mellon University, and Prof. <a href="https://personal.fic.um.edu.mo/llili/">Li Li</a> and Prof. <a href="https://fba.um.edu.mo/zh-hant/faculty/yanlin/">Jacky Yan Lin</a> from the University of Macau.</p>
@@ -48,8 +47,6 @@ redirect_from:
 <section class="project-directions" markdown="1">
 
 ### Embodied Human-Agent Interaction
-
-<p class="research-definition">These projects look at how human intent shapes an agent's actions in physical settings.</p>
 
 - <span class="project-name">SNS-Grasp</span> uses semantic information about an object to guide robotic grasp generation. It favors grasps that fit what the person plans to do with the object.
 - <span class="project-name">Flexible Smart Glasses</span> lets wearers decide which sensors the AI uses. The project explores how that choice affects robot control and awareness of bodily signals.
