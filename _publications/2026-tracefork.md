@@ -9,6 +9,8 @@ display_venue: "EMNLP 2026 System Demo"
 paper_card: true
 paper_image: "tracefork-paper-page1.png"
 paperurl: "https://aclanthology.org/2026.emnlp-demos.15.pdf"
+articleurl: "https://aclanthology.org/2026.emnlp-demos.15/"
+articlelabel: "ACL Anthology"
 authors: "Yuzhang Zhong and Stephen Xia"
 ---
 

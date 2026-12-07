@@ -9,6 +9,8 @@ display_venue: "UIST 2026 Poster"
 paper_card: true
 paper_image: "rewindai-paper-page1.png"
 paperurl: "https://yuzhang-zhong.github.io/files/rewindai-uist-2026.pdf"
+articleurl: "https://dl.acm.org/doi/10.1145/3830397.3841794"
+articlelabel: "ACM Digital Library"
 authors: "Yuzhang Zhong, Min Kim, and Rangjiacheng Lu"
 ---
 
