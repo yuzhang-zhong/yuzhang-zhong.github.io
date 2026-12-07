@@ -2,26 +2,36 @@
 layout: default
 ---
 {% assign notes = site.pages | where_exp: "note", "note.blog_part != nil" | sort: "blog_part" %}
+{% assign english_url = page.english_url | default: page.url %}
+{% assign chinese_url = english_url | append: "zh/" %}
 {% if page.blog_lang == "zh-CN" %}
   {% assign notes = notes | where: "blog_lang", "zh-CN" %}
-  {% assign alternate_url = page.english_url %}
-  {% assign alternate_lang = "en" %}
-  {% assign alternate_label = "English" %}
 {% else %}
   {% assign notes = notes | where_exp: "note", "note.blog_lang != 'zh-CN'" %}
-  {% assign alternate_url = page.url | append: 'zh/' %}
-  {% assign alternate_lang = "zh-CN" %}
-  {% assign alternate_label = "中文" %}
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/research-blog.css' | relative_url }}">
 <main id="main" class="research-blog">
   <article class="research-note">
     <header>
-      <div class="blog-heading-row">
-        <p class="blog-kicker"><a href="{{ '/blog/' | relative_url }}">Blog</a><span aria-hidden="true"> / </span>Agent Harness Notes · {% if page.blog_lang == "zh-CN" %}第 {{ page.blog_part }} 篇{% else %}Part {{ page.blog_part }}{% endif %}</p>
-        <a class="blog-language-switch" href="{{ alternate_url | relative_url }}" lang="{{ alternate_lang }}" hreflang="{{ alternate_lang }}">{{ alternate_label }}</a>
+      <p class="blog-kicker"><a href="{{ '/blog/' | relative_url }}">Blog</a><span aria-hidden="true"> / </span>Agent Harness Notes · {% if page.blog_lang == "zh-CN" %}第 {{ page.blog_part }} 篇{% else %}Part {{ page.blog_part }}{% endif %}</p>
+      <div class="blog-title-row">
+        <h1>{{ page.title | escape }}</h1>
+        <details class="blog-language-picker">
+          <summary class="blog-language-trigger">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+            </svg>
+            <span lang="en">Languages</span>
+            <svg class="blog-language-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+              <path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </summary>
+          <ul class="blog-language-options">
+            <li><a href="{{ english_url | relative_url }}" lang="en" hreflang="en"{% unless page.blog_lang == "zh-CN" %} aria-current="page"{% endunless %}>English{% unless page.blog_lang == "zh-CN" %}<span aria-hidden="true">✓</span>{% endunless %}</a></li>
+            <li><a href="{{ chinese_url | relative_url }}" lang="zh-CN" hreflang="zh-CN"{% if page.blog_lang == "zh-CN" %} aria-current="page"{% endif %}>中文{% if page.blog_lang == "zh-CN" %}<span aria-hidden="true">✓</span>{% endif %}</a></li>
+          </ul>
+        </details>
       </div>
-      <h1>{{ page.title | escape }}</h1>
       {% if page.blog_summary %}<p class="blog-dek">{{ page.blog_summary | escape }}</p>{% endif %}
       {% if page.blog_lang == "zh-CN" %}
         <p class="blog-meta">Yuzhang Zhong · 中文原版<br>

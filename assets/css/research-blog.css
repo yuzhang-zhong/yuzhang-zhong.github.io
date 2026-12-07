@@ -21,9 +21,23 @@
 .research-blog .research-prose details{margin:1.2rem 0;padding:.65rem .9rem;border:1px solid rgba(130,130,130,.35);border-radius:.35rem;font-size:.9rem}
 .research-blog .research-prose summary{cursor:pointer;font-weight:700}
 .research-blog .research-prose .MathJax{overflow:auto;max-width:100%}
-.research-blog .blog-heading-row{display:flex;flex-wrap:wrap;gap:.35rem .75rem;align-items:center;justify-content:space-between}
-.research-blog .blog-language-switch{display:inline-flex;align-items:center;min-height:24px;padding:.1rem .52rem;border:1px solid currentColor;border-radius:.35rem;font-size:.69rem;line-height:1.3;font-weight:600;text-decoration:none;color:inherit}
-.research-blog .blog-language-switch:hover{text-decoration:underline}
+.research-blog .blog-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.35rem 1rem}
+.research-blog .blog-language-picker{position:relative;justify-self:end;margin-top:.46rem}
+.research-blog .blog-language-trigger{display:flex;align-items:center;gap:.36rem;box-sizing:border-box;min-height:44px;padding:.4rem .68rem;border:1px solid #668089;border-radius:.42rem;background:#e9f0f3;color:#1f3942;cursor:pointer;list-style:none;white-space:nowrap;font-size:.82rem;font-weight:650;line-height:1.25}
+.research-blog .blog-language-trigger::-webkit-details-marker{display:none}
+.research-blog .blog-language-trigger::marker{content:""}
+.research-blog .blog-language-trigger:hover,.research-blog .blog-language-picker[open] .blog-language-trigger{background:#dbe9ed}
+.research-blog .blog-language-trigger:focus-visible{outline:2px solid var(--global-text-color,currentColor);outline-offset:3px}
+.research-blog .blog-language-picker[open] .blog-language-chevron{transform:rotate(180deg)}
+.research-blog .blog-language-options{position:absolute;z-index:5;top:calc(100% + .28rem);right:0;min-width:9.6rem;margin:0;padding:.2rem;list-style:none;border:1px solid #668089;border-radius:.42rem;background:var(--global-bg-color,#fff);color:var(--global-text-color,#1f3942);box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.research-blog .blog-language-options li{margin:0;padding:0}
+.research-blog .blog-language-options a{display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:.65rem;padding:.35rem .6rem;border-radius:.24rem;color:inherit;text-decoration:none;font-size:.82rem}
+.research-blog .blog-language-options a:hover,.research-blog .blog-language-options a:focus-visible{background:#e9f0f3;color:#1f3942}
+.research-blog .blog-language-options [aria-current="page"]{font-weight:700}
+@media (max-width:37rem){
+  .research-blog .blog-title-row{grid-template-columns:minmax(0,1fr);gap:.19rem}
+  .research-blog .blog-language-picker{grid-row:1;margin-top:.3rem}
+}
 .research-blog .notion-highlight--orange_bg{background:#ffcf9b;color:#302114}
 .research-blog .notion-highlight--yellow_bg{background:#ffe6a4;color:#302114}
 .research-blog .notion-highlight--orange{color:#b04d10}
