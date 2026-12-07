@@ -1,0 +1,26 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+description: "Research reading notes by Yuzhang Zhong on the systems around AI agents."
+---
+{% assign notes = site.pages | where_exp: "note", "note.blog_part != nil" | sort: "original_created" | reverse %}
+<link rel="stylesheet" href="{{ '/assets/css/research-blog.css' | relative_url }}">
+<main id="main" class="research-blog">
+  <header>
+    <p class="blog-kicker">Yuzhang Zhong / Research notes</p>
+    <h1>Blog</h1>
+    <p class="blog-dek">I started writing these notes to figure out what actually changes when you keep the model and swap out the system around it. This is where I put the papers, figures, and loose ends I want to come back to.</p>
+  </header>
+  <section aria-labelledby="harness-notes">
+    <h2 id="harness-notes">Agent Harness Notes</h2>
+    {% for note in notes %}
+      <article class="blog-entry">
+        <p class="blog-kicker">Part {{ note.blog_part }}</p>
+        <h3><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
+        <p>{{ note.blog_summary | escape }}</p>
+        <p class="blog-meta">Original note: <time datetime="{{ note.original_created }}">{{ note.original_created | date: '%b %-d, %Y' }}</time> · English edition: <time datetime="{{ note.english_published }}">{{ note.english_published | date: '%b %-d, %Y' }}</time></p>
+      </article>
+    {% endfor %}
+  </section>
+</main>

@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{% assign notes = site.pages | where_exp: "note", "note.blog_part != nil" | sort: "blog_part" %}
+<link rel="stylesheet" href="{{ '/assets/css/research-blog.css' | relative_url }}">
+<main id="main" class="research-blog">
+  <article class="research-note">
+    <header>
+      <p class="blog-kicker"><a href="{{ '/blog/' | relative_url }}">Blog</a><span aria-hidden="true"> / </span>Agent Harness Notes · Part {{ page.blog_part }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="blog-dek">{{ page.blog_summary | escape }}</p>
+      <p class="blog-meta">Yuzhang Zhong · {{ content | strip_html | number_of_words | plus: 219 | divided_by: 220 }} min read<br>
+      Originally created in Notion: <time datetime="{{ page.original_created }}">{{ page.original_created | date: '%B %-d, %Y' }}</time><br>
+      English edition published: <time datetime="{{ page.english_published }}">{{ page.english_published | date: '%B %-d, %Y' }}</time></p>
+    </header>
+    <div class="research-prose">{{ content }}</div>
+    <nav class="blog-series" aria-label="All parts in Agent Harness Notes">
+      <h2>Agent Harness Notes</h2>
+      <ol>
+      {% for note in notes %}
+        {% if note.url == page.url %}
+          <li><span aria-current="page">{{ note.title | escape }}</span></li>
+        {% else %}
+          <li><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></li>
+        {% endif %}
+      {% endfor %}
+      </ol>
+    </nav>
+  </article>
+</main>
