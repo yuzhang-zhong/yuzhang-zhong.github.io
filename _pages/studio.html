@@ -28,13 +28,19 @@ permalink: /studio/
   #studio .studio-skill strong, #studio .studio-skill small { display: block; }
   #studio .studio-skill strong { font-size: 0.9rem; line-height: 1.25; }
   #studio .studio-skill small { color: var(--body); font-size: 0.75rem; margin-top: 0.25rem; line-height: 1.4; }
-  #studio .studio-arrow { color: var(--chip); line-height: 1; font-size: 1.05rem; }
+  #studio .studio-arrow { color: var(--chip); line-height: 1; width: 0.85rem; height: 0.85rem; margin-top: 0.09rem; }
   #studio .studio-reel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.7rem, 2vw, 1.2rem); }
   #studio .studio-film { overflow: hidden; min-width: 0; border: 1px solid var(--line); border-radius: clamp(0.55rem, 1.3vw, 0.95rem); background: #211b29; }
-  #studio .studio-film-header { padding: 0.72rem 0.72rem 0.64rem; min-height: 3.75rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.35rem; }
+  #studio .studio-film-header { padding: 0.72rem 0.72rem 0.64rem; height: 4.05rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.35rem; }
   #studio .studio-film h3 { color: var(--paper); margin: 0; font-size: clamp(0.95rem, 1.8vw, 1.25rem); line-height: 1.25; }
   #studio .studio-film h3 span { display: block; font-size: 0.75em; color: var(--body); margin-top: 0.18rem; font-weight: 500; }
   #studio .studio-time { color: var(--lime); font: 650 0.78rem/1.25 ui-monospace, monospace; }
+  #studio .studio-player { position: relative; }
+  #studio .studio-play { position: absolute; z-index: 1; top: 49%; left: 50%; transform: translate(-50%, -50%); width: clamp(2.7rem, 6vw, 3.6rem); aspect-ratio: 1; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 2px solid rgba(255,255,255,0.85); background: rgba(18,14,26,0.87); color: #fff; cursor: pointer; box-shadow: 0 0.3rem 1.1rem #100d18a0; }
+  #studio .studio-play:hover, #studio .studio-play:focus-visible { background: #c8f28a; color: #15111d; border-color: #c8f28a; }
+  #studio .studio-play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  #studio .studio-play[hidden] { display: none; }
+  #studio .studio-play svg { width: 42%; height: 42%; margin-left: 0.12rem; }
   #studio video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; display: block; background: #0d0b11; }
   #studio .studio-film p { color: var(--body); font-size: 0.86rem; line-height: 1.42; margin: 0; padding: 0.74rem; }
   #studio .studio-film a { color: var(--lime); }
@@ -44,7 +50,7 @@ permalink: /studio/
   }
   @media (max-width: 490px) {
     #studio .studio-skills { grid-template-columns: minmax(0, 1fr); }
-    #studio .studio-film-header { min-height: 3.6rem; padding-inline: 0.55rem; }
+    #studio .studio-film-header { height: 4.02rem; padding-inline: 0.55rem; }
     #studio .studio-film p { padding-inline: 0.55rem; }
   }
   @media (max-width: 350px) {
@@ -69,10 +75,15 @@ permalink: /studio/
               <h3 id="head-swap-title">Head Swap</h3>
               <span class="studio-time" aria-label="2 minutes, 7 seconds">2:07</span>
             </header>
-            <video controls playsinline preload="none" width="540" height="960" poster="{{ '/assets/studio/head-swap.jpg' | relative_url }}" aria-labelledby="head-swap-title">
-              <source src="{{ '/assets/studio/head-swap.mp4' | relative_url }}" type="video/mp4">
-              <a href="{{ '/assets/studio/head-swap.mp4' | relative_url }}">Watch Head Swap</a>
-            </video>
+            <div class="studio-player">
+              <video id="head-swap-video" controls playsinline preload="none" width="540" height="960" poster="{{ '/assets/studio/head-swap.jpg' | relative_url }}" aria-labelledby="head-swap-title">
+                <source src="{{ '/assets/studio/head-swap.mp4' | relative_url }}" type="video/mp4">
+                <a href="{{ '/assets/studio/head-swap.mp4' | relative_url }}">Watch Head Swap</a>
+              </video>
+              <button type="button" class="studio-play" aria-label="Play Head Swap" aria-controls="head-swap-video" hidden>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5 21 12 6 20.5Z"/></svg>
+              </button>
+            </div>
             <p>A brickfilm about a weekend that needs a different head.</p>
           </article>
           <article class="studio-film" id="grandma-rules" aria-labelledby="grandma-rules-title">
@@ -80,10 +91,15 @@ permalink: /studio/
               <h3 id="grandma-rules-title">Grandma Rules <span lang="zh-Hans">奶奶家守则</span></h3>
               <span class="studio-time" aria-label="2 minutes">2:00</span>
             </header>
-            <video controls playsinline preload="none" width="540" height="960" poster="{{ '/assets/studio/grandma-rules.jpg' | relative_url }}" aria-labelledby="grandma-rules-title">
-              <source src="{{ '/assets/studio/grandma-rules.mp4' | relative_url }}" type="video/mp4">
-              <a href="{{ '/assets/studio/grandma-rules.mp4' | relative_url }}">Watch Grandma Rules</a>
-            </video>
+            <div class="studio-player">
+              <video id="grandma-rules-video" controls playsinline preload="none" width="540" height="960" poster="{{ '/assets/studio/grandma-rules.jpg' | relative_url }}" aria-labelledby="grandma-rules-title">
+                <source src="{{ '/assets/studio/grandma-rules.mp4' | relative_url }}" type="video/mp4">
+                <a href="{{ '/assets/studio/grandma-rules.mp4' | relative_url }}">Watch Grandma Rules</a>
+              </video>
+              <button type="button" class="studio-play" aria-label="Play Grandma Rules" aria-controls="grandma-rules-video" hidden>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5 21 12 6 20.5Z"/></svg>
+              </button>
+            </div>
             <p>A visit to Grandma’s house comes with a list of rules.</p>
           </article>
         </div>
@@ -93,16 +109,36 @@ permalink: /studio/
         <h2 class="studio-section-title" id="studio-kit-title">Video skills</h2>
         <ul class="studio-skills">
           <li><a class="studio-skill studio-skill--lego" href="https://github.com/yuzhang-zhong/lego-style-video">
-            <span class="studio-icon" aria-hidden="true">▦</span><span><strong>LEGO Style Video</strong><small>Stop-motion brickfilms, from story beats to animatics.</small></span><span class="studio-arrow" aria-hidden="true">↗</span>
+            <span class="studio-icon" aria-hidden="true">▦</span><span><strong>LEGO Style Video</strong><small>Stop-motion brickfilms, from story beats to animatics.</small></span><svg class="studio-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg>
           </a></li>
           <li><a class="studio-skill studio-skill--minecraft" href="https://github.com/yuzhang-zhong/minecraft-style-video">
-            <span class="studio-icon" aria-hidden="true">▧</span><span><strong>Minecraft Style Video</strong><small>Voxel worlds, pixel props, and vertical storyboards.</small></span><span class="studio-arrow" aria-hidden="true">↗</span>
+            <span class="studio-icon" aria-hidden="true">▧</span><span><strong>Minecraft Style Video</strong><small>Voxel worlds, pixel props, and vertical storyboards.</small></span><svg class="studio-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg>
           </a></li>
           <li><a class="studio-skill" href="https://github.com/yuzhang-zhong/roblox-style-video">
-            <span class="studio-icon" aria-hidden="true">◇</span><span><strong>Roblox Style Video</strong><small>Blocky characters, storyboards, and local 3D previews.</small></span><span class="studio-arrow" aria-hidden="true">↗</span>
+            <span class="studio-icon" aria-hidden="true">◇</span><span><strong>Roblox Style Video</strong><small>Blocky characters, storyboards, and local 3D previews.</small></span><svg class="studio-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg>
           </a></li>
         </ul>
       </section>
     </div>
   </div>
 </main>
+<script>
+  (() => {
+    const players = Array.from(document.querySelectorAll("#studio .studio-player"));
+    players.forEach((player) => {
+      const video = player.querySelector("video");
+      const button = player.querySelector("button");
+      button.hidden = false;
+      button.addEventListener("click", () => video.play().catch(() => { button.hidden = false; }));
+      video.addEventListener("playing", () => {
+        players.forEach((other) => {
+          if (other !== player) other.querySelector("video").pause();
+        });
+        if (document.activeElement === button) video.focus();
+        button.hidden = true;
+      });
+      video.addEventListener("pause", () => { button.hidden = false; });
+      video.addEventListener("ended", () => { button.hidden = false; });
+    });
+  })();
+</script>
