@@ -23,8 +23,8 @@ permalink: /studio/
   #studio .studio-skill:hover, #studio .studio-skill:focus-visible { border-color: var(--lime); box-shadow: 0 0.3rem 1rem rgba(7, 5, 12, 0.36); }
   #studio .studio-skill:focus-visible, #studio video:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
   #studio .studio-skill img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; background: #fff; }
-  #studio .studio-repo-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.36rem 0.72rem; padding: 0.56rem 0.7rem; }
-  #studio .studio-repo-caption strong { color: var(--paper); font-size: 0.83rem; line-height: 1.3; }
+  #studio .studio-repo-caption { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: 0.45rem; padding: 0.56rem 0.62rem; }
+  #studio .studio-repo-caption strong { min-width: 0; color: var(--paper); font-size: 0.83rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #studio .studio-repo-cta { display: inline-flex; align-items: center; gap: 0.22rem; padding: 0.19rem 0.38rem; border: 1px solid #645476; border-radius: 0.36rem; color: var(--lime); background: #231c2b; white-space: nowrap; font-size: 0.72rem; font-weight: 650; line-height: 1.25; }
   #studio .studio-skill:hover .studio-repo-cta { text-decoration: underline; text-underline-offset: 0.16em; }
   #studio .studio-repo-cta svg { width: 0.68rem; height: 0.68rem; }
@@ -49,18 +49,16 @@ permalink: /studio/
   #studio .studio-film a { color: var(--lime); }
   @media (max-width: 1060px) {
     #studio .studio-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "films" "kit"; }
-    #studio .studio-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #studio .studio-skills { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
   }
   @media (max-width: 680px) {
     #studio .studio-reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #studio .studio-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #studio .studio-film--next { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: center; }
     #studio .studio-film--next .studio-film-header { grid-area: 1 / 1; height: auto; min-height: 0; background: none; flex-wrap: wrap; align-items: center; }
     #studio .studio-film--next .studio-teaser-still { grid-area: 1 / 2 / 3 / 3; aspect-ratio: 4 / 3; object-position: 50% 44%; }
     #studio .studio-film--next p { grid-area: 2 / 1; align-self: start; padding-top: 0; }
   }
   @media (max-width: 490px) {
-    #studio .studio-skills { grid-template-columns: minmax(0, 1fr); }
     #studio .studio-film-header { height: 4.25rem; padding-inline: 0.5rem; }
     #studio .studio-film h3 { font-size: 0.9rem; }
     #studio .studio-time { font-size: 0.7rem; padding-inline: 0.34rem; }
@@ -131,29 +129,29 @@ permalink: /studio/
         <!-- Original repository sharing images from each public repository's og:image. -->
         <ul class="studio-skills">
           <li>
-            <a class="studio-skill" href="https://github.com/yuzhang-zhong/roblox-style-video" aria-label="View Roblox Style Video on GitHub">
+            <a class="studio-skill" href="https://github.com/yuzhang-zhong/roblox-style-video" aria-label="Roblox Style Video on GitHub">
               <img src="{{ '/assets/studio/cards/roblox-style-video.png' | relative_url }}" width="1200" height="600" alt="" loading="lazy" decoding="async">
               <span class="studio-repo-caption">
                 <strong>Roblox Style Video</strong>
-                <span class="studio-repo-cta">View on GitHub <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg></span>
+                <span class="studio-repo-cta">GitHub <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg></span>
               </span>
             </a>
           </li>
           <li>
-            <a class="studio-skill" href="https://github.com/yuzhang-zhong/minecraft-style-video" aria-label="View Minecraft Style Video on GitHub">
+            <a class="studio-skill" href="https://github.com/yuzhang-zhong/minecraft-style-video" aria-label="Minecraft Style Video on GitHub">
               <img src="{{ '/assets/studio/cards/minecraft-style-video.png' | relative_url }}" width="1200" height="600" alt="" loading="lazy" decoding="async">
               <span class="studio-repo-caption">
                 <strong>Minecraft Style Video</strong>
-                <span class="studio-repo-cta">View on GitHub <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg></span>
+                <span class="studio-repo-cta">GitHub <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg></span>
               </span>
             </a>
           </li>
           <li>
-            <a class="studio-skill" href="https://github.com/yuzhang-zhong/lego-style-video" aria-label="View LEGO Style Video on GitHub">
+            <a class="studio-skill" href="https://github.com/yuzhang-zhong/lego-style-video" aria-label="LEGO Style Video on GitHub">
               <img src="{{ '/assets/studio/cards/lego-style-video.png' | relative_url }}" width="1200" height="600" alt="" loading="lazy" decoding="async">
               <span class="studio-repo-caption">
                 <strong>LEGO Style Video</strong>
-                <span class="studio-repo-cta">View on GitHub <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg></span>
+                <span class="studio-repo-cta">GitHub <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg></span>
               </span>
             </a>
           </li>
