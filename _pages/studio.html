@@ -12,7 +12,7 @@ permalink: /studio/
   #studio h1 { font-size: clamp(3.25rem, 9.2vw, 6.5rem); line-height: 0.92; letter-spacing: -0.08em; margin: 0; color: var(--paper); }
   #studio h1::after { content: "."; color: var(--lime); }
   #studio .studio-lead { color: var(--body); max-width: 23rem; margin: 0 0 0.12rem; line-height: 1.45; font-size: clamp(0.95rem, 1.55vw, 1.2rem); }
-  #studio .studio-grid { display: grid; grid-template-columns: minmax(248px, 1fr) minmax(0, 1.9fr); grid-template-areas: "kit films"; gap: clamp(1.2rem, 4.4vw, 3.2rem); margin-top: clamp(1.3rem, 3vw, 2rem); }
+  #studio .studio-grid { display: grid; grid-template-columns: minmax(244px, 0.85fr) minmax(0, 2.23fr); grid-template-areas: "kit films"; gap: clamp(1.3rem, 3.2vw, 2.45rem); margin-top: clamp(1.3rem, 3vw, 2rem); }
   #studio .studio-kit { grid-area: kit; min-width: 0; }
   #studio .studio-screenings { grid-area: films; min-width: 0; }
   #studio .studio-section-title { margin: 0 0 0.75rem; font-size: clamp(1.12rem, 2.5vw, 1.48rem); line-height: 1.25; color: var(--paper); }
@@ -28,12 +28,16 @@ permalink: /studio/
   #studio .studio-repo-cta { display: inline-flex; align-items: center; gap: 0.22rem; padding: 0.19rem 0.38rem; border: 1px solid #645476; border-radius: 0.36rem; color: var(--lime); background: #231c2b; white-space: nowrap; font-size: 0.72rem; font-weight: 650; line-height: 1.25; }
   #studio .studio-skill:hover .studio-repo-cta { text-decoration: underline; text-underline-offset: 0.16em; }
   #studio .studio-repo-cta svg { width: 0.68rem; height: 0.68rem; }
-  #studio .studio-reel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.7rem, 2vw, 1.2rem); }
+  #studio .studio-reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.55rem, 1.55vw, 1.02rem); }
   #studio .studio-film { overflow: hidden; min-width: 0; border: 1px solid var(--line); border-radius: clamp(0.55rem, 1.3vw, 0.95rem); background: #211b29; }
-  #studio .studio-film-header { padding: 0.72rem 0.72rem 0.64rem; height: 4.05rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.35rem; }
-  #studio .studio-film h3 { color: var(--paper); margin: 0; font-size: clamp(0.95rem, 1.8vw, 1.25rem); line-height: 1.25; }
+  #studio .studio-film-header { padding: 0.72rem 0.72rem 0.64rem; height: 3.86rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.35rem; }
+  #studio .studio-film h3 { color: var(--paper); margin: 0; font-size: clamp(0.97rem, 1.48vw, 1.14rem); line-height: 1.25; }
   #studio .studio-film h3 span { display: block; font-size: 0.75em; color: var(--body); margin-top: 0.18rem; font-weight: 500; }
-  #studio .studio-time { color: var(--lime); font: 650 0.78rem/1.25 ui-monospace, monospace; }
+  #studio .studio-time { flex: 0 0 auto; padding: 0.22rem 0.4rem; border-radius: 999px; background: #382c43; color: #f0e6f7; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.74rem; font-weight: 625; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: 0.005em; }
+  #studio .studio-film--next { border-color: #654654; background: #2a1d2a; }
+  #studio .studio-film--next .studio-film-header { background: linear-gradient(105deg, #382437, #2a1d2a); }
+  #studio .studio-next-badge { color: #ffd4aa; background: #593748; }
+  #studio .studio-teaser-still { width: 100%; height: auto; display: block; aspect-ratio: 9 / 16; object-fit: cover; object-position: center; background: #261520; }
   #studio .studio-player { position: relative; }
   #studio .studio-play { position: absolute; z-index: 1; top: 49%; left: 50%; transform: translate(-50%, -50%); width: clamp(2.7rem, 6vw, 3.6rem); aspect-ratio: 1; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 2px solid rgba(255,255,255,0.85); background: rgba(18,14,26,0.87); color: #fff; cursor: pointer; box-shadow: 0 0.3rem 1.1rem #100d18a0; }
   #studio .studio-play:hover, #studio .studio-play:focus-visible { background: #c8f28a; color: #15111d; border-color: #c8f28a; }
@@ -43,17 +47,27 @@ permalink: /studio/
   #studio video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; display: block; background: #0d0b11; }
   #studio .studio-film p { color: var(--body); font-size: 0.86rem; line-height: 1.42; margin: 0; padding: 0.74rem; }
   #studio .studio-film a { color: var(--lime); }
-  @media (max-width: 770px) {
+  @media (max-width: 1060px) {
     #studio .studio-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "films" "kit"; }
+    #studio .studio-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    #studio .studio-reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #studio .studio-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #studio .studio-film--next { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: center; }
+    #studio .studio-film--next .studio-film-header { grid-area: 1 / 1; height: auto; min-height: 0; background: none; flex-wrap: wrap; align-items: center; }
+    #studio .studio-film--next .studio-teaser-still { grid-area: 1 / 2 / 3 / 3; aspect-ratio: 4 / 3; object-position: 50% 44%; }
+    #studio .studio-film--next p { grid-area: 2 / 1; align-self: start; padding-top: 0; }
   }
   @media (max-width: 490px) {
     #studio .studio-skills { grid-template-columns: minmax(0, 1fr); }
-    #studio .studio-film-header { height: 4.02rem; padding-inline: 0.55rem; }
+    #studio .studio-film-header { height: 4.25rem; padding-inline: 0.5rem; }
+    #studio .studio-film h3 { font-size: 0.9rem; }
+    #studio .studio-time { font-size: 0.7rem; padding-inline: 0.34rem; }
     #studio .studio-film p { padding-inline: 0.55rem; }
   }
-  @media (max-width: 350px) {
-    #studio .studio-reel { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 360px) {
+    #studio .studio-film:not(.studio-film--next) .studio-film-header { flex-wrap: wrap; align-content: flex-start; height: 4.65rem; }
   }
   @media (prefers-reduced-motion: reduce) { #studio .studio-skill { transition: none; } }
 </style>
@@ -72,7 +86,7 @@ permalink: /studio/
           <article class="studio-film" id="head-swap" aria-labelledby="head-swap-title">
             <header class="studio-film-header">
               <h3 id="head-swap-title">Head Swap</h3>
-              <span class="studio-time" aria-label="2 minutes, 7 seconds">2:07</span>
+              <time class="studio-time" datetime="PT2M7S" aria-label="2 minutes, 7 seconds">2:07</time>
             </header>
             <div class="studio-player">
               <video id="head-swap-video" controls playsinline preload="none" width="540" height="960" poster="{{ '/assets/studio/head-swap.jpg' | relative_url }}" aria-labelledby="head-swap-title">
@@ -88,7 +102,7 @@ permalink: /studio/
           <article class="studio-film" id="grandma-rules" aria-labelledby="grandma-rules-title">
             <header class="studio-film-header">
               <h3 id="grandma-rules-title">Grandma Rules <span lang="zh-Hans">奶奶家守则</span></h3>
-              <span class="studio-time" aria-label="2 minutes">2:00</span>
+              <time class="studio-time" datetime="PT2M" aria-label="2 minutes">2:00</time>
             </header>
             <div class="studio-player">
               <video id="grandma-rules-video" controls playsinline preload="none" width="540" height="960" poster="{{ '/assets/studio/grandma-rules.jpg' | relative_url }}" aria-labelledby="grandma-rules-title">
@@ -101,6 +115,14 @@ permalink: /studio/
             </div>
             <p>A visit to Grandma’s house comes with a list of rules.</p>
           </article>
+          <article class="studio-film studio-film--next" aria-labelledby="studio-next-title">
+            <header class="studio-film-header">
+              <h3 id="studio-next-title">To be continued</h3>
+              <span class="studio-time studio-next-badge">Next</span>
+            </header>
+            <img class="studio-teaser-still" src="{{ '/assets/studio/director-teaser.webp' | relative_url }}" width="760" height="1350" alt="A LEGO-style minifigure films a scene with a vintage movie camera on a miniature set." decoding="async">
+            <p>Back on set soon.</p>
+          </article>
         </div>
       </section>
 
@@ -109,10 +131,10 @@ permalink: /studio/
         <!-- Original repository sharing images from each public repository's og:image. -->
         <ul class="studio-skills">
           <li>
-            <a class="studio-skill" href="https://github.com/yuzhang-zhong/lego-style-video" aria-label="View LEGO Style Video on GitHub">
-              <img src="{{ '/assets/studio/cards/lego-style-video.png' | relative_url }}" width="1200" height="600" alt="" loading="lazy" decoding="async">
+            <a class="studio-skill" href="https://github.com/yuzhang-zhong/roblox-style-video" aria-label="View Roblox Style Video on GitHub">
+              <img src="{{ '/assets/studio/cards/roblox-style-video.png' | relative_url }}" width="1200" height="600" alt="" loading="lazy" decoding="async">
               <span class="studio-repo-caption">
-                <strong>LEGO Style Video</strong>
+                <strong>Roblox Style Video</strong>
                 <span class="studio-repo-cta">View on GitHub <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg></span>
               </span>
             </a>
@@ -127,10 +149,10 @@ permalink: /studio/
             </a>
           </li>
           <li>
-            <a class="studio-skill" href="https://github.com/yuzhang-zhong/roblox-style-video" aria-label="View Roblox Style Video on GitHub">
-              <img src="{{ '/assets/studio/cards/roblox-style-video.png' | relative_url }}" width="1200" height="600" alt="" loading="lazy" decoding="async">
+            <a class="studio-skill" href="https://github.com/yuzhang-zhong/lego-style-video" aria-label="View LEGO Style Video on GitHub">
+              <img src="{{ '/assets/studio/cards/lego-style-video.png' | relative_url }}" width="1200" height="600" alt="" loading="lazy" decoding="async">
               <span class="studio-repo-caption">
-                <strong>Roblox Style Video</strong>
+                <strong>LEGO Style Video</strong>
                 <span class="studio-repo-cta">View on GitHub <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg></span>
               </span>
             </a>
