@@ -1,0 +1,40 @@
+---
+layout: default
+title: "Studio"
+description: "Short films by Yuzhang Zhong."
+permalink: /studio/
+---
+
+<style>
+  #main.studio-page { max-width: 784px; margin-inline: auto; }
+  .studio-films { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 244px), 1fr)); gap: clamp(1.5rem, 5vw, 3rem); max-width: 720px; margin: 1.7rem 0 2rem; }
+  .studio-film { min-width: 0; max-width: 326px; }
+  .studio-film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; background: #171719; border-radius: 12px; }
+  .studio-film h2 { margin: 0.8em 0 0.25em; padding: 0; border: 0; font-size: 1.15em; line-height: 1.3; }
+  .studio-film p { margin: 0 0 0.4em; line-height: 1.5; }
+  .studio-lead { margin-top: 0.4em; }
+</style>
+
+<main id="main" class="studio-page">
+<h1 class="page__title">Studio</h1>
+<p class="studio-lead">Short films I make in brick and voxel worlds.</p>
+
+<div class="studio-films" aria-label="Short films">
+  <article class="studio-film" id="head-swap" aria-labelledby="head-swap-title">
+    <video controls playsinline preload="none" width="540" height="960" poster="{{ '/assets/studio/head-swap.jpg' | relative_url }}" aria-labelledby="head-swap-title">
+      <source src="{{ '/assets/studio/head-swap.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/assets/studio/head-swap.mp4' | relative_url }}">Watch Head Swap</a>
+    </video>
+    <h2 id="head-swap-title">Head Swap</h2>
+    <p>A brickfilm about a weekend that needs a different head. <span aria-label="2 minutes, 7 seconds">2:07</span></p>
+  </article>
+  <article class="studio-film" id="grandma-rules" aria-labelledby="grandma-rules-title">
+    <video controls playsinline preload="none" width="540" height="960" poster="{{ '/assets/studio/grandma-rules.jpg' | relative_url }}" aria-labelledby="grandma-rules-title">
+      <source src="{{ '/assets/studio/grandma-rules.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/assets/studio/grandma-rules.mp4' | relative_url }}">Watch Grandma Rules</a>
+    </video>
+    <h2 id="grandma-rules-title">Grandma Rules <span lang="zh-Hans">奶奶家守则</span></h2>
+    <p>A visit to Grandma’s house comes with a list of rules. <span aria-label="2 minutes">2:00</span></p>
+  </article>
+</div>
+</main>
