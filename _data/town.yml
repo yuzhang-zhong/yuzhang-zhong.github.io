@@ -12,6 +12,9 @@
 #     poster: /assets/studio/town/xxx.jpg    # 540x960 still or cover (required)
 #     watch_url: https://...                 # full cut elsewhere (optional)
 #     status: out                            # out | preview | soon
+#     house: computer                        # building style: computer | tv | banknote | recorder (optional;
+#                                            #   leave out for a plain cottage or shop)
+#     rumor: "..."                           # one line townsfolk say about this film (optional)
 #
 # Compress a finished cut with:
 #   ffmpeg -i in.mp4 -vf scale=540:960 -c:v libx264 -preset slow -crf 26 \
@@ -25,6 +28,8 @@ open_source:
     video: /assets/studio/town/strata.mp4
     poster: /assets/studio/town/strata.jpg
     status: out
+    house: computer
+    rumor: "Someone opened the computer house. 24,000 tiny workers inside, and only ten were working."
 
   - title: "Every TV Has Eyeballs"
     subject: "CleanYourTV"
@@ -34,6 +39,8 @@ open_source:
     video_label: "Opening"
     poster: /assets/studio/town/cleanyourtv.jpg
     status: preview
+    house: tv
+    rumor: "Careful. Every TV in this town has eyes. You watch it, it watches you."
 
 business:
   - title: "The Five-Dollar First Order"
@@ -41,9 +48,29 @@ business:
     duration: "2:37"
     poster: /assets/studio/town/heygen.jpg
     status: soon
+    house: banknote
+    rumor: "The guy in the navy hoodie says his very first order was five dollars."
 
   - title: "Selling the Notes, Not the Recorder"
     subject: "Plaud"
     duration: "2:41"
     poster: /assets/studio/town/plaud.jpg
     status: soon
+    house: recorder
+    rumor: "Same little recorder, three times the price. People still line up for it."
+
+# The "?" house: what visitors read when they open it.
+collab:
+  title: "Want your project in town?"
+  intro: "I turn open-source projects and products into short story films in this blocky little town."
+  ways:
+    - name: "Your episode"
+      text: "A one to two minute story film about your project, with English narration and Chinese and English subtitles."
+    - name: "Your house"
+      text: "Every episode gets its own building here, drawn in the style of its film."
+    - name: "Your audience"
+      text: "The episode goes out on RedNote as part of the In This Town series."
+  steps:
+    - "Send me your repo or site."
+    - "We pick the story together."
+    - "I make the film and post it."
