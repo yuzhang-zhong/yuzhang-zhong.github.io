@@ -1,0 +1,223 @@
+---
+layout: default
+title: "Open Source in This Town"
+description: "Blocky short films that turn open-source projects and companies into a town with one strange rule. By Yuzhang Zhong."
+permalink: /studio/open-source-in-this-town/
+---
+
+{% assign town = site.data.town %}
+{% assign author = site.author %}
+
+<style>
+  #town { --paper: #f8f5ff; --body: #cbc4d7; --lime: #c8f28a; --line: #3a3447; --brick: #ffcf3f; --brick-dark: #c98f12; --sky: #7cc4ff; max-width: 1280px; padding: 0 clamp(0.55rem, 2.5vw, 1.5rem); margin: clamp(0.65rem, 2vw, 1.5rem) auto 3rem; }
+  #town .studio-shell { isolation: isolate; overflow: hidden; color: var(--paper); background: radial-gradient(ellipse at 85% 0, #35234f, transparent 55%), #15111d; border: 1px solid #352a43; border-radius: clamp(0.8rem, 2vw, 1.5rem); padding: clamp(0.9rem, 3.8vw, 2.8rem); }
+
+  /* Tabs shared with /studio/ */
+  #town .studio-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 clamp(0.9rem, 2.4vw, 1.5rem); }
+  #town .studio-tab { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.34rem 0.75rem; border: 1px solid #4a3d58; border-radius: 999px; color: var(--body); background: #1d1726; font-size: 0.82rem; font-weight: 650; line-height: 1.2; text-decoration: none; transition: border-color 160ms ease, color 160ms ease; }
+  #town .studio-tab:hover, #town .studio-tab:focus-visible { color: var(--paper); border-color: var(--lime); }
+  #town .studio-tab[aria-current="page"] { color: #15111d; background: var(--lime); border-color: var(--lime); }
+  #town .studio-tab-block { width: 0.62rem; height: 0.62rem; border-radius: 0.14rem; background: var(--brick); box-shadow: inset 0 -2px 0 var(--brick-dark); }
+
+  /* Header with a blocky skyline */
+  #town .town-hero { position: relative; padding: 0.2rem 0 0; }
+  #town .town-eyebrow { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0 0 0.7rem; color: var(--lime); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  #town h1 { margin: 0; max-width: 11ch; color: var(--paper); font-size: clamp(2.6rem, 8vw, 5.6rem); line-height: 0.92; letter-spacing: -0.06em; }
+  #town h1 span { color: var(--brick); }
+  #town .town-lead { max-width: 36rem; margin: 1rem 0 0; color: var(--body); font-size: clamp(0.98rem, 1.6vw, 1.18rem); line-height: 1.5; }
+  #town .town-lead-zh { display: block; margin-top: 0.35rem; font-size: 0.92em; color: #a99fb8; }
+  #town .town-skyline { display: flex; align-items: flex-end; gap: clamp(0.25rem, 1vw, 0.6rem); height: clamp(4.2rem, 10vw, 6.6rem); margin: clamp(1.2rem, 3vw, 2rem) calc(-1 * clamp(0.9rem, 3.8vw, 2.8rem)) 0; padding: 0 clamp(0.9rem, 3.8vw, 2.8rem); border-bottom: 0.6rem solid #2b2433; box-shadow: 0 0.6rem 0 #1f1a26; }
+  #town .town-skyline i { position: relative; flex: 1 1 0; min-width: 0; border-radius: 0.25rem 0.25rem 0 0; background: var(--c); box-shadow: inset 0 -0.35rem 0 rgba(0,0,0,0.18); }
+  #town .town-skyline i::before { content: ""; position: absolute; top: -0.32rem; left: 22%; width: 18%; height: 0.32rem; border-radius: 0.15rem 0.15rem 0 0; background: var(--c); box-shadow: calc(var(--w, 2.2) * 1rem) 0 0 var(--c); }
+  #town .town-skyline i::after { content: ""; position: absolute; inset: 28% 22% auto; height: 22%; border-radius: 0.12rem; background: rgba(255,255,255,0.32); }
+
+  /* Sections */
+  #town .town-section { margin-top: clamp(1.8rem, 4vw, 2.8rem); }
+  #town .town-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; margin-bottom: 0.9rem; }
+  #town .studio-section-title { margin: 0; font-size: clamp(1.12rem, 2.5vw, 1.48rem); line-height: 1.25; color: var(--paper); }
+  #town .studio-section-title::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; background: var(--brick); border-radius: 0.12em; box-shadow: inset 0 -0.12em 0 var(--brick-dark); margin-right: 0.55em; vertical-align: 0.1em; }
+  #town .town-section-note { margin: 0; color: var(--body); font-size: 0.88rem; }
+
+  #town .town-reel { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: clamp(0.6rem, 1.6vw, 1.05rem); }
+  #town .town-ep { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: clamp(0.55rem, 1.3vw, 0.95rem); background: #211b29; }
+  #town .town-ep-head { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.6rem 0.72rem; background: #2a2133; border-bottom: 3px solid #1a1520; }
+  #town .town-no { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--brick); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  #town .town-no::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--brick); box-shadow: 0.75rem 0 0 var(--brick); margin-right: 0.75rem; }
+  #town .town-badge { flex: 0 0 auto; padding: 0.22rem 0.45rem; border-radius: 999px; background: #382c43; color: #f0e6f7; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.72rem; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  #town .town-badge--soon { color: #ffd4aa; background: #593748; }
+  #town .town-badge--preview { color: #15111d; background: var(--lime); }
+  #town .studio-player { position: relative; }
+  #town video, #town .town-poster { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #0d0b11; }
+  #town video { object-fit: contain; }
+  #town .town-poster-wrap { position: relative; }
+  #town .town-poster-wrap::after { content: attr(data-label); position: absolute; left: 50%; bottom: 0.9rem; transform: translateX(-50%); padding: 0.38rem 0.7rem; border-radius: 0.4rem; background: rgba(18,14,26,0.88); color: #ffd4aa; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+  #town .studio-play { position: absolute; z-index: 1; top: 49%; left: 50%; transform: translate(-50%, -50%); width: clamp(2.7rem, 6vw, 3.6rem); aspect-ratio: 1; padding: 0; border-radius: 0.6rem; display: grid; place-items: center; border: 2px solid rgba(255,255,255,0.85); background: rgba(18,14,26,0.87); color: #fff; cursor: pointer; box-shadow: 0 0.3rem 0 #0b090f; }
+  #town .studio-play:hover, #town .studio-play:focus-visible { background: var(--lime); color: #15111d; border-color: var(--lime); }
+  #town .studio-play[hidden] { display: none; }
+  #town .studio-play svg { width: 42%; height: 42%; margin-left: 0.12rem; }
+  #town .town-ep-body { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; padding: 0.75rem 0.78rem 0.85rem; }
+  #town .town-ep h3 { margin: 0; color: var(--paper); font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.25; }
+  #town .town-ep h3 span { display: block; margin-top: 0.15rem; color: var(--body); font-size: 0.78em; font-weight: 500; }
+  #town .town-ep p { margin: 0; color: var(--body); font-size: 0.86rem; line-height: 1.45; }
+  #town .town-ep p[lang] { color: #a99fb8; font-size: 0.82rem; }
+  #town .town-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.35rem; }
+  #town .town-chip { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.24rem 0.5rem; border: 1px solid #645476; border-radius: 0.36rem; color: var(--lime); background: #231c2b; font-size: 0.75rem; font-weight: 650; line-height: 1.25; text-decoration: none; }
+  #town .town-chip:hover, #town .town-chip:focus-visible { border-color: var(--lime); text-decoration: underline; text-underline-offset: 0.16em; }
+  #town .town-chip svg { width: 0.68rem; height: 0.68rem; }
+
+  /* Contact */
+  #town .town-call { position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: center; margin-top: clamp(2rem, 4.5vw, 3rem); padding: clamp(1.1rem, 3vw, 2rem); border-radius: clamp(0.7rem, 1.6vw, 1.1rem); background: linear-gradient(180deg, #2e5a2a 0 0.7rem, #3f7d38 0.7rem); border: 1px solid #5b9b4f; box-shadow: inset 0 -0.45rem 0 #2c5a27; }
+  #town .town-call::before { content: ""; position: absolute; top: -0.42rem; left: 1.4rem; right: 1.4rem; height: 0.42rem; background: radial-gradient(circle at 0.55rem 0.42rem, #4c9043 0.34rem, transparent 0.36rem) 0 0 / 1.6rem 0.42rem repeat-x; }
+  #town .town-call h2 { margin: 0; color: #fff; font-size: clamp(1.35rem, 3.2vw, 2.1rem); line-height: 1.1; letter-spacing: -0.03em; }
+  #town .town-call p { margin: 0.65rem 0 0; color: #e3f5d9; font-size: 0.95rem; line-height: 1.5; }
+  #town .town-call ul { margin: 0.7rem 0 0; padding: 0; list-style: none; color: #e3f5d9; font-size: 0.9rem; line-height: 1.45; }
+  #town .town-call li { margin: 0.2rem 0; padding-left: 1.1rem; position: relative; }
+  #town .town-call li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 0.55em; height: 0.55em; border-radius: 0.1em; background: var(--brick); }
+  #town .town-contact { display: grid; gap: 0.55rem; }
+  #town .town-btn { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.62rem 0.85rem; border-radius: 0.55rem; background: #fff; color: #15111d; font-weight: 750; font-size: 0.92rem; text-decoration: none; box-shadow: 0 0.28rem 0 #1d3a1a; transition: transform 120ms ease, box-shadow 120ms ease; }
+  #town .town-btn small { color: #5b5466; font-weight: 600; font-size: 0.78rem; }
+  #town .town-btn--main { background: var(--brick); box-shadow: 0 0.28rem 0 var(--brick-dark); }
+  #town .town-btn:hover, #town .town-btn:focus-visible { transform: translateY(2px); box-shadow: 0 0.12rem 0 #1d3a1a; }
+  #town .town-btn--main:hover, #town .town-btn--main:focus-visible { box-shadow: 0 0.12rem 0 var(--brick-dark); }
+  #town a:focus-visible, #town button:focus-visible, #town video:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+  #town .town-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: clamp(1.4rem, 3vw, 2rem); padding-top: 1rem; border-top: 1px solid var(--line); color: var(--body); font-size: 0.86rem; }
+  #town .town-tools a { color: var(--lime); font-weight: 650; }
+
+  @media (max-width: 760px) {
+    #town .town-call { grid-template-columns: minmax(0, 1fr); }
+    #town .town-skyline i:nth-child(n+9) { display: none; }
+  }
+  @media (max-width: 520px) {
+    #town .town-reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #town .town-ep-head { flex-wrap: wrap; padding-inline: 0.5rem; }
+    #town .town-ep-body { padding-inline: 0.55rem; }
+    #town .town-ep p[lang] { display: none; }
+    #town .town-poster-wrap::after { font-size: 0.68rem; padding-inline: 0.45rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { #town .studio-tab, #town .town-btn { transition: none; } }
+</style>
+
+{% capture arrow %}<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg>{% endcapture %}
+
+<main id="town">
+  <div class="studio-shell">
+    {% include studio-tabs.html current="town" %}
+
+    <header class="town-hero">
+      <p class="town-eyebrow">Studio series</p>
+      <h1>Open Source <span>in This Town</span></h1>
+      <p class="town-lead">
+        One-minute blocky films. Every town has one strange rule, everyone lives with it, except me, because I found the open-source project or the company that breaks it.
+        <span class="town-lead-zh" lang="zh-Hans">一分钟的方块小镇短片：每个小镇都有一条怪规矩，只有我靠一个开源项目或一家公司的点子破了它。</span>
+      </p>
+      <div class="town-skyline" aria-hidden="true">
+        <i style="--c:#ff6b6b;height:62%"></i><i style="--c:#ffcf3f;height:88%"></i><i style="--c:#4dabf7;height:54%"></i><i style="--c:#c8f28a;height:76%"></i><i style="--c:#b197fc;height:96%"></i><i style="--c:#ff922b;height:58%"></i><i style="--c:#63e6be;height:82%"></i><i style="--c:#f783ac;height:66%"></i><i style="--c:#74c0fc;height:92%"></i><i style="--c:#ffd43b;height:60%"></i><i style="--c:#8ce99a;height:78%"></i><i style="--c:#e599f7;height:70%"></i>
+      </div>
+    </header>
+
+    {% assign series_list = "open_source,business" | split: "," %}
+    {% for key in series_list %}
+      {% assign eps = town[key] %}
+      {% if key == "open_source" %}
+        {% assign s_title = "Open Source in This Town" %}{% assign s_tag = "Open source" %}{% assign s_note = "A GitHub project breaks the town rule. 开源项目拆解" %}
+      {% else %}
+        {% assign s_title = "Business in This Town" %}{% assign s_tag = "Shop" %}{% assign s_note = "Each company is a shop on Main Street. 商业拆解" %}
+      {% endif %}
+      <section class="town-section" aria-labelledby="town-{{ key }}-title">
+        <div class="town-section-head">
+          <h2 class="studio-section-title" id="town-{{ key }}-title">{{ s_title }}</h2>
+          <p class="town-section-note">{{ s_note }}</p>
+        </div>
+        <div class="town-reel">
+          {% for ep in eps %}
+            {% assign ep_id = key | append: "-" | append: ep.no %}
+            <article class="town-ep" id="{{ ep_id }}" aria-labelledby="{{ ep_id }}-title">
+              <header class="town-ep-head">
+                <span class="town-no">{{ s_tag }} No.{{ ep.no }}</span>
+                {% if ep.status == "soon" %}
+                  <span class="town-badge town-badge--soon">Video soon</span>
+                {% elsif ep.status == "preview" %}
+                  <span class="town-badge town-badge--preview">{{ ep.video_label | default: "Preview" }}</span>
+                {% elsif ep.duration %}
+                  <span class="town-badge">{{ ep.duration }}</span>
+                {% endif %}
+              </header>
+              {% if ep.video %}
+                <div class="studio-player">
+                  <video id="{{ ep_id }}-video" controls playsinline preload="none" width="540" height="960" poster="{{ ep.poster | relative_url }}" aria-labelledby="{{ ep_id }}-title">
+                    <source src="{{ ep.video | relative_url }}" type="video/mp4">
+                    <a href="{{ ep.video | relative_url }}">Watch {{ ep.title }}</a>
+                  </video>
+                  <button type="button" class="studio-play" aria-label="Play {{ ep.title }}" aria-controls="{{ ep_id }}-video" hidden>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5 21 12 6 20.5Z"/></svg>
+                  </button>
+                </div>
+              {% else %}
+                <div class="town-poster-wrap" data-label="{% if ep.duration %}{{ ep.duration }} cut, coming here soon{% else %}Coming soon{% endif %}">
+                  <img class="town-poster" src="{{ ep.poster | relative_url }}" width="540" height="960" alt="Cover of {{ ep.subject }} in this town: a blocky founder with a bilingual caption." loading="lazy" decoding="async">
+                </div>
+              {% endif %}
+              <div class="town-ep-body">
+                <h3 id="{{ ep_id }}-title">{{ ep.title }}{% if ep.title_zh %} <span lang="zh-Hans">{{ ep.title_zh }}</span>{% endif %}</h3>
+                <p>{{ ep.logline }}</p>
+                {% if ep.logline_zh %}<p lang="zh-Hans">{{ ep.logline_zh }}</p>{% endif %}
+                {% if ep.status == "preview" and ep.duration %}<p>Showing the opening. Full episode: {{ ep.duration }}.</p>{% endif %}
+                <div class="town-links">
+                  {% if ep.subject_url %}<a class="town-chip" href="{{ ep.subject_url }}">{{ ep.subject }} {{ arrow }}</a>{% else %}<span class="town-chip">{{ ep.subject }}</span>{% endif %}
+                  {% if ep.watch_url %}<a class="town-chip" href="{{ ep.watch_url }}">Full video {{ arrow }}</a>{% endif %}
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+
+    <section class="town-call" aria-labelledby="town-call-title">
+      <div>
+        <h2 id="town-call-title">Want your project to move into town?</h2>
+        <p>If you build an open-source project, a product or a company, I can turn it into an episode and help it reach people.
+          <span class="town-lead-zh" lang="zh-Hans">想让你的项目搬进小镇？欢迎找我合作制作和宣传。</span></p>
+        <ul>
+          <li>I find the one strange rule your project breaks and write the story around it.</li>
+          <li>Fast English voiceover, blocky animation, and Chinese and English captions.</li>
+          <li>I post it on RedNote (小红书) and can cut versions for your own channels.</li>
+        </ul>
+      </div>
+      <div class="town-contact">
+        {% if author.xiaohongshu %}<a class="town-btn town-btn--main" href="{{ author.xiaohongshu }}">Message me on RedNote <small>小红书</small></a>{% endif %}
+        {% if author.email %}<a class="town-btn" href="mailto:{{ author.email }}?subject=Open%20Source%20in%20This%20Town">Email me <small>{{ author.email }}</small></a>{% endif %}
+        {% if author.linkedin %}<a class="town-btn" href="https://www.linkedin.com/in/{{ author.linkedin }}">LinkedIn <small>Message</small></a>{% endif %}
+        {% if author.github %}<a class="town-btn" href="https://github.com/{{ author.github }}">GitHub <small>@{{ author.github }}</small></a>{% endif %}
+      </div>
+    </section>
+
+    {% if town.tools %}
+      <p class="town-tools">Made with
+        {% for t in town.tools %}<a href="{{ t.url }}">{{ t.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.
+        {{ town.tools[0].note }} More films are on the <a href="{{ '/studio/' | relative_url }}">Studio</a> page.
+      </p>
+    {% endif %}
+  </div>
+</main>
+<script>
+  (() => {
+    const players = Array.from(document.querySelectorAll("#town .studio-player"));
+    players.forEach((player) => {
+      const video = player.querySelector("video");
+      const button = player.querySelector("button");
+      button.hidden = false;
+      button.addEventListener("click", () => video.play().catch(() => { button.hidden = false; }));
+      video.addEventListener("playing", () => {
+        players.forEach((other) => {
+          if (other !== player) other.querySelector("video").pause();
+        });
+        if (document.activeElement === button) video.focus();
+        button.hidden = true;
+      });
+      video.addEventListener("pause", () => { button.hidden = false; });
+      video.addEventListener("ended", () => { button.hidden = false; });
+    });
+  })();
+</script>
