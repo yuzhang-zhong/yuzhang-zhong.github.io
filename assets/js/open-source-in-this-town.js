@@ -617,7 +617,7 @@
     if (!pick || npcs.some((n) => n.x === pick[0] && n.y === pick[1])) return;
     const e = ent(pick[0], pick[1], makeChar(f.look), true);
     const own = rumorOf(f.film);
-    e.name = f.name; e.lines = (own ? [own] : []).concat(GENERAL.slice(k % GENERAL.length), GENERAL.slice(0, k % GENERAL.length)); e.li = 0; e.talkUntil = 0;
+    e.name = f.name; e.film = f.film; e.lines = (own ? [own] : []).concat(GENERAL.slice(k % GENERAL.length), GENERAL.slice(0, k % GENERAL.length)); e.li = 0; e.talkUntil = 0;
     npcs.push(e);
   });
   const ents = [player].concat(npcs);
@@ -911,7 +911,7 @@
     if (!b) return;
     current = b; held.length = 0; standUp();
     media.replaceChildren(); links.replaceChildren(); note.textContent = ""; if (extra) extra.replaceChildren();
-    dlg.classList.remove("letter", "wardrobe");
+    dlg.classList.remove("letter", "wardrobe", "house"); delete dlg.dataset.house; kicker.replaceChildren();
     if (b.kind === "ask") {
       dlg.classList.add("no-media", "letter");
       kicker.textContent = COLLAB.kicker || "Mail for you";
@@ -932,8 +932,15 @@
       if (!save.ask) { save.ask = 1; progress(); }
     } else {
       const ep = b.ep;
-      dlg.classList.remove("no-media");
-      kicker.textContent = (b.kind === "shop" ? "Business" : "Open Source") + " · " + ep.subject;
+      dlg.classList.remove("no-media"); dlg.classList.add("house");
+      if (ep.house) dlg.dataset.house = ep.house;
+      const street = b.kind === "shop" ? BIZ : OS, no = street.indexOf(ep) + 1;
+      const plate = document.createElement("canvas"), hp = props.find((p) => p.b === b && p.img);
+      plate.className = "dlg-plate"; plate.width = 52; plate.height = 44; plate.setAttribute("aria-hidden", "true");
+      if (hp) { const c2 = plate.getContext("2d"); c2.imageSmoothingEnabled = false; c2.fillStyle = "#cfe3ec"; c2.fillRect(0, 0, 52, 44); c2.fillStyle = "#86ad57"; c2.fillRect(0, 37, 52, 7); const k = Math.min(48 / hp.w, 38 / hp.h); c2.drawImage(hp.img, Math.round((52 - hp.w * k) / 2), Math.round(41 - hp.h * k), Math.round(hp.w * k), Math.round(hp.h * k)); }
+      const kick = el("span", "dlg-kick", (b.kind === "shop" ? "Business" : "Open Source") + " · No. " + String(no).padStart(2, "0"));
+      kick.append(el("b", null, ep.subject));
+      kicker.append(plate, kick);
       title.textContent = ep.title;
       if (ep.video) {
         const v = document.createElement("video");
@@ -945,9 +952,18 @@
       } else if (ep.poster) {
         const im = document.createElement("img"); im.src = ep.poster; im.alt = ""; media.append(im);
       }
-      if (ep.status === "soon") note.textContent = "Coming soon" + (ep.duration ? ", " + ep.duration : "") + ".";
-      else if (ep.status === "preview") note.textContent = (ep.video_label || "Preview") + " clip. Full episode " + (ep.duration || "coming soon") + ".";
-      else if (ep.duration) note.textContent = ep.duration;
+      const chip = ep.status === "soon" ? ["Coming soon", "is-soon"] : ep.status === "preview" ? [(ep.video_label || "Preview") + " clip", ""] : ["Now showing", "is-live"];
+      note.append(el("span", "dlg-chip " + chip[1], chip[0]));
+      if (ep.duration) note.append(el("span", "dlg-time", (ep.status === "preview" ? "Full film " : "") + ep.duration));
+      if (ep.status === "soon" && !ep.video) { const st = el("span", "dlg-soon", "Coming soon"); st.setAttribute("aria-hidden", "true"); media.append(st); }
+      if (ep.rumor && extra) {
+        const who = npcs.find((n) => n.film === ep.house), fig = el("figure", "dlg-rumor"), face = document.createElement("canvas");
+        face.className = "dlg-face"; face.width = 44; face.height = 44; face.setAttribute("aria-hidden", "true");
+        const fr = who && who.sprite && who.sprite.down && who.sprite.down[0];
+        if (fr) { const c3 = face.getContext("2d"); c3.imageSmoothingEnabled = false; const fw = fr.width, sc = Math.floor(44 / fw * 2) / 2 || 1; c3.drawImage(fr, Math.round((44 - fw * sc) / 2), 3, Math.round(fw * sc), Math.round(fr.height * sc)); }
+        const q = el("blockquote"); q.append(el("span", "dlg-who", (who ? who.name : "Someone") + " says"), el("span", null, ep.rumor));
+        fig.append(face, q); extra.append(fig);
+      }
       if (ep.subject_url) links.append(link(ep.subject + " ↗", ep.subject_url));
       if (ep.watch_url) links.append(link("Full video ↗", ep.watch_url, true));
       const id = ep.subject;
@@ -960,7 +976,7 @@
     if (isOpen()) return;
     current = null; held.length = 0; standUp();
     media.replaceChildren(); links.replaceChildren(); note.textContent = ""; if (extra) extra.replaceChildren();
-    dlg.classList.add("no-media", "wardrobe"); dlg.classList.remove("letter");
+    dlg.classList.add("no-media", "wardrobe"); dlg.classList.remove("letter", "house"); delete dlg.dataset.house;
     kicker.textContent = "Wardrobe"; title.textContent = "Pick your look";
     const grid = el("div", "dlg-looks");
     LOOKS.forEach((L, i) => {
