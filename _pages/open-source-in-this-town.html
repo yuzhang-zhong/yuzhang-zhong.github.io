@@ -163,7 +163,7 @@ permalink: /studio/open-source-in-this-town/
                   {% endif %}
                 </div>
                 <div class="info">
-                  <div class="meta"><span>No.{{ ep.no }}</span>{% if ep.duration %}<span>{{ ep.duration }}</span>{% endif %}</div>
+                  {% if ep.duration %}<div class="meta"><span>{{ ep.duration }}</span></div>{% endif %}
                   <h3 id="{{ ep_id }}-title">{{ ep.title }}</h3>
                   {% if ep.subject_url %}<a class="subject" href="{{ ep.subject_url }}">{{ ep.subject }} {{ arrow }}</a>{% else %}<span class="subject">{{ ep.subject }}</span>{% endif %}
                   {% if ep.watch_url %}<a class="subject" href="{{ ep.watch_url }}">Full video {{ arrow }}</a>{% endif %}
