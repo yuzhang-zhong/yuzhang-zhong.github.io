@@ -58,6 +58,12 @@ permalink: /studio/open-source-in-this-town/
   #town .quest-list li.done > i::after { content: ""; position: absolute; left: 0.24rem; top: 0.06rem; width: 0.26rem; height: 0.5rem; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(40deg); }
   #town .quest-list li.done b { color: var(--gold); }
   #town .quest-list li.fresh { animation: fresh 1.2s ease; }
+  #town .quest-secret { display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0.55rem 0.1rem; padding-top: 0.4rem; border-top: 1px dashed rgba(255,255,255,0.14); color: var(--mute); font-size: 0.8rem; }
+  #town .quest-secret span { flex: 1; }
+  #town .quest-secret b { font: 600 0.78rem/1 var(--pixel); color: #c9b8ff; }
+  #town .quest-secret i { width: 0.7rem; height: 0.7rem; background: #c9b8ff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  #town .quest-secret.fresh { animation: fresh 1.2s ease; border-radius: 6px; }
+  #town .quest.shut .quest-secret { display: none; }
   @keyframes fresh { 0% { background: rgba(241,198,106,0.35); } 100% { background: transparent; } }
   @keyframes bump { 40% { transform: scale(1.3); } }
   #town .hud-toast { left: 50%; top: 0.85rem; transform: translate(-50%, -0.5rem); padding: 0.55rem 0.95rem; font: 600 0.98rem/1.2 var(--pixel); color: var(--ink); background: rgba(241,198,106,0.96); border-color: #ffe08a; opacity: 0; z-index: 3; transition: opacity 260ms ease, transform 260ms ease; white-space: nowrap; }
@@ -104,17 +110,51 @@ permalink: /studio/open-source-in-this-town/
   #town .px-btn--ghost { background: transparent; border-color: rgba(255,255,255,0.24); color: var(--paper); }
   #town .px-btn--ghost:hover, #town .px-btn--ghost:focus-visible { background: rgba(255,255,255,0.08); color: var(--paper); }
   #town .dlg.no-media .dlg-body { padding: 2.4rem 2rem 2rem; }
-  #town .dlg-ways { display: grid; gap: 0.7rem; margin: 0.3rem 0 0; padding: 0; list-style: none; }
-  #town .dlg-ways li { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: 0.15rem 0.75rem; align-items: start; padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.03); }
-  #town .dlg-ways b { grid-column: 2; color: var(--paper); font: 600 1.02rem/1.2 var(--pixel); }
-  #town .dlg-ways span { grid-column: 2; color: var(--mute); font-size: 0.9rem; line-height: 1.4; }
-  #town .dlg-ways i { grid-row: 1 / span 2; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 10px; background: rgba(241,198,106,0.14); color: var(--gold); font: 600 1rem/1 var(--pixel); font-style: normal; }
   #town .dlg-extra { display: grid; gap: 0.7rem; }
   #town .dlg-extra:empty { display: none; }
-  #town .dlg-sub { margin: 0.4rem 0 0; color: var(--mute); font: 600 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
-  #town .dlg-steps { margin: 0.2rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; counter-reset: st; }
-  #town .dlg-steps li { counter-increment: st; padding: 0.35rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--paper); font-size: 0.85rem; }
-  #town .dlg-steps li::before { content: counter(st) "  "; color: var(--gold); font-weight: 700; white-space: pre; }
+  /* The ? house: a letter on paper, not a form */
+  #town .dlg.letter { grid-template-columns: minmax(0, 31rem); color: #2a2030; border: 0; border-radius: 6px;
+    background: radial-gradient(120% 80% at 10% 0%, #fbf5e8 0%, transparent 60%), radial-gradient(90% 70% at 100% 100%, #eadcc0 0%, transparent 70%), #f3e9d4;
+    box-shadow: 0 1px 0 #fff8 inset, 0 40px 90px -30px rgba(0,0,0,0.8), 0 10px 0 -4px #e2d4b6, 0 18px 0 -8px #d6c6a5; rotate: -0.6deg; }
+  #town .dlg.letter::before { content: ""; position: absolute; inset: 0 0 auto; height: 9px; border-radius: 6px 6px 0 0;
+    background: repeating-linear-gradient(-45deg, #c8463c 0 11px, #f3e9d4 11px 18px, #3b6fd1 18px 29px, #f3e9d4 29px 36px); }
+  #town .dlg.letter .dlg-body { position: relative; gap: 0; padding: 2.9rem 2.3rem 2.1rem; }
+  #town .dlg.letter .dlg-kicker { color: #9a4a3a; letter-spacing: 0.2em; font-size: 0.68rem; }
+  #town .dlg.letter h2 { margin: 0.65rem 7rem 1.1rem 0; color: #241b2c; font-size: clamp(1.75rem, 3.4vw, 2.3rem); line-height: 1.02; }
+  #town .dlg.letter .dlg-extra { display: block; }
+  #town .dlg-p { margin: 0 0 0.85rem; max-width: 27rem; font: 400 1.02rem/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; color: #3a3040; }
+  #town .dlg-p:first-of-type::first-letter { float: left; margin: 0.2rem 0.45rem 0 0; font: 700 2.7rem/0.8 var(--pixel); color: #c8463c; }
+  #town .dlg-sign { display: flex; align-items: baseline; gap: 0.6rem; margin: 1.2rem 0 0; }
+  #town .dlg-sign b { font: 700 1.7rem/1 var(--pixel); color: #3b2f6e; transform: rotate(-3deg); display: inline-block; }
+  #town .dlg-sign span { font: italic 400 0.92rem/1 Georgia, serif; color: #7a6c78; }
+  #town .dlg-ps { margin: 1rem 0 0; font: italic 400 0.92rem/1.5 Georgia, serif; color: #7a6c78; }
+  #town .dlg-reply { margin: 1.6rem 0 0; padding-top: 1rem; border-top: 1px dashed rgba(58,48,64,0.28); color: #9a4a3a; font: 600 0.68rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+  #town .dlg.letter .dlg-links { margin-top: 0.65rem; padding: 0 3rem 0 0; }
+  #town .dlg.letter .px-btn--ghost { border-color: rgba(42,32,48,0.3); color: #2a2030; background: rgba(255,255,255,0.35); border-radius: 8px; }
+  #town .dlg.letter .px-btn--ghost:hover, #town .dlg.letter .px-btn--ghost:focus-visible { background: #2a2030; color: #f7f1e6; border-color: #2a2030; }
+  #town .dlg-stamp { position: absolute; top: 1.7rem; right: 1.6rem; padding: 7px; transform: rotate(4deg);
+    background: radial-gradient(circle at 4px 4px, transparent 2.6px, #fffdf6 2.9px) -4px -4px / 8px 8px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.15)); }
+  #town .dlg-stamp canvas { display: block; width: 82px; height: 70px; image-rendering: pixelated; }
+  #town .dlg-postmark { position: absolute; top: 4.2rem; right: 5.2rem; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border: 2px solid rgba(59,47,110,0.45); border-radius: 50%; color: rgba(59,47,110,0.55); font: 700 0.56rem/1.1 var(--sans); letter-spacing: 0.14em; text-align: center; transform: rotate(-14deg); pointer-events: none;
+    background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(59,47,110,0.28) 7px 9px) 120% 50% / 60% 70% no-repeat; }
+  #town .dlg.letter .dlg-x { top: auto; bottom: 1rem; right: 1rem; border-color: rgba(42,32,48,0.2); background: transparent; color: #2a2030; }
+  #town .dlg.letter .dlg-x:hover, #town .dlg.letter .dlg-x:focus-visible { background: rgba(42,32,48,0.08); }
+
+  /* Wardrobe */
+  #town .dlg.wardrobe { grid-template-columns: minmax(0, 27rem); }
+  #town .dlg-looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.3rem; }
+  #town .dlg-look { display: grid; justify-items: center; gap: 0.45rem; padding: 0.8rem 0.4rem 0.65rem; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(70% 45% at 50% 82%, rgba(0,0,0,0.28), transparent 70%), rgba(255,255,255,0.03); color: var(--paper); font: 600 0.88rem/1.1 var(--pixel); cursor: pointer; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease; }
+  #town .dlg-look canvas { width: 54px; height: 87px; image-rendering: pixelated; transition: transform 200ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+  #town .dlg-look:hover, #town .dlg-look:focus-visible { border-color: rgba(241,198,106,0.6); background-color: rgba(241,198,106,0.06); }
+  #town .dlg-look:hover canvas, #town .dlg-look:focus-visible canvas { transform: translateY(-4px); }
+  #town .dlg-look[aria-pressed="true"] { border-color: var(--gold); background-color: rgba(241,198,106,0.12); color: var(--gold); }
+  @media (max-width: 640px) {
+    #town .dlg.letter { rotate: none; }
+    #town .dlg.letter .dlg-body { padding: 2.4rem 1.25rem 1.5rem; }
+    #town .dlg.letter h2 { margin-right: 5.2rem; }
+    #town .dlg-stamp { top: 1.4rem; right: 1rem; } #town .dlg-stamp canvas { width: 62px; height: 53px; }
+    #town .dlg-postmark { top: 3.6rem; right: 3.6rem; width: 3.8rem; height: 3.8rem; }
+  }
   #town .dlg-x { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; width: 2.3rem; height: 2.3rem; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--paper); font: 500 0.95rem/1 var(--sans); cursor: pointer; }
   #town .dlg-x:hover, #town .dlg-x:focus-visible { background: rgba(255,255,255,0.14); }
   #town a:focus-visible, #town button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -158,9 +198,10 @@ permalink: /studio/open-source-in-this-town/
       <button type="button" class="quest-head" aria-expanded="true" aria-controls="town-tasks"><span class="quest-t">Town tasks</span><span class="quest-purse" title="Coins"><i class="ic-coin"></i><b>0</b></span><b class="quest-n">0/6</b><i class="quest-caret"></i></button>
       <i class="quest-bar"><i></i></i>
       <ol class="quest-list" id="town-tasks" aria-live="polite"></ol>
+      <p class="quest-secret" title="Little secrets hidden around town"><i></i><span>Secrets</span><b>0/6</b></p>
     </div>
     <p class="hud hud-toast" role="status"></p>
-    <p class="hud hud-hint"><span class="keys"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> walk &nbsp;<kbd>Space</kbd> talk, pet, sit, wish &nbsp;<kbd>Shift</kbd> run</span><span class="touch">Pad to walk. A to talk, pet or sit.</span></p>
+    <p class="hud hud-hint"><span class="keys"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> walk &nbsp;<kbd>Space</kbd> talk, pet, sit, wish &nbsp;<kbd>Shift</kbd> run &nbsp;<kbd>C</kbd> outfit</span><span class="touch">Pad to walk. A to talk, pet or sit. Tap yourself to change look.</span></p>
     <div class="pad" aria-hidden="true">
       <button type="button" data-dir="up" tabindex="-1">▲</button>
       <button type="button" data-dir="left" tabindex="-1">◀</button>
@@ -630,6 +671,11 @@ permalink: /studio/open-source-in-this-town/
       R(5, hy + 4, 1, 2, "#211a2b"); R(10, hy + 4, 1, 2, "#211a2b"); P(5, hy + 4, eye); P(10, hy + 4, eye);
       P(4, hy + 6, "#f0a2a2"); P(11, hy + 6, "#f0a2a2"); R(7, hy + 6, 2, 1, sk[1]);
     } else if (side) { R(10, hy + 4, 1, 2, "#211a2b"); P(10, hy + 4, eye); P(11, hy + 6, "#f0a2a2"); P(13, hy + 5, sk[0]); }
+    if (sp.glasses) {
+      const g = sp.glasses;
+      if (front) { [5, 10].forEach((ex) => { R(ex - 1, hy + 3, 3, 1, g); P(ex - 1, hy + 4, g); P(ex - 1, hy + 5, g); P(ex + 1, hy + 4, g); P(ex + 1, hy + 5, g); R(ex - 1, hy + 6, 3, 1, g); }); R(7, hy + 4, 2, 1, g); }
+      else if (side) { R(9, hy + 3, 3, 1, g); P(9, hy + 4, g); P(11, hy + 4, g); P(9, hy + 5, g); P(11, hy + 5, g); R(9, hy + 6, 3, 1, g); R(5, hy + 4, 4, 1, g); }
+    }
     const hc = sp.hair, hd = mix(hc, OL, 0.3), hl = mix(hc, "#ffffff", 0.25), st = sp.hairStyle;
     if (st === "hardhat" || st === "officer" || st === "beanie") {
       R(3, hy + 1, 1, 3, hc); R(12, hy + 1, 1, 3, hd);
@@ -659,6 +705,14 @@ permalink: /studio/open-source-in-this-town/
   };
   // The visitor, and townsfolk who wandered out of the films
   const PLAYER_LOOK = { skin: "light", hair: "#3a2a24", hairStyle: "spiky", top: "#f1c66a", outfit: "scarf", trim: "#c8463c", pants: "#3b4466", shoe: "#2a2030", pack: "#5d8878" };
+  const LOOKS = [
+    { name: "Classic", look: PLAYER_LOOK },
+    { name: "Night owl", look: { skin: "light", hair: "#2a2030", hairStyle: "short", glasses: "#d9a441", top: "#2c5f63", outfit: "hoodie", trim: "#f1c66a", pants: "#2a2a3a", shoe: "#f7f1e6" } },
+    { name: "Picnic", look: { skin: "light", hair: "#6b4128", hairStyle: "long", bow: "#f1c66a", top: "#7fa65a", outfit: "collar", trim: "#c8463c", skirt: "#e9d6a8", pants: "#f6d2b0", shoe: "#8a4a2c" } },
+    { name: "Cozy", look: { skin: "tan", hair: "#3a2a24", hairStyle: "beanie", hat: "#6ea2cb", top: "#c8463c", outfit: "scarf", trim: "#f7f1e6", pants: "#3b4466", shoe: "#2a2030" } },
+    { name: "Bookworm", look: { skin: "tan", hair: "#1f1822", hairStyle: "bun", glasses: "#6a4bc4", top: "#b49cff", outfit: "collar", trim: "#6a4bc4", pants: "#2c3047", shoe: "#2a2030" } },
+    { name: "Banban fan", look: { skin: "deep", hair: "#2a1f1a", hairStyle: "spiky", top: "#f3e9d4", outfit: "hoodie", trim: "#e0a060", pants: "#5a4a3c", shoe: "#2a2030", pack: "#e0a060" } }
+  ];
   const FOLK = [
     { name: "Tiny", film: "computer", look: { skin: "tan", hair: "#3a2a24", hairStyle: "hardhat", hat: "#ffd23f", hatBand: "#3b6fd1", top: "#f08a3a", outfit: "vest", pants: "#3a5a9a" } },
     { name: "Amy", film: "tv", look: { skin: "light", hair: "#f08fb4", hairStyle: "long", bow: "#ffffff", top: "#ef6f9c", outfit: "collar", trim: "#c8366e", skirt: "#d9558a", pants: "#f6d2b0", shoe: "#ffffff" } },
@@ -787,7 +841,7 @@ permalink: /studio/open-source-in-this-town/
 
   /* ---------- Progress, saved in this browser ---------- */
   const SAVE_KEY = "town:v2";
-  const save0 = { visited: [], coins: [], spent: 0, pets: 0, met: [], wish: 0, ask: 0, done: 0 };
+  const save0 = { visited: [], coins: [], spent: 0, pets: 0, met: [], wish: 0, ask: 0, done: 0, look: 0, feeds: 0, secrets: [] };
   let save = Object.assign({}, save0);
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY) || "{}")); } catch (e) {}
   const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} };
@@ -795,7 +849,9 @@ permalink: /studio/open-source-in-this-town/
 
   /* ---------- People ---------- */
   const ent = (x, y, sprite, npc) => ({ x, y, fx: x, fy: y, t: 1, moving: false, dir: "down", sprite, npc, wait: 0.5 + Math.random() * 2, parity: 0, run: 0 });
-  const player = ent(4, ROAD1, makeChar(PLAYER_LOOK), false);
+  const lookCache = {};
+  const lookSprite = (i) => lookCache[i] || (lookCache[i] = makeChar((LOOKS[i] || LOOKS[0]).look));
+  const player = ent(4, ROAD1, lookSprite(save.look), false);
   player.dir = "right";
   const roadTiles = [];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (map[y][x] === P && Math.abs(x - player.x) + Math.abs(y - player.y) > 6) roadTiles.push([x, y]);
@@ -851,10 +907,14 @@ permalink: /studio/open-source-in-this-town/
   const DUCK = [[duckSpr(true, false), duckSpr(true, true)], [duckSpr(false, false), duckSpr(false, true)]];
   const ducks = [];
   ponds.forEach((pd, k) => [0, 1].forEach((j) => ducks.push({ pd, x: pd.cx + (j ? 12 : -14), y: pd.cy + (j ? -4 : 5), tx: pd.cx, ty: pd.cy, v: 5, face: j ? -1 : 1, kind: (k + j) % 2, quackCd: 0, wait: hash(k, j, 111) * 3 })));
+  const addDuckling = (mom) => ducks.push({ baby: true, mom, pd: mom.pd, x: mom.x - 6, y: mom.y + 2, tx: mom.x, ty: mom.y, v: 9, face: mom.face, kind: mom.kind, quackCd: 99, wait: 0 });
+  if (save.secrets.includes("duckling") && ducks[0]) addDuckling(ducks[0]);
   const pickDuckSpot = (d) => { for (let n = 0; n < 20; n++) { const x = d.pd.cx + (Math.random() - 0.5) * d.pd.rx * 1.6, y = d.pd.cy + (Math.random() - 0.5) * d.pd.ry * 1.4; if (pondV(x, y) < 0.55 && pondV(x, y + 8) < 0.7) { d.tx = x; d.ty = y; return; } } };
 
   /* ---------- Particles and speech bubbles ---------- */
   const parts = [];
+  const FISH = ["..ooo...t", ".oyyyo.tt", "oeyyyyott", ".oyyyo.tt", "..ooo...t"];
+  const FISH_C = { o: "#4f6f8f", y: "#9cc3df", e: "#1b1826", t: "#6e8fae" };
   const HEART = ["01010", "11111", "11111", "01110", "00100"];
   const burst = (x, y, kind, n) => { for (let k = 0; k < n; k++) parts.push({ x, y, vx: (Math.random() - 0.5) * (kind === "conf" ? 90 : 26), vy: kind === "heart" ? -14 - Math.random() * 10 : kind === "conf" ? -60 - Math.random() * 50 : kind === "drop" ? -30 - Math.random() * 20 : kind === "dust" ? -4 : -20 - Math.random() * 20, life: kind === "heart" ? 1.4 : kind === "dust" ? 0.4 : 1, age: -k * (kind === "heart" ? 0.12 : 0), kind, c: ["#f1c66a", "#ef8aa2", "#6ea2cb", "#86ad57", "#ffffff", "#b49cff"][Math.floor(Math.random() * 6)] }); };
   const bubbles = [], timers = [];
@@ -863,7 +923,7 @@ permalink: /studio/open-source-in-this-town/
 
   /* ---------- Movement ---------- */
   const catOn = (x, y) => (cat.x === x && cat.y === y) || (cat.moving && cat.fx === x && cat.fy === y);
-  const occupied = (x, y, self) => ents.some((e) => e !== self && ((e.x === x && e.y === y) || (e.moving && e.fx === x && e.fy === y))) || (self !== cat && catOn(x, y));
+  const occupied = (x, y, self) => ents.some((e) => e !== self && ((e.x === x && e.y === y) || (e.moving && e.fx === x && e.fy === y))) || (self !== cat && self !== player && catOn(x, y));
   const walkable = (x, y, e) => { const t = at(x, y); if (e.npc ? t !== P : !(t === G || t === P || t === DR)) return false; return !occupied(x, y, e); };
   const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   const OPP = { up: "down", down: "up", left: "right", right: "left" };
@@ -872,9 +932,10 @@ permalink: /studio/open-source-in-this-town/
     e.dir = dir;
     const [dx, dy] = DIRS[dir], nx = e.x + dx, ny = e.y + dy;
     if (!walkable(nx, ny, e)) {
-      if (e === player && bumpCd <= 0) { const n = npcs.find((o) => o.x === nx && o.y === ny); if (n || catOn(nx, ny)) { bumpCd = 1.4; interact(); } }
+      if (e === player && bumpCd <= 0) { const n = npcs.find((o) => o.x === nx && o.y === ny); if (n) { bumpCd = 1.4; interact(); } }
       return false;
     }
+    if (e === player && catOn(nx, ny)) catScoot(dx, dy);
     e.fx = e.x; e.fy = e.y; e.x = nx; e.y = ny; e.t = 0; e.moving = true; e.parity ^= 1;
     if (e === player && ++steps === 8 && hint) hint.classList.add("gone");
     return true;
@@ -916,6 +977,7 @@ permalink: /studio/open-source-in-this-town/
     const a = document.activeElement;
     if (a && a !== document.body && a !== canvas) return;
     const d = KEYS[ev.code];
+    if (ev.code === "KeyC" && inView() && !ev.repeat) { ev.preventDefault(); return openWardrobe(); }
     if (d && inView()) { ev.preventDefault(); touch = false; press(d); if (player.seat) standUp(); canvas.focus({ preventScroll: true }); }
     else if ((ev.key === "Enter" || ev.key === " " || ev.code === "KeyE") && inView() && !ev.repeat) { ev.preventDefault(); touch = false; interact(); canvas.focus({ preventScroll: true }); }
   });
@@ -938,14 +1000,16 @@ permalink: /studio/open-source-in-this-town/
   const hitB = (wx, wy) => buildings.find((b) => wx >= b.x * T && wx < (b.x + b.w) * T && wy >= (b.y - 1) * T && wy < (b.y + b.h) * T);
   const hitCat = (wx, wy) => { const [cx, cy] = pos(cat); return Math.abs(wx - cx - 8) < 13 && wy > cy - 8 && wy < cy + 18; };
   const hitNpc = (wx, wy) => npcs.find((n) => { const [nx, ny] = pos(n); return Math.abs(wx - nx - 8) < 9 && wy > ny - 12 && wy < ny + 16; });
+  const hitMe = (wx, wy) => { if (player.seat) return false; const [mx, my] = pos(player); return Math.abs(wx - mx - 8) < 9 && wy > my - 12 && wy < my + 16; };
   const near = (e, r) => { const [ax, ay] = pos(e), [bx, by] = pos(player); return Math.hypot(ax - bx, ay - by) < r * T; };
   canvas.addEventListener("click", (ev) => {
     const [wx, wy] = toWorld(ev);
+    if (hitMe(wx, wy)) return openWardrobe();
     if (hitCat(wx, wy) && near(cat, 3)) return petCat();
     const n = hitNpc(wx, wy); if (n && near(n, 3)) return talkTo(n);
     const b = hitB(wx, wy); if (b) openB(b);
   });
-  canvas.addEventListener("mousemove", (ev) => { const [wx, wy] = toWorld(ev); canvas.style.cursor = hitB(wx, wy) || (hitCat(wx, wy) && near(cat, 3)) ? "pointer" : "default"; });
+  canvas.addEventListener("mousemove", (ev) => { const [wx, wy] = toWorld(ev); canvas.style.cursor = hitMe(wx, wy) || hitB(wx, wy) || (hitCat(wx, wy) && near(cat, 3)) ? "pointer" : "default"; });
 
   /* ---------- Tasks ---------- */
   const TASKS = [
@@ -987,6 +1051,17 @@ permalink: /studio/open-source-in-this-town/
     }
     wasDone = now;
   };
+  const SECRETS = { space: "Banban needs some space", fish: "Banban brought you a fish", fireflies: "Lights out, fireflies on", nap: "A little nap", lucky: "Lucky seven", duckling: "A duckling joined the pond" };
+  const qSecret = questEl && questEl.querySelector(".quest-secret b");
+  const renderSecrets = () => { if (qSecret) qSecret.textContent = save.secrets.length + "/" + Object.keys(SECRETS).length; };
+  const secret = (id) => {
+    if (save.secrets.includes(id)) return false;
+    save.secrets.push(id); persist(); renderSecrets();
+    const sp = questEl && questEl.querySelector(".quest-secret"); if (sp) { sp.classList.remove("fresh"); void sp.offsetWidth; sp.classList.add("fresh"); }
+    later(0.5, () => { toast("Secret found: " + SECRETS[id]); const [px2, py2] = pos(player); burst(px2 + 8, py2 - 6, "spark", 14); });
+    return true;
+  };
+  renderSecrets();
   if (qHead) {
     if (frame.clientWidth < 700) { questEl.classList.add("shut"); qHead.setAttribute("aria-expanded", "false"); }
     qHead.addEventListener("click", () => { const shut = questEl.classList.toggle("shut"); qHead.setAttribute("aria-expanded", shut ? "false" : "true"); canvas.focus({ preventScroll: true }); });
@@ -1033,6 +1108,7 @@ permalink: /studio/open-source-in-this-town/
     burst(cx + 8, cy - 2, "heart", 4);
     say("cat", () => [pos(cat)[0] + 8, pos(cat)[1] - 4], ["Mrrp!", "Purrrr.", "Mew?", "Mrrrow!"][save.pets % 4], "Banban", 2);
     save.pets++; progress();
+    if (save.pets === 10 || (save.pets > 10 && save.pets % 25 === 0)) later(1.2, () => { const [qx, qy] = pos(cat); fish = { x: qx + 8 + cat.face * 9, y: qy + 13, t0: clock }; burst(qx + 8, qy - 2, "heart", 6); say("cat", () => [pos(cat)[0] + 8, pos(cat)[1] - 4], "Mrrp! (She drops a fish at your feet.)", "Banban", 3.2); secret("fish"); });
   }
   function sitOn(bn) {
     const left = Math.abs(player.x - bn.x) <= Math.abs(player.x - bn.x - 1);
@@ -1052,13 +1128,18 @@ permalink: /studio/open-source-in-this-town/
     if (tg.kind === "bench") return sitOn(tg.b);
     if (tg.kind === "door") return openB(tg.b);
     if (tg.kind === "sign") return say("sign", () => [tg.sg.tx * T + 8, tg.sg.ty * T - 10], tg.sg.about, null, 4);
-    if (tg.kind === "lamp") { tg.p.lamp.on = !tg.p.lamp.on; tg.p.img = LAMP_IMG[tg.p.lamp.on ? 1 : 0]; if (tg.p.lamp.on) burst(tg.p.lamp.x, tg.p.lamp.y, "spark", 6); return; }
+    if (tg.kind === "lamp") { tg.p.lamp.on = !tg.p.lamp.on; tg.p.img = LAMP_IMG[tg.p.lamp.on ? 1 : 0]; if (tg.p.lamp.on) burst(tg.p.lamp.x, tg.p.lamp.y, "spark", 6); else if (lampProps.every((p) => !p.lamp.on)) { secret("fireflies"); say("lamp", () => [pos(player)[0] + 8, pos(player)[1] - 12], "Oh. The fireflies came out.", null, 3); } return; }
     if (tg.kind === "wish") {
       if (!wallet()) return say("fountain", () => [PCX, PCY - 30], "You need a coin to make a wish. Look around town.", null, 3.2);
       save.spent++; save.wish++;
       const [px2, py2] = pos(player);
       parts.push({ x: px2 + 8, y: py2 - 4, vx: (PCX - px2 - 8) / 0.6, vy: -70, life: 0.6, age: 0, kind: "coin", g: 230 });
-      later(0.62, () => { burst(PCX, PCY - 4, "drop", 10); say("fountain", () => [PCX, PCY - 30], FORTUNES[(save.wish - 1) % FORTUNES.length], "The fountain", 4.2); });
+      const lucky = save.wish === 7;
+      later(0.62, () => {
+        burst(PCX, PCY - 4, "drop", 10);
+        if (lucky) { burst(PCX, PCY - 30, "conf", 40); star = { x: camX + viewW() * 0.15, y: camY + viewH() * 0.08, t0: clock }; say("fountain", () => [PCX, PCY - 30], "Seven wishes! Okay, okay. All of them come true.", "The fountain", 4.6); secret("lucky"); }
+        else say("fountain", () => [PCX, PCY - 30], FORTUNES[(save.wish - 1) % FORTUNES.length], "The fountain", 4.2);
+      });
       return progress();
     }
     if (tg.kind === "duck") {
@@ -1067,6 +1148,8 @@ permalink: /studio/open-source-in-this-town/
       ducks.forEach((d) => { if (Math.hypot(d.x - wx, d.y - wy) < 9 * T && pondV(wx, wy) < 1) { d.tx = wx; d.ty = wy; d.v = 16; d.fed = clock + 3; } });
       const d = ducks.slice().sort((a, b) => Math.hypot(a.x - wx, a.y - wy) - Math.hypot(b.x - wx, b.y - wy))[0];
       if (d) say("duck", () => [d.x, d.y - 10], "Quack!", null, 1.6);
+      save.feeds++; persist();
+      if (save.feeds >= 5 && d && !ducks.some((x) => x.baby)) { addDuckling(d); later(1.4, () => say("duck", () => [d.x, d.y - 10], "Quack quack! (A duckling paddles out.)", null, 3)); secret("duckling"); }
     }
   }
 
@@ -1080,16 +1163,24 @@ permalink: /studio/open-source-in-this-town/
     if (!b) return;
     current = b; held.length = 0; standUp();
     media.replaceChildren(); links.replaceChildren(); note.textContent = ""; if (extra) extra.replaceChildren();
+    dlg.classList.remove("letter", "wardrobe");
     if (b.kind === "ask") {
-      dlg.classList.add("no-media");
-      kicker.textContent = "Work with me";
-      title.textContent = COLLAB.title || "Want your project in town?";
-      note.textContent = COLLAB.intro || "";
+      dlg.classList.add("no-media", "letter");
+      kicker.textContent = COLLAB.kicker || "Mail for you";
+      title.textContent = COLLAB.title || "This lot is still empty.";
       if (extra) {
-        if (COLLAB.ways && COLLAB.ways.length) { const ul = el("ul", "dlg-ways"); COLLAB.ways.forEach((w, i) => { const li = el("li"); li.append(el("i", null, String(i + 1)), el("b", null, w.name), el("span", null, w.text)); ul.append(li); }); extra.append(ul); }
-        if (COLLAB.steps && COLLAB.steps.length) { extra.append(el("p", "dlg-sub", "How it works")); const ol = el("ol", "dlg-steps"); COLLAB.steps.forEach((t) => ol.append(el("li", null, t))); extra.append(ol); }
+        const stamp = el("div", "dlg-stamp"), cv = document.createElement("canvas"), ap = props.find((p) => p.b === askB && p.img);
+        cv.width = 82; cv.height = 70;
+        if (ap) { const c2 = cv.getContext("2d"); c2.imageSmoothingEnabled = false; c2.fillStyle = "#cfe3ec"; c2.fillRect(0, 0, 82, 70); c2.fillStyle = "#86ad57"; c2.fillRect(0, 58, 82, 12); const k = Math.min(78 / ap.w, 62 / ap.h); c2.drawImage(ap.img, Math.round((82 - ap.w * k) / 2), Math.round(66 - ap.h * k), Math.round(ap.w * k), Math.round(ap.h * k)); }
+        stamp.append(cv); stamp.setAttribute("aria-hidden", "true");
+        const mark = el("div", "dlg-postmark", "IN THIS TOWN"); mark.setAttribute("aria-hidden", "true");
+        extra.append(stamp, mark);
+        (COLLAB.letter || []).forEach((t) => extra.append(el("p", "dlg-p", t)));
+        if (COLLAB.sign) { const sg = el("p", "dlg-sign"); sg.append(el("b", null, COLLAB.sign)); if (COLLAB.role) sg.append(el("span", null, COLLAB.role)); extra.append(sg); }
+        if (COLLAB.ps) extra.append(el("p", "dlg-ps", COLLAB.ps));
+        extra.append(el("p", "dlg-reply", COLLAB.reply || "Write back on"));
       }
-      LINKS.forEach((l, i) => links.append(link(l.label + " ↗", l.url, i > 0)));
+      LINKS.forEach((l) => links.append(link(l.label + " ↗", l.url, true)));
       if (!save.ask) { save.ask = 1; progress(); }
     } else {
       const ep = b.ep;
@@ -1116,6 +1207,29 @@ permalink: /studio/open-source-in-this-town/
     }
     back.hidden = false;
     xBtn.focus();
+  }
+  function openWardrobe() {
+    if (isOpen()) return;
+    current = null; held.length = 0; standUp();
+    media.replaceChildren(); links.replaceChildren(); note.textContent = ""; if (extra) extra.replaceChildren();
+    dlg.classList.add("no-media", "wardrobe"); dlg.classList.remove("letter");
+    kicker.textContent = "Wardrobe"; title.textContent = "Pick your look";
+    const grid = el("div", "dlg-looks");
+    LOOKS.forEach((L, i) => {
+      const btn = el("button", "dlg-look"); btn.type = "button"; btn.setAttribute("aria-pressed", String(save.look === i));
+      const cv = document.createElement("canvas"); cv.width = 54; cv.height = 87;
+      const c2 = cv.getContext("2d"); c2.imageSmoothingEnabled = false; c2.drawImage(lookSprite(i).down[0], 0, 0, 54, 87);
+      btn.append(cv, el("span", null, L.name));
+      btn.addEventListener("click", () => {
+        save.look = i; persist(); player.sprite = lookSprite(i); closeDlg();
+        const [px2, py2] = pos(player); burst(px2 + 8, py2 + 2, "spark", 16); burst(px2 + 8, py2 + 12, "dust", 6);
+        say("me", () => [pos(player)[0] + 8, pos(player)[1] - 12], ["Fresh.", "New look, same me.", "Looking sharp.", "How do I look?", "Ready for the library.", "Banban approves."][i % 6], null, 1.8);
+      });
+      grid.append(btn);
+    });
+    extra.append(grid);
+    back.hidden = false;
+    (grid.querySelector('[aria-pressed="true"]') || xBtn).focus();
   }
   function closeDlg() {
     const v = media.querySelector("video"); if (v) v.pause();
@@ -1144,6 +1258,7 @@ permalink: /studio/open-source-in-this-town/
     btn.addEventListener("click", () => openB(b));
     nav.append(btn);
   });
+  { const wb = document.createElement("button"); wb.type = "button"; wb.textContent = "Change your look"; wb.addEventListener("click", openWardrobe); nav.append(wb); }
 
   /* ---------- Ambient life ---------- */
   const cloud = (() => { const s = new Spr(150, 80); [[45, 42, 28], [78, 34, 32], [108, 44, 25], [70, 52, 26]].forEach(([x, y, r]) => s.disc(x, y, r, "rgba(28,18,52,0.11)", (i, j, dd) => dd < 0.86 || bay(i, j) < 0.5)); return s.canvas(); })();
@@ -1221,9 +1336,25 @@ permalink: /studio/open-source-in-this-town/
     for (const [ox, oy] of opts) { if (!ox && !oy) continue; if (catWalkable(cat.x + ox, cat.y + oy)) { cat.fx = cat.x; cat.fy = cat.y; cat.x += ox; cat.y += oy; cat.t = 0; cat.moving = true; if (ox) cat.face = ox; return true; } }
     return false;
   };
+  let night = 0, fish = null, star = null, idleT = 0, napping = false, nextZ = 0;
+  const scoots = [], fireflies = [];
+  const catScoot = (dx, dy) => {
+    const opts = (Math.random() < 0.5 ? [[dy, dx], [-dy, -dx]] : [[-dy, -dx], [dy, dx]]).concat([[dx, dy], [-dx, -dy]]);
+    if (!cat.moving) for (const [ox, oy] of opts) { const x = cat.x + ox, y = cat.y + oy; if ((ox || oy) && catWalkable(x, y) && !(x === player.x && y === player.y)) { cat.fx = cat.x; cat.fy = cat.y; cat.x = x; cat.y = y; cat.t = 0; cat.moving = true; cat.spd = STEP_T * 0.75; if (ox) cat.face = ox; cat.wait = 0.8; break; } }
+    const [qx, qy] = pos(cat); burst(qx + 8, qy + 14, "dust", 3);
+    scoots.push(clock); while (scoots.length && clock - scoots[0] > 9) scoots.shift();
+    if (scoots.length >= 5) {
+      scoots.length = 0; cat.mode = "wander"; cat.flee = clock + 4.5; cat.wait = 0;
+      say("cat", () => [pos(cat)[0] + 8, pos(cat)[1] - 4], "Hss! Fine. I'm going.", "Banban", 2.6); secret("space");
+    } else if (scoots.length === 1 || Math.random() < 0.3) say("cat", () => [pos(cat)[0] + 8, pos(cat)[1] - 4], ["Mrrp!", "Mew. Excuse you.", "Prrt?"][Math.floor(Math.random() * 3)], "Banban", 1.6);
+  };
   const updateCat = (dt) => {
     if (cat.petCd > 0) cat.petCd -= dt;
     if (cat.moving) { cat.t += dt / cat.spd; if (cat.t >= 1) { cat.t = 1; cat.moving = false; } return; }
+    if (cat.x === player.x && cat.y === player.y && !player.moving) {
+      const hop = [[0, 1], [0, -1], [1, 0], [-1, 0]].sort(() => Math.random() - 0.5).find(([ox, oy]) => catWalkable(cat.x + ox, cat.y + oy));
+      if (hop) { cat.fx = cat.x; cat.fy = cat.y; cat.x += hop[0]; cat.y += hop[1]; cat.t = 0; cat.moving = true; cat.spd = STEP_T * 0.9; if (hop[0]) cat.face = hop[0]; cat.wait = 0.8; return; }
+    }
     if ((cat.wait -= dt) > 0) return;
     if (cat.mode === "follow" && clock > cat.follow) cat.mode = "wander";
     if (cat.mode === "sit" && cat.sitBench) {
@@ -1237,6 +1368,12 @@ permalink: /studio/open-source-in-this-town/
       const d = Math.abs(player.x - cat.x) + Math.abs(player.y - cat.y);
       if (d > 1) { cat.spd = d > 4 ? STEP_T * 0.9 : STEP_T * 1.3; if (!catStepToward(player.x, player.y)) cat.wait = 0.3; }
       else cat.wait = 0.3;
+      return;
+    }
+    if (cat.flee > clock) {
+      cat.spd = STEP_T * 0.6;
+      const away = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([ox, oy]) => catWalkable(cat.x + ox, cat.y + oy)).sort((a, b) => (Math.abs(cat.x + b[0] - player.x) + Math.abs(cat.y + b[1] - player.y)) - (Math.abs(cat.x + a[0] - player.x) + Math.abs(cat.y + a[1] - player.y)))[0];
+      if (away) catStepToward(cat.x + away[0], cat.y + away[1]); else cat.wait = 0.3;
       return;
     }
     // wander: a few steps, then sit a while
@@ -1284,14 +1421,21 @@ permalink: /studio/open-source-in-this-town/
           }
         }
       });
+      if (!held.length && !player.moving && !player.seat) idleT += dt; else { idleT = 0; if (napping) { napping = false; if (cat.mode === "follow") cat.follow = clock + 3; } }
+      if (!napping && idleT > 20) { napping = true; nextZ = clock; cat.mode = "follow"; cat.follow = clock + 600; secret("nap"); }
+      if (napping && clock >= nextZ) { nextZ = clock + 1.1; const [zx, zy] = pos(player); parts.push({ x: zx + 12, y: zy - 12, vx: 5, vy: -9, life: 2, age: 0, kind: "z", g: 0 }); }
+      const dark = lampProps.length && lampProps.every((p) => !p.lamp.on);
+      if (dark && fireflies.length < 16) fireflies.push({ x: camX + Math.random() * viewW(), y: camY + Math.random() * viewH(), ph: Math.random() * 6, a: 0 });
+      for (let i = fireflies.length - 1; i >= 0; i--) { const ff = fireflies[i]; ff.ph += dt; ff.x += Math.sin(ff.ph * 0.9) * 6 * dt; ff.y += Math.cos(ff.ph * 0.7) * 5 * dt; ff.a = dark ? Math.min(1, ff.a + dt) : ff.a - dt; if (!dark && ff.a <= 0) fireflies.splice(i, 1); }
       updateCat(dt);
       ducks.forEach((d) => {
+        if (d.baby) { d.tx = d.mom.x - d.mom.face * 9; d.ty = d.mom.y + 2; d.face = d.mom.face; }
         const dx = d.tx - d.x, dy = d.ty - d.y, dd = Math.hypot(dx, dy);
         if (dd > 1.5) { const v = Math.min(dd, d.v * dt); d.x += (dx / dd) * v; d.y += (dy / dd) * v; if (Math.abs(dx) > 0.5) d.face = dx > 0 ? 1 : -1; }
-        else if ((d.wait -= dt) <= 0) { if (d.fed && clock < d.fed) { burst(d.x, d.y - 8, "heart", 1); d.fed = 0; } d.v = 5; pickDuckSpot(d); d.wait = 2 + Math.random() * 4; }
+        else if (!d.baby && (d.wait -= dt) <= 0) { if (d.fed && clock < d.fed) { burst(d.x, d.y - 8, "heart", 1); d.fed = 0; } d.v = 5; pickDuckSpot(d); d.wait = 2 + Math.random() * 4; }
         if (pondV(d.x, d.y) > 0.62) { d.tx = d.pd.cx; d.ty = d.pd.cy; }
         const [px2, py2] = pos(player);
-        if ((d.quackCd -= dt) <= 0 && Math.hypot(px2 + 8 - d.x, py2 + 8 - d.y) < 2.4 * T) { d.quackCd = 9; say("duck", () => [d.x, d.y - 10], "Quack!", null, 1.4); }
+        if (!d.baby && (d.quackCd -= dt) <= 0 && Math.hypot(px2 + 8 - d.x, py2 + 8 - d.y) < 2.4 * T) { d.quackCd = 9; say("duck", () => [d.x, d.y - 10], "Quack!", null, 1.4); }
       });
     }
     for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.age += dt; if (p.age < 0) continue; if (p.age > p.life) { parts.splice(i, 1); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g != null ? p.g : p.kind === "conf" ? 110 : p.kind === "drop" ? 140 : p.kind === "heart" ? -4 : 30) * dt; if (p.kind === "conf") p.vx *= 0.985; }
@@ -1316,6 +1460,7 @@ permalink: /studio/open-source-in-this-town/
     ducks.forEach((d) => {
       if (!vis(d.x, d.y, 20)) return;
       const bobY = Math.round(Math.sin(clock * 2.2 + d.x) * 0.6), img2 = DUCK[d.kind][d.face < 0 ? 1 : 0];
+      if (d.baby) { ctx.drawImage(img2, SX(d.x - 4), SY(d.y - 6 + bobY), 8 * S, 6 * S); return; }
       ctx.drawImage(img2, SX(d.x - 7), SY(d.y - 9 + bobY), 14 * S, 11 * S);
       rr(SX(d.x - 6), SY(d.y + 1), 12 * S, S, WATER.light); if (Math.floor(clock * 2 + d.x) % 2) rr(SX(d.x - 8 - d.face * 2), SY(d.y + 2), 3 * S, S, WATER.shine);
     });
@@ -1395,9 +1540,24 @@ permalink: /studio/open-source-in-this-town/
       else if (p.kind === "drop") rr(SX(p.x), SY(p.y), S, S, "#d8ecf6");
       else if (p.kind === "crumb") rr(SX(p.x), SY(p.y), S, S, "#d9b26a");
       else if (p.kind === "dust") { ctx.globalAlpha = k * 0.7; rr(SX(p.x - 1), SY(p.y - 1), 2 * S, 2 * S, "#e6dfd2"); ctx.globalAlpha = 1; }
+      else if (p.kind === "z") { ctx.save(); ctx.globalAlpha = Math.min(1, k * 2); setFont(Math.round(fontPx * (0.8 + (1 - k) * 0.5)), 700); ctx.fillStyle = "#f7f1e6"; ctx.fillText("z", SX(p.x), SY(p.y)); ctx.restore(); }
       else if (p.kind === "coin") ctx.drawImage(COIN[Math.floor(p.age * 16) % 4], SX(p.x - 5), SY(p.y - 5), 10 * S, 10 * S);
     });
 
+    if (fish) {
+      const age = clock - fish.t0;
+      if (age > 9) fish = null;
+      else { ctx.globalAlpha = Math.min(1, (9 - age) / 1.5); const flop = age < 1.5 && Math.floor(age * 8) % 2 ? -1 : 0; FISH.forEach((row, j) => [...row].forEach((v, i) => { if (v !== ".") rr(SX(fish.x - 5 + i), SY(fish.y - 3 + j + flop), S, S, FISH_C[v]); })); ctx.globalAlpha = 1; }
+    }
+    { const dk = lampProps.length && lampProps.every((p) => !p.lamp.on); night = Math.max(0, Math.min(1, night + (dk ? 0.012 : -0.03))); }
+    if (night > 0) { ctx.fillStyle = "rgba(18,20,58," + (night * 0.42).toFixed(3) + ")"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    fireflies.forEach((ff) => { const on = 0.55 + 0.45 * Math.sin(ff.ph * 3); ctx.globalAlpha = Math.max(0, ff.a) * on; rr(SX(ff.x - 2), SY(ff.y - 2), 5 * S, 5 * S, "rgba(230,255,140,0.12)"); rr(SX(ff.x - 1), SY(ff.y - 1), 3 * S, 3 * S, "rgba(230,255,140,0.3)"); rr(SX(ff.x), SY(ff.y), S, S, "#f4ffb0"); ctx.globalAlpha = 1; });
+    if (star) {
+      const age = clock - star.t0;
+      if (age > 1.6) star = null;
+      else for (let k = 0; k < 14; k++) { const a = age - k * 0.02; if (a < 0) continue; const x = star.x + a * 160, y = star.y + a * 55; ctx.globalAlpha = (1 - k / 14) * Math.min(1, (1.6 - age) * 2); rr(SX(x), SY(y), (k ? 1 : 2) * S, (k ? 1 : 2) * S, k < 3 ? "#ffffff" : "#ffe08a"); }
+      ctx.globalAlpha = 1;
+    }
     // drifting cloud shadows
     clouds.forEach((c) => { const x = ((c.x + clock * c.v) % (WW + 300)) - 150; ctx.drawImage(cloud, SX(x), SY(c.y), 150 * S, 80 * S); });
 

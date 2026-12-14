@@ -61,16 +61,13 @@ business:
 
 # The "?" house: what visitors read when they open it.
 collab:
-  title: "Want your project in town?"
-  intro: "I turn open-source projects and products into short story films in this blocky little town."
-  ways:
-    - name: "Your episode"
-      text: "A one to two minute story film about your project, with English narration and Chinese and English subtitles."
-    - name: "Your house"
-      text: "Every episode gets its own building here, drawn in the style of its film."
-    - name: "Your audience"
-      text: "The episode goes out on RedNote as part of the In This Town series."
-  steps:
-    - "Send me your repo or site."
-    - "We pick the story together."
-    - "I make the film and post it."
+  kicker: "Mail for you"
+  title: "This lot is still empty."
+  letter:
+    - "Every house on this street is a project I turned into a short film. The next one could be yours."
+    - "Send me your repo or your site and we'll find the story in it together. I make a one to two minute film with English narration and Chinese and English subtitles, and it goes out on RedNote as part of In This Town."
+    - "Then your house goes up right here, drawn in the style of your film."
+  sign: "Yuzhang"
+  role: "town builder"
+  ps: "P.S. Banban will come say hi. She says hi to everyone."
+  reply: "Write back on"
