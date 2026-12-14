@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Open Source in This Town"
-description: "Blocky one-minute films about open-source projects and companies. By Yuzhang Zhong."
+description: "A walkable pixel town of short films about open-source projects and companies. By Yuzhang Zhong."
 permalink: /studio/open-source-in-this-town/
 ---
 
@@ -10,199 +10,517 @@ permalink: /studio/open-source-in-this-town/
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap">
 
 <style>
-  #town { --ink: #0d0a14; --panel: #17121f; --edge: #2a2236; --paper: #faf7ff; --mute: #9d93ad; --yellow: #f6c445; --yellow-d: #b98b17; --red: #e5483c; --blue: #3a82f0; --green: #3fbf6a; --purple: #9a6bff;
-    font-family: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 1280px; padding: 0 clamp(0.55rem, 2.5vw, 1.5rem); margin: clamp(0.65rem, 2vw, 1.5rem) auto 3rem; }
+  #town { --ink: #0b0912; --panel: #17121f; --paper: #faf7ff; --mute: #b3a9c2; --yellow: #f6c445; --yellow-d: #b98b17;
+    max-width: 1280px; padding: 0 clamp(0.55rem, 2.5vw, 1.5rem); margin: clamp(0.65rem, 2vw, 1.5rem) auto 3rem; font-family: "Pixelify Sans", ui-monospace, monospace; }
   #town *, #town *::before, #town *::after { box-sizing: border-box; }
-  #town .shell { position: relative; isolation: isolate; overflow: hidden; color: var(--paper); background-color: var(--ink);
-    background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.045) 0 22%, transparent 24%);
-    background-size: 22px 22px; border: 1px solid #241d2e; border-radius: clamp(0.8rem, 2vw, 1.5rem); padding: clamp(1rem, 4vw, 3rem); }
-  #town .shell::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 55% at 80% 0, rgba(154,107,255,0.22), transparent 70%), radial-gradient(ellipse 60% 50% at 0 100%, rgba(246,196,69,0.10), transparent 70%); }
 
   /* Tabs shared with /studio/ */
-  #town .studio-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 clamp(1.4rem, 4vw, 2.6rem); }
-  #town .studio-tab { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.34rem 0.75rem; border: 1px solid #3a304a; border-radius: 999px; color: var(--mute); background: #1a1424; font-size: 0.82rem; font-weight: 500; line-height: 1.2; text-decoration: none; transition: border-color 160ms ease, color 160ms ease; }
+  #town .studio-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.9rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #town .studio-tab { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.34rem 0.75rem; border: 1px solid #4a3d58; border-radius: 999px; color: #cbc4d7; background: #1d1726; font-size: 0.82rem; font-weight: 650; line-height: 1.2; text-decoration: none; transition: border-color 160ms ease, color 160ms ease; }
   #town .studio-tab:hover, #town .studio-tab:focus-visible { color: var(--paper); border-color: var(--yellow); }
   #town .studio-tab[aria-current="page"] { color: var(--ink); background: var(--yellow); border-color: var(--yellow); }
   #town .studio-tab-block { width: 0.62rem; height: 0.62rem; border-radius: 0.14rem; background: var(--yellow); box-shadow: inset 0 -2px 0 var(--yellow-d); }
   #town .studio-tab[aria-current="page"] .studio-tab-block { background: var(--ink); box-shadow: none; }
 
-  /* Hero */
-  #town .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem; }
-  #town h1 { margin: 0; font-weight: 900; font-size: clamp(2.8rem, 9vw, 6.6rem); line-height: 0.9; letter-spacing: -0.045em; color: var(--paper); }
-  #town h1 .row { display: block; }
-  #town h1 .row:last-child { color: var(--yellow); text-shadow: 0 0.06em 0 var(--yellow-d); }
-  #town .tag { margin: 1.1rem 0 0; max-width: 30rem; color: var(--mute); font-size: clamp(1rem, 1.5vw, 1.15rem); font-weight: 500; line-height: 1.45; }
-  #town .stack { display: grid; grid-template-columns: repeat(3, 2.6rem); grid-auto-rows: 1.5rem; gap: 0.3rem; align-self: center; }
-  #town .stack i { position: relative; border-radius: 0.3rem; background: var(--c); box-shadow: inset 0 -0.3rem 0 rgba(0,0,0,0.25); }
-  #town .stack i::before { content: ""; position: absolute; top: -0.32rem; left: 0.45rem; width: 0.62rem; height: 0.38rem; border-radius: 0.2rem 0.2rem 0 0; background: var(--c); box-shadow: 1.05rem 0 0 var(--c); }
-
-  /* Sections */
-  #town .sec { margin-top: clamp(2.4rem, 6vw, 4rem); }
-  #town .sec-head { display: flex; align-items: baseline; gap: 0.8rem; margin: 0 0 1.1rem; }
-  #town .sec h2 { margin: 0; font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.7rem); letter-spacing: -0.02em; color: var(--paper); }
-  #town .sec-count { color: var(--mute); font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-  #town .reel { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); gap: clamp(0.8rem, 2vw, 1.4rem); }
-
-  /* Episode card: a brick with studs on top */
-  #town .ep { position: relative; display: flex; flex-direction: column; min-width: 0; margin-top: 0.5rem; border-radius: 0.9rem; background: var(--panel); border: 1px solid var(--edge); box-shadow: 0 0.45rem 0 #07050b; transition: transform 200ms ease, box-shadow 200ms ease; }
-  #town .ep::before { content: ""; position: absolute; top: -0.5rem; left: 1.1rem; width: 1.2rem; height: 0.55rem; border-radius: 0.3rem 0.3rem 0 0; background: var(--panel); border: 1px solid var(--edge); border-bottom: 0; box-shadow: 1.8rem 0 0 -1px var(--panel); }
-  #town .ep:hover { transform: translateY(-4px); box-shadow: 0 0.7rem 0 #07050b; }
-  #town .media { position: relative; overflow: hidden; border-radius: 0.9rem 0.9rem 0 0; background: #050307; }
-  #town video, #town .poster { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #050307; }
-  #town video { object-fit: contain; }
-  #town .poster { object-fit: cover; filter: saturate(0.85) brightness(0.72); }
-  #town .flag { position: absolute; z-index: 2; top: 0.7rem; left: 0.7rem; padding: 0.28rem 0.55rem; border-radius: 0.35rem; background: var(--yellow); color: var(--ink); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; box-shadow: 0 0.15rem 0 var(--yellow-d); pointer-events: none; }
-  #town .flag--soon { background: #2a2236; color: var(--paper); box-shadow: 0 0.15rem 0 #000; }
-  #town .play { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); width: clamp(3rem, 6vw, 3.8rem); aspect-ratio: 1; padding: 0; display: grid; place-items: center; border: 0; border-radius: 0.75rem; background: var(--yellow); color: var(--ink); cursor: pointer; box-shadow: 0 0.3rem 0 var(--yellow-d); transition: transform 150ms ease; }
-  #town .play:hover, #town .play:focus-visible { transform: translate(-50%, calc(-50% + 2px)); box-shadow: 0 0.12rem 0 var(--yellow-d); }
-  #town .play[hidden] { display: none; }
-  #town .play svg { width: 40%; height: 40%; margin-left: 0.14rem; }
-  #town .info { display: grid; gap: 0.3rem; padding: 0.85rem 0.95rem 1rem; }
-  #town .meta { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--mute); font-size: 0.76rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-  #town .ep h3 { margin: 0; color: var(--paper); font-weight: 700; font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.2; letter-spacing: -0.01em; }
-  #town .subject { justify-self: start; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.15rem; color: var(--yellow); font-size: 0.86rem; font-weight: 700; text-decoration: none; }
-  #town a.subject:hover, #town a.subject:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
-  #town .subject svg { width: 0.7rem; height: 0.7rem; }
-
-  /* Contact: a yellow baseplate */
-  #town .call { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: clamp(3rem, 7vw, 4.6rem); padding: clamp(1.3rem, 3.5vw, 2.2rem); border-radius: 1rem; background-color: var(--yellow); color: var(--ink);
-    background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.35) 0 18%, rgba(0,0,0,0.08) 19% 24%, transparent 25%); background-size: 26px 26px; box-shadow: 0 0.5rem 0 var(--yellow-d); }
-  #town .call h2 { margin: 0; font-weight: 900; font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1; letter-spacing: -0.035em; color: var(--ink); }
-  #town .call p { margin: 0.5rem 0 0; font-weight: 500; font-size: 1rem; color: #3b2c06; }
-  #town .btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  #town .btn { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.15rem; border-radius: 0.65rem; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 0.95rem; text-decoration: none; box-shadow: 0 0.28rem 0 #000; transition: transform 120ms ease, box-shadow 120ms ease; }
-  #town .btn:hover, #town .btn:focus-visible { transform: translateY(2px); box-shadow: 0 0.1rem 0 #000; color: var(--yellow); }
-  #town a:focus-visible, #town button:focus-visible, #town video:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
-  #town .call a:focus-visible { outline-color: var(--ink); }
-
-  /* Entry animation: bricks drop in, then the curtain lifts */
-  #town-intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background-color: #0d0a14; pointer-events: none;
-    background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0 22%, transparent 24%); background-size: 22px 22px;
-    animation: town-lift 0.55s cubic-bezier(0.7, 0, 0.3, 1) 1.45s forwards; }
-  #town-intro .bricks { display: grid; grid-template-columns: repeat(3, 3.4rem); grid-template-rows: repeat(3, 2rem); gap: 0.35rem; }
-  #town-intro i { position: relative; border-radius: 0.35rem; background: var(--c); box-shadow: inset 0 -0.35rem 0 rgba(0,0,0,0.25); opacity: 0; transform: translateY(-60vh); animation: town-drop 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) forwards; animation-delay: var(--d); }
-  #town-intro i::before { content: ""; position: absolute; top: -0.4rem; left: 0.6rem; width: 0.8rem; height: 0.45rem; border-radius: 0.25rem 0.25rem 0 0; background: var(--c); box-shadow: 1.35rem 0 0 var(--c); }
-  #town-intro b { position: absolute; bottom: 18vh; left: 0; right: 0; text-align: center; font-family: "Rubik", system-ui, sans-serif; font-weight: 900; font-size: clamp(1rem, 2.4vw, 1.4rem); letter-spacing: -0.02em; color: #faf7ff; opacity: 0; animation: town-fade 0.4s ease 0.75s forwards; }
-  @keyframes town-drop { 0% { opacity: 1; transform: translateY(-60vh); } 100% { opacity: 1; transform: translateY(0); } }
-  @keyframes town-fade { to { opacity: 1; } }
-  @keyframes town-lift { to { transform: translateY(-100%); visibility: hidden; } }
-  #town .hero > *, #town .sec, #town .call { animation: town-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(1.7s + var(--i, 0) * 90ms); }
-  @keyframes town-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-
-  @media (max-width: 720px) {
-    #town .hero { grid-template-columns: minmax(0, 1fr); }
-    #town .stack { display: none; }
+  /* The town */
+  #town .game { position: relative; height: clamp(440px, 76vh, 800px); overflow: hidden; background: #2f7d45; border: 4px solid var(--ink); box-shadow: 0 0 0 4px #4a3d58, 8px 8px 0 4px rgba(0,0,0,0.35); image-rendering: pixelated; }
+  #town canvas { display: block; width: 100%; height: 100%; outline: none; cursor: default; touch-action: none; }
+  #town canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--yellow); }
+  #town .hud-title { position: absolute; top: 0.8rem; left: 0.9rem; margin: 0; padding: 0.35rem 0.6rem 0.45rem; background: rgba(11,9,18,0.82); border: 3px solid var(--ink); box-shadow: 0 0 0 2px var(--paper); color: var(--paper); font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.45rem); line-height: 1; pointer-events: none; }
+  #town .hud-title span { color: var(--yellow); }
+  #town .hud-hint { position: absolute; left: 0.9rem; bottom: 0.8rem; margin: 0; padding: 0.3rem 0.55rem; background: rgba(11,9,18,0.82); color: var(--paper); font-size: 0.9rem; line-height: 1.2; pointer-events: none; }
+  #town .hud-hint .touch { display: none; }
+  #town .pad { position: absolute; right: 0.8rem; bottom: 0.8rem; display: none; grid-template-columns: repeat(3, 3rem); grid-template-rows: repeat(3, 3rem); gap: 0.25rem; }
+  #town .pad button { display: grid; place-items: center; padding: 0; border: 3px solid var(--ink); background: rgba(250,247,255,0.88); color: var(--ink); font: 700 1.1rem/1 "Pixelify Sans", monospace; box-shadow: 0 3px 0 var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
+  #town .pad button:active, #town .pad button.on { background: var(--yellow); transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  #town .pad [data-dir="up"] { grid-area: 1 / 2; } #town .pad [data-dir="left"] { grid-area: 2 / 1; } #town .pad [data-dir="right"] { grid-area: 2 / 3; } #town .pad [data-dir="down"] { grid-area: 3 / 2; }
+  @media (pointer: coarse) {
+    #town .pad { display: grid; }
+    #town .hud-hint .keys { display: none; }
+    #town .hud-hint .touch { display: inline; }
+    #town .hud-hint { bottom: auto; top: 3.6rem; font-size: 0.8rem; }
   }
-  @media (max-width: 520px) {
-    #town .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
-    #town .info { padding: 0.7rem 0.65rem 0.8rem; }
+
+  /* Keyboard list of every building, shown only when focused */
+  #town .doors { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #town .doors:focus-within { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+  #town .doors button { font: 600 0.95rem/1.2 "Pixelify Sans", monospace; padding: 0.4rem 0.7rem; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); }
+
+  /* Dialog */
+  #town .dlg-back { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 1rem; background: rgba(8,6,12,0.74); }
+  #town .dlg-back[hidden] { display: none; }
+  #town .dlg { position: relative; display: grid; grid-template-columns: auto minmax(0, 20rem); max-width: 100%; max-height: calc(100vh - 2rem); overflow: auto; color: var(--paper); background: var(--panel); border: 4px solid var(--paper); box-shadow: 0 0 0 4px var(--ink), 10px 10px 0 4px rgba(0,0,0,0.45); }
+  #town .dlg.no-media { grid-template-columns: minmax(0, 30rem); }
+  #town .dlg-media { background: #000; border-right: 4px solid var(--ink); }
+  #town .dlg-media video, #town .dlg-media img { display: block; height: min(74vh, 680px); width: auto; aspect-ratio: 9 / 16; object-fit: contain; background: #000; }
+  #town .dlg-media img { object-fit: cover; filter: brightness(0.7); }
+  #town .dlg-body { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.5rem 1.4rem 1.4rem; }
+  #town .dlg-kicker { margin: 0; color: var(--yellow); font-size: 0.95rem; font-weight: 600; }
+  #town .dlg h2 { margin: 0; color: var(--paper); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.05; }
+  #town .dlg-note { margin: 0; color: var(--mute); font-size: 1rem; line-height: 1.35; }
+  #town .dlg-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+  #town .px-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 3px solid var(--ink); background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 1.05rem; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); }
+  #town .px-btn:hover, #town .px-btn:focus-visible { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); color: var(--ink); }
+  #town .px-btn--ghost { background: var(--paper); }
+  #town .dlg-x { position: absolute; top: 0.6rem; right: 0.6rem; width: 2.5rem; height: 2.5rem; padding: 0; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 1.1rem/1 "Pixelify Sans", monospace; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); z-index: 1; }
+  #town .dlg-x:hover, #town .dlg-x:focus-visible { background: var(--yellow); }
+  #town a:focus-visible, #town button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  @media (max-width: 680px) {
+    #town .dlg { grid-template-columns: minmax(0, 1fr); width: 100%; }
+    #town .dlg-media { border-right: 0; border-bottom: 4px solid var(--ink); display: grid; place-items: center; }
+    #town .dlg-media video, #town .dlg-media img { height: 58vh; }
+    #town .dlg-body { padding: 1rem 1rem 1.1rem; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    #town-intro { display: none; }
-    #town .hero > *, #town .sec, #town .call { animation: none; }
-    #town .ep, #town .btn, #town .play, #town .studio-tab { transition: none; }
-  }
+
+  /* Entry animation: a pixel loading screen that wipes away */
+  #town-intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0b0912; pointer-events: none; clip-path: inset(0 0 0 0); animation: ti-wipe 0.5s steps(10, end) 1.6s forwards; }
+  #town-intro .ti-title { margin: 0 0 1.4rem; font: 700 clamp(1.8rem, 6vw, 3.4rem)/1.02 "Pixelify Sans", ui-monospace, monospace; color: #faf7ff; text-align: center; }
+  #town-intro .ti-title span { display: block; color: #f6c445; }
+  #town-intro .ti-bar { display: flex; justify-content: center; gap: 6px; }
+  #town-intro .ti-bar i { width: 14px; height: 14px; background: #f6c445; opacity: 0.14; animation: ti-on 0.01s steps(1) forwards; animation-delay: calc(0.25s + var(--n) * 0.11s); }
+  @keyframes ti-on { to { opacity: 1; } }
+  @keyframes ti-wipe { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { #town-intro { display: none; } }
 </style>
 
-{% capture arrow %}<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5 M7 5h8v8"/></svg>{% endcapture %}
-
 <div id="town-intro" aria-hidden="true">
-  <div class="bricks">
-    <i style="--c:#3a82f0;--d:0.30s;grid-area:3/1"></i><i style="--c:#e5483c;--d:0.38s;grid-area:3/2"></i><i style="--c:#3fbf6a;--d:0.46s;grid-area:3/3"></i>
-    <i style="--c:#9a6bff;--d:0.56s;grid-area:2/1"></i><i style="--c:#f6c445;--d:0.64s;grid-area:2/2"></i><i style="--c:#3a82f0;--d:0.72s;grid-area:2/3"></i>
-    <i style="--c:#f6c445;--d:0.84s;grid-area:1/2"></i>
+  <div>
+    <p class="ti-title">Open Source<span>in This Town</span></p>
+    <div class="ti-bar"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i></div>
   </div>
-  <b>Open Source in This Town</b>
 </div>
 
 <main id="town">
-  <div class="shell">
-    {% include studio-tabs.html current="town" %}
+  {% include studio-tabs.html current="town" %}
 
-    <header class="hero">
-      <div style="--i:0">
-        <h1><span class="row">Open Source</span><span class="row">in This Town</span></h1>
-        <p class="tag">Blocky one-minute films. Every town has one strange rule, and one project that breaks it.</p>
-      </div>
-      <div class="stack" aria-hidden="true" style="--i:1">
-        <i style="--c:var(--blue);grid-area:3/1"></i><i style="--c:var(--red);grid-area:3/2"></i><i style="--c:var(--green);grid-area:3/3"></i>
-        <i style="--c:var(--purple);grid-area:2/1"></i><i style="--c:var(--yellow);grid-area:2/2"></i><i style="--c:var(--blue);grid-area:2/3"></i>
-        <i style="--c:var(--yellow);grid-area:1/2"></i>
-      </div>
-    </header>
+  <section class="game" aria-label="Open Source in This Town, a pixel town you can walk around">
+    <canvas id="town-canvas" tabindex="0" aria-label="Pixel town. Use the arrow keys to walk, and walk into a door to watch that film."></canvas>
+    <h1 class="hud-title">Open Source <span>in This Town</span></h1>
+    <p class="hud-hint"><span class="keys">Arrow keys to walk. Walk into a door to watch.</span><span class="touch">Use the pad to walk, or tap a house.</span></p>
+    <div class="pad" aria-hidden="true">
+      <button type="button" data-dir="up" tabindex="-1">▲</button>
+      <button type="button" data-dir="left" tabindex="-1">◀</button>
+      <button type="button" data-dir="right" tabindex="-1">▶</button>
+      <button type="button" data-dir="down" tabindex="-1">▼</button>
+    </div>
+  </section>
 
-    {% assign series_list = "open_source,business" | split: "," %}
-    {% for key in series_list %}
-      {% assign eps = town[key] %}
-      {% if eps.size > 0 %}
-        {% if key == "open_source" %}{% assign s_title = "Open Source" %}{% else %}{% assign s_title = "Business" %}{% endif %}
-        <section class="sec" style="--i:{{ forloop.index | plus: 1 }}" aria-labelledby="town-{{ key }}">
-          <div class="sec-head">
-            <h2 id="town-{{ key }}">{{ s_title }}</h2>
-            <span class="sec-count">{{ eps.size }} {% if eps.size == 1 %}episode{% else %}episodes{% endif %}</span>
-          </div>
-          <div class="reel">
-            {% for ep in eps %}
-              {% assign ep_id = key | append: "-" | append: ep.no %}
-              <article class="ep" id="{{ ep_id }}" aria-labelledby="{{ ep_id }}-title">
-                <div class="media">
-                  {% if ep.status == "soon" %}<span class="flag flag--soon">Coming soon</span>{% elsif ep.status == "preview" %}<span class="flag">{{ ep.video_label | default: "Preview" }}</span>{% endif %}
-                  {% if ep.video %}
-                    <video id="{{ ep_id }}-video" controls playsinline preload="none" width="540" height="960" poster="{{ ep.poster | relative_url }}" aria-labelledby="{{ ep_id }}-title">
-                      <source src="{{ ep.video | relative_url }}" type="video/mp4">
-                      <a href="{{ ep.video | relative_url }}">Watch {{ ep.title }}</a>
-                    </video>
-                    <button type="button" class="play" aria-label="Play {{ ep.title }}" aria-controls="{{ ep_id }}-video" hidden>
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5 21 12 6 20.5Z"/></svg>
-                    </button>
-                  {% else %}
-                    <img class="poster" src="{{ ep.poster | relative_url }}" width="540" height="960" alt="" loading="lazy" decoding="async">
-                  {% endif %}
-                </div>
-                <div class="info">
-                  {% if ep.duration %}<div class="meta"><span>{{ ep.duration }}</span></div>{% endif %}
-                  <h3 id="{{ ep_id }}-title">{{ ep.title }}</h3>
-                  {% if ep.subject_url %}<a class="subject" href="{{ ep.subject_url }}">{{ ep.subject }} {{ arrow }}</a>{% else %}<span class="subject">{{ ep.subject }}</span>{% endif %}
-                  {% if ep.watch_url %}<a class="subject" href="{{ ep.watch_url }}">Full video {{ arrow }}</a>{% endif %}
-                </div>
-              </article>
-            {% endfor %}
-          </div>
-        </section>
-      {% endif %}
-    {% endfor %}
+  <nav class="doors" aria-label="Films in town"></nav>
 
-    <section class="call" style="--i:4" aria-labelledby="town-call">
-      <div>
-        <h2 id="town-call">Bring your project to town.</h2>
-        <p>I make and promote episodes for open-source projects and products.</p>
+  <noscript>
+    <ul>
+      {% for ep in town.open_source %}<li><a href="{{ ep.video | default: ep.poster | relative_url }}">{{ ep.title }} ({{ ep.subject }})</a></li>{% endfor %}
+      {% for ep in town.business %}<li>{{ ep.title }} ({{ ep.subject }}), coming soon</li>{% endfor %}
+    </ul>
+  </noscript>
+
+  <div class="dlg-back" hidden>
+    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="town-dlg-title">
+      <button type="button" class="dlg-x" aria-label="Close">✕</button>
+      <div class="dlg-media"></div>
+      <div class="dlg-body">
+        <p class="dlg-kicker"></p>
+        <h2 id="town-dlg-title"></h2>
+        <p class="dlg-note"></p>
+        <div class="dlg-links"></div>
       </div>
-      <div class="btns">
-        {% if author.xiaohongshu %}<a class="btn" href="{{ author.xiaohongshu }}">RedNote</a>{% endif %}
-        {% if author.linkedin %}<a class="btn" href="https://www.linkedin.com/in/{{ author.linkedin }}">LinkedIn</a>{% endif %}
-        {% if author.github %}<a class="btn" href="https://github.com/{{ author.github }}">GitHub</a>{% endif %}
-      </div>
-    </section>
+    </div>
   </div>
 </main>
+
 <script>
-  (() => {
-    const players = Array.from(document.querySelectorAll("#town .media")).filter((m) => m.querySelector("video"));
-    players.forEach((player) => {
-      const video = player.querySelector("video");
-      const button = player.querySelector(".play");
-      button.hidden = false;
-      button.addEventListener("click", () => video.play().catch(() => { button.hidden = false; }));
-      video.addEventListener("playing", () => {
-        players.forEach((other) => { if (other !== player) other.querySelector("video").pause(); });
-        if (document.activeElement === button) video.focus();
-        button.hidden = true;
-      });
-      video.addEventListener("pause", () => { button.hidden = false; });
-      video.addEventListener("ended", () => { button.hidden = false; });
+  window.TOWN_DATA = {
+    os: {{ town.open_source | jsonify }},
+    biz: {{ town.business | jsonify }},
+    links: [
+      {% if author.xiaohongshu %}{ label: "RedNote", url: {{ author.xiaohongshu | jsonify }} },{% endif %}
+      {% if author.linkedin %}{ label: "LinkedIn", url: {{ author.linkedin | prepend: "https://www.linkedin.com/in/" | jsonify }} },{% endif %}
+      {% if author.github %}{ label: "GitHub", url: {{ author.github | prepend: "https://github.com/" | jsonify }} },{% endif %}
+    ]
+  };
+</script>
+<script>
+{
+  const D = window.TOWN_DATA || {};
+  const OS = D.os || [], BIZ = D.biz || [], LINKS = D.links || [];
+  const T = 16, STEP = 7, BX0 = 6, BW = 5, BH = 5, H = 26;
+  const N = Math.max(OS.length, BIZ.length + 1, 3);
+  const W = Math.max(34, BX0 + N * STEP + 4);
+  const G = 0, P = 1, TR = 2, WA = 3, B = 4, DR = 5, SG = 6;
+
+  let seed = 20261214;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+  const map = Array.from({ length: H }, () => new Array(W).fill(G));
+  const flowers = Array.from({ length: H }, () => new Array(W).fill(0));
+  const fill = (x0, y0, w, h, v) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (y >= 0 && y < H && x >= 0 && x < W) map[y][x] = v; };
+
+  fill(0, 0, W, 2, TR); fill(0, H - 2, W, 2, TR); fill(0, 0, 2, H, TR); fill(W - 2, 0, 2, H, TR);
+  fill(2, 8, W - 4, 2, P); fill(2, 18, W - 4, 2, P); fill(2, 8, 2, 12, P); fill(W - 4, 8, 2, 12, P); fill(11, 10, 2, 8, P);
+
+  const buildings = [];
+  const addB = (i, row, kind, ep) => {
+    const x = BX0 + i * STEP, y = row;
+    fill(x, y, BW, BH, B);
+    const door = { x: x + 2, y: y + BH - 1 };
+    map[door.y][door.x] = DR;
+    buildings.push({ x, y, w: BW, h: BH, kind, ep, door, i });
+  };
+  OS.forEach((ep, i) => addB(i, 3, "house", ep));
+  BIZ.forEach((ep, i) => addB(i, 13, "shop", ep));
+  addB(BIZ.length, 13, "studio", null);
+
+  const signs = [{ x: 4, y: 7, text: "Open Source St." }, { x: 4, y: 17, text: "Business St." }];
+  signs.forEach((s) => { map[s.y][s.x] = SG; });
+
+  const pondX = Math.max(14, Math.floor(W / 2) + 2);
+  if (pondX + 4 < W - 4) fill(pondX, 10, 4, 2, WA);
+  fill(6, 21, 5, 2, WA);
+  for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
+    if (map[y][x] !== G) continue;
+    const meadow = y >= 20, plaza = y >= 10 && y <= 12, gap = y >= 3 && y <= 6;
+    const p = meadow ? 0.16 : plaza ? 0.07 : gap ? 0.22 : 0.05;
+    if (rnd() < p && !(y === 2)) map[y][x] = TR;
+    else if (rnd() < 0.1) flowers[y][x] = 1 + Math.floor(rnd() * 3);
+  }
+
+  /* Draw the static world once at 16px per tile */
+  const world = document.createElement("canvas");
+  world.width = W * T; world.height = H * T;
+  const w = world.getContext("2d");
+  const r = (x, y, ww, hh, c) => { w.fillStyle = c; w.fillRect(x, y, ww, hh); };
+  const at = (x, y) => (y >= 0 && y < H && x >= 0 && x < W ? map[y][x] : TR);
+
+  const grass = (X, Y) => {
+    r(X, Y, T, T, "#5bab5e");
+    for (let k = 0; k < 4; k++) r(X + Math.floor(rnd() * 15), Y + Math.floor(rnd() * 14), 1, 2, k % 2 ? "#4c9a51" : "#6fc06f");
+  };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const X = x * T, Y = y * T, t = map[y][x];
+    if (t === P) {
+      r(X, Y, T, T, "#dcc48e");
+      for (let k = 0; k < 2; k++) r(X + Math.floor(rnd() * 14), Y + Math.floor(rnd() * 15), 2, 1, "#c8ad77");
+      if (at(x, y - 1) !== P && at(x, y - 1) !== DR) r(X, Y, T, 2, "#b8995f");
+      if (at(x, y + 1) !== P) r(X, Y + T - 2, T, 2, "#b8995f");
+      if (at(x - 1, y) !== P) r(X, Y, 2, T, "#c4a66c");
+      if (at(x + 1, y) !== P) r(X + T - 2, Y, 2, T, "#c4a66c");
+    } else if (t === WA) {
+      r(X, Y, T, T, "#3d8bd4");
+      r(X + 2 + Math.floor(rnd() * 6), Y + 4 + Math.floor(rnd() * 8), 5, 1, "#7cbcf1");
+      if (at(x, y - 1) !== WA) r(X, Y, T, 3, "#2c6fb0");
+      if (at(x, y + 1) !== WA) r(X, Y + T - 2, T, 2, "#8fd0ff");
+      if (at(x - 1, y) !== WA) r(X, Y, 2, T, "#2c6fb0");
+      if (at(x + 1, y) !== WA) r(X + T - 2, Y, 2, T, "#2c6fb0");
+    } else {
+      grass(X, Y);
+    }
+    if (t === G && flowers[y][x]) {
+      const c = ["", "#ff6b81", "#ffe066", "#ffffff"][flowers[y][x]];
+      const fx = X + 3 + Math.floor(rnd() * 8), fy = Y + 3 + Math.floor(rnd() * 8);
+      r(fx, fy, 2, 2, c); r(fx + 4, fy + 3, 2, 2, c); r(fx + 1, fy + 2, 1, 1, "#3c8a43");
+    }
+  }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const X = x * T, Y = y * T;
+    if (map[y][x] === TR) {
+      r(X + 3, Y + 13, 10, 3, "rgba(0,0,0,0.18)");
+      r(X + 6, Y + 9, 4, 6, "#6b4426");
+      r(X + 3, Y - 1, 10, 11, "#2f7d45"); r(X + 1, Y + 2, 14, 6, "#2f7d45");
+      r(X + 4, Y, 5, 3, "#46a35e"); r(X + 2, Y + 3, 3, 2, "#46a35e");
+      r(X + 2, Y + 8, 12, 2, "#256a3a");
+    } else if (map[y][x] === SG) {
+      r(X + 7, Y + 8, 2, 8, "#6b4426");
+      r(X + 1, Y + 2, 14, 7, "#7a4f25"); r(X + 2, Y + 3, 12, 5, "#a8743c"); r(X + 3, Y + 5, 10, 1, "#7a4f25");
+    }
+  }
+
+  const HOUSE = [["#d9534f", "#a83b37"], ["#3a82f0", "#275fb5"], ["#9a6bff", "#7346d6"], ["#3fbf6a", "#2b8f4e"], ["#ef8a3c", "#c06a24"]];
+  const SHOP = [["#e5483c", "#a8322a"], ["#2fa3a3", "#1f7777"], ["#c2408f", "#8f2c69"]];
+  buildings.forEach((b) => {
+    const X = b.x * T, Y = b.y * T, Wp = b.w * T;
+    const [rc, rd] = b.kind === "studio" ? ["#f6c445", "#b98b17"] : b.kind === "shop" ? SHOP[b.i % SHOP.length] : HOUSE[b.i % HOUSE.length];
+    const soon = b.ep && b.ep.status === "soon";
+    r(X + 3, Y + 79, Wp - 4, 3, "rgba(0,0,0,0.2)");
+    r(X + 2, Y + 30, Wp - 4, 50, b.kind === "shop" ? "#ece0c4" : "#f1e6cf");
+    for (let yy = Y + 34; yy < Y + 80; yy += 6) r(X + 2, yy, Wp - 4, 1, "#ddcdae");
+    r(X + Wp - 5, Y + 30, 3, 50, "#cdbb95");
+    for (let k = 0; k < 7; k++) {
+      const ins = (6 - k) * 2;
+      r(X + ins, Y + 4 + k * 4, Wp - 2 * ins, 4, rc);
+      r(X + ins, Y + 7 + k * 4, Wp - 2 * ins, 1, rd);
+    }
+    r(X + 12, Y + 4, Wp - 24, 1, "rgba(255,255,255,0.4)");
+    r(X, Y + 31, Wp, 2, rd);
+    const glass = b.kind === "studio" ? "#ffd76a" : "#9fd8f7";
+    const wy = b.kind === "shop" ? Y + 46 : Y + 40;
+    [X + 8, X + Wp - 20].forEach((wx) => {
+      r(wx, wy, 12, 11, "#5b3a22"); r(wx + 1, wy + 1, 10, 9, glass);
+      r(wx + 1, wy + 5, 10, 1, "#5b3a22"); r(wx + 6, wy + 1, 1, 9, "#5b3a22");
+      r(wx + 2, wy + 2, 3, 2, "rgba(255,255,255,0.7)");
     });
-  })();
+    if (b.kind === "shop") {
+      for (let sx = X + 2; sx < X + Wp - 2; sx += 8) { r(sx, Y + 34, 4, 8, rc); r(sx + 4, Y + 34, 4, 8, "#fff4e6"); r(sx + 1, Y + 42, 2, 1, rc); r(sx + 5, Y + 42, 2, 1, "#fff4e6"); }
+    }
+    if (b.kind === "studio") {
+      r(X + 38, Y + 8, 4, 12, "#fff3c4"); r(X + 34, Y + 12, 12, 4, "#fff3c4");
+      r(X + Wp - 10, Y + 66, 6, 5, "#e5483c"); r(X + Wp - 8, Y + 71, 2, 9, "#6b4426");
+    }
+    r(X + 33, Y + 58, 14, 22, "#5b3a22"); r(X + 35, Y + 60, 10, 20, "#8f5a30");
+    r(X + 36, Y + 62, 8, 7, "#9e6a3a"); r(X + 36, Y + 71, 8, 7, "#9e6a3a"); r(X + 42, Y + 69, 2, 2, "#f6c445");
+    if (soon) { r(X + 31, Y + 63, 18, 3, "#c48a4a"); r(X + 31, Y + 72, 18, 3, "#c48a4a"); r(X + 32, Y + 64, 1, 1, "#4a2f18"); r(X + 47, Y + 73, 1, 1, "#4a2f18"); }
+  });
+
+  /* Characters */
+  const BODY = {
+    down: ["................", ".....hhhhhh.....", "....hhhhhhhh....", "....hhhhhhhh....", "....hssssssh....", "....sesssses....", "....ssssssss....", ".....ssssss.....", "....cccccccc....", "...scccccccs....", "...scccccccs....", "....cccccccc....", "....pppppppp...."],
+    up: ["................", ".....hhhhhh.....", "....hhhhhhhh....", "....hhhhhhhh....", "....hhhhhhhh....", "....hhhhhhhh....", "....shhhhhhs....", ".....ssssss.....", "....cccccccc....", "...scccccccs....", "...scccccccs....", "....cccccccc....", "....pppppppp...."],
+    side: ["................", ".....hhhhhh.....", "....hhhhhhhh....", "....hhhhhhhh....", "....hhhsssss....", "....hhsssses....", "....hhssssss....", ".....hsssss.....", ".....cccccc.....", ".....ccsccc.....", ".....ccsccc.....", ".....cccccc.....", ".....pppppp....."]
+  };
+  const LEGS = {
+    front: [["....ppp..ppp....", "....ppp..ppp....", "....bbb..bbb...."], ["....ppp..ppp....", "....ppp..bbb....", "....bbb........."], ["....ppp..ppp....", "....bbb..ppp....", ".........bbb...."]],
+    side: [[".....pp..pp.....", ".....pp..pp.....", ".....bbb.bbb...."], ["....ppp...pp....", "...ppp....pp....", "...bbb....bbb..."], [".....pppp.......", ".....pppp.......", ".....bbbbb......"]]
+  };
+  const makeSprite = (rows, pal, flip) => {
+    const c = document.createElement("canvas"); c.width = 16; c.height = 16;
+    const g = c.getContext("2d");
+    rows.forEach((row, y) => { for (let x = 0; x < 16; x++) { const k = row[x]; if (k !== "." && pal[k]) { g.fillStyle = pal[k]; g.fillRect(flip ? 15 - x : x, y, 1, 1); } } });
+    return c;
+  };
+  const makeChar = (pal) => {
+    const out = {};
+    ["down", "up", "left", "right"].forEach((dir) => {
+      const side = dir === "left" || dir === "right";
+      const body = side ? BODY.side : BODY[dir];
+      out[dir] = (side ? LEGS.side : LEGS.front).map((legs) => makeSprite(body.concat(legs), pal, dir === "left"));
+    });
+    return out;
+  };
+  const base = { s: "#f2c9a0", e: "#1b1420", b: "#1b1420" };
+  const people = [
+    { h: "#2b1d16", c: "#f6c445", p: "#3a3f6b" },
+    { h: "#7a4a26", c: "#e5483c", p: "#2b2f4a" },
+    { h: "#e8c170", c: "#3a82f0", p: "#4a3a2a" },
+    { h: "#1b1420", c: "#3fbf6a", p: "#3a3f6b" },
+    { h: "#b0b0b8", c: "#9a6bff", p: "#2b2f4a" }
+  ].map((p) => makeChar(Object.assign({}, base, p)));
+
+  const ent = (x, y, sprite, npc) => ({ x, y, fx: x, fy: y, t: 1, moving: false, dir: "down", sprite, npc, wait: 0.5 + Math.random() * 2, parity: 0 });
+  const player = ent(5, 8, people[0], false);
+  player.dir = "right";
+  const npcs = [ent(W - 4, 12, people[1], true), ent(16, 18, people[2], true), ent(24, 9, people[3], true), ent(9, 19, people[4], true)].filter((e) => map[e.y] && map[e.y][e.x] === P);
+  const ents = [player].concat(npcs);
+
+  const occupied = (x, y, self) => ents.some((e) => e !== self && ((e.x === x && e.y === y) || (e.moving && e.fx === x && e.fy === y)));
+  const walkable = (x, y, e) => {
+    const t = at(x, y);
+    if (e.npc ? t !== P : !(t === G || t === P || t === DR)) return false;
+    return !occupied(x, y, e);
+  };
+  const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  const tryMove = (e, dir) => {
+    e.dir = dir;
+    const [dx, dy] = DIRS[dir], nx = e.x + dx, ny = e.y + dy;
+    if (!walkable(nx, ny, e)) return false;
+    e.fx = e.x; e.fy = e.y; e.x = nx; e.y = ny; e.t = 0; e.moving = true; e.parity ^= 1;
+    return true;
+  };
+
+  /* Canvas, camera and input */
+  const canvas = document.getElementById("town-canvas");
+  const frame = canvas.parentElement;
+  const ctx = canvas.getContext("2d");
+  let S = 3, dpr = 1, fontPx = 12;
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const cw = frame.clientWidth, ch = frame.clientHeight;
+    canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+    const tiles = cw < 600 ? 11 : cw < 900 ? 14 : 18;
+    S = Math.max(2, Math.round(canvas.width / (T * tiles)));
+    fontPx = Math.round(Math.max(11 * dpr, S * 4.2));
+    ctx.imageSmoothingEnabled = false;
+  };
+  new ResizeObserver(resize).observe(frame);
+  resize();
+
+  const held = [];
+  const KEYS = { ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right" };
+  const back = document.querySelector("#town .dlg-back");
+  const isOpen = () => !back.hidden;
+  const inView = () => { const rc = frame.getBoundingClientRect(); return rc.bottom > 60 && rc.top < window.innerHeight - 60; };
+  const press = (d) => { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); held.push(d); };
+  const release = (d) => { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); };
+  const facingDoor = () => buildings.find((b) => player.x === b.door.x && player.y === b.door.y + 1 && !player.moving);
+
+  window.addEventListener("keydown", (ev) => {
+    if (isOpen()) { if (ev.key === "Escape") { ev.preventDefault(); closeDlg(); } else if (ev.key === "Tab") trapTab(ev); return; }
+    const a = document.activeElement, tag = a && a.tagName;
+    if (a && a !== document.body && a !== canvas) return;
+    const d = KEYS[ev.code];
+    if (d && inView()) { ev.preventDefault(); press(d); canvas.focus({ preventScroll: true }); }
+    else if ((ev.key === "Enter" || ev.key === " ") && a === canvas) { const b = facingDoor(); if (b) { ev.preventDefault(); openB(b); } }
+  });
+  window.addEventListener("keyup", (ev) => { const d = KEYS[ev.code]; if (d) release(d); });
+  window.addEventListener("blur", () => { held.length = 0; });
+
+  frame.querySelectorAll(".pad button").forEach((btn) => {
+    const d = btn.dataset.dir;
+    const on = (ev) => { ev.preventDefault(); btn.classList.add("on"); press(d); };
+    const off = () => { btn.classList.remove("on"); release(d); };
+    btn.addEventListener("pointerdown", on);
+    ["pointerup", "pointerleave", "pointercancel"].forEach((n) => btn.addEventListener(n, off));
+    btn.addEventListener("contextmenu", (ev) => ev.preventDefault());
+  });
+
+  let camX = 0, camY = 0;
+  const viewW = () => canvas.width / S, viewH = () => canvas.height / S;
+  const pos = (e) => { const k = e.moving ? e.t : 1; return [(e.fx + (e.x - e.fx) * k) * T, (e.fy + (e.y - e.fy) * k) * T]; };
+
+  canvas.addEventListener("click", (ev) => {
+    const rc = canvas.getBoundingClientRect();
+    const wx = camX + ((ev.clientX - rc.left) * dpr) / S, wy = camY + ((ev.clientY - rc.top) * dpr) / S;
+    const b = buildings.find((b) => wx >= b.x * T && wx < (b.x + b.w) * T && wy >= b.y * T && wy < (b.y + b.h) * T);
+    if (b) openB(b);
+  });
+  canvas.addEventListener("mousemove", (ev) => {
+    const rc = canvas.getBoundingClientRect();
+    const wx = camX + ((ev.clientX - rc.left) * dpr) / S, wy = camY + ((ev.clientY - rc.top) * dpr) / S;
+    canvas.style.cursor = buildings.some((b) => wx >= b.x * T && wx < (b.x + b.w) * T && wy >= b.y * T && wy < (b.y + b.h) * T) ? "pointer" : "default";
+  });
+
+  /* Dialog */
+  const dlg = back.querySelector(".dlg"), media = dlg.querySelector(".dlg-media"), kicker = dlg.querySelector(".dlg-kicker"),
+    title = dlg.querySelector("h2"), note = dlg.querySelector(".dlg-note"), links = dlg.querySelector(".dlg-links"), xBtn = dlg.querySelector(".dlg-x");
+  let current = null;
+  const link = (label, url, ghost) => { const a = document.createElement("a"); a.className = "px-btn" + (ghost ? " px-btn--ghost" : ""); a.href = url; a.textContent = label; a.rel = "noopener"; return a; };
+  function openB(b) {
+    current = b; held.length = 0;
+    media.replaceChildren(); links.replaceChildren(); note.textContent = "";
+    if (b.kind === "studio") {
+      dlg.classList.add("no-media");
+      kicker.textContent = "Studio";
+      title.textContent = "Bring your project to town.";
+      note.textContent = "I make and promote episodes for open-source projects and products.";
+      LINKS.forEach((l, i) => links.append(link(l.label, l.url, i > 0)));
+    } else {
+      const ep = b.ep;
+      dlg.classList.remove("no-media");
+      kicker.textContent = (b.kind === "shop" ? "Business" : "Open Source") + " · " + ep.subject;
+      title.textContent = ep.title;
+      if (ep.video) {
+        const v = document.createElement("video");
+        v.controls = true; v.playsInline = true; v.preload = "metadata";
+        if (ep.poster) v.poster = ep.poster;
+        v.src = ep.video;
+        media.append(v);
+        v.play().catch(() => {});
+      } else if (ep.poster) {
+        const img = document.createElement("img"); img.src = ep.poster; img.alt = ""; media.append(img);
+      }
+      if (ep.status === "soon") note.textContent = "Coming soon" + (ep.duration ? ", " + ep.duration : "") + ".";
+      else if (ep.status === "preview") note.textContent = (ep.video_label || "Preview") + " clip. Full episode " + (ep.duration || "coming soon") + ".";
+      else if (ep.duration) note.textContent = ep.duration;
+      if (ep.subject_url) links.append(link(ep.subject + " ↗", ep.subject_url));
+      if (ep.watch_url) links.append(link("Full video ↗", ep.watch_url, true));
+    }
+    back.hidden = false;
+    xBtn.focus();
+  }
+  function closeDlg() {
+    const v = media.querySelector("video"); if (v) v.pause();
+    media.replaceChildren();
+    back.hidden = true;
+    if (current && player.x === current.door.x && player.y === current.door.y) {
+      player.fx = player.x; player.fy = player.y; player.y += 1; player.t = 1; player.moving = false;
+    }
+    player.dir = "down"; current = null;
+    canvas.focus({ preventScroll: true });
+  }
+  function trapTab(ev) {
+    const f = Array.from(dlg.querySelectorAll("button, a[href], video[controls]"));
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); }
+    else if (!ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); }
+  }
+  xBtn.addEventListener("click", closeDlg);
+  back.addEventListener("click", (ev) => { if (ev.target === back) closeDlg(); });
+
+  const nav = document.querySelector("#town .doors");
+  buildings.forEach((b) => {
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.textContent = b.kind === "studio" ? "Work with me" : b.ep.subject + ": " + b.ep.title;
+    btn.addEventListener("click", () => openB(b));
+    nav.append(btn);
+  });
+
+  /* Loop */
+  const STEP_T = 0.16;
+  const labelOf = (b) => (b.kind === "studio" ? "Work with me" : b.ep.subject + (b.ep.status === "soon" ? " · soon" : ""));
+  const drawLabel = (text, wx, wy, hot) => {
+    ctx.font = fontPx + 'px "Pixelify Sans", ui-monospace, monospace';
+    const tw = Math.ceil(ctx.measureText(text).width), pad = Math.round(fontPx * 0.45);
+    const sx = Math.round((wx - camX) * S - tw / 2 - pad), sy = Math.round((wy - camY) * S - fontPx - pad * 2);
+    ctx.fillStyle = "rgba(11,9,18,0.86)"; ctx.fillRect(sx, sy, tw + pad * 2, fontPx + pad * 2);
+    if (hot) { ctx.fillStyle = "#f6c445"; ctx.fillRect(sx, sy + fontPx + pad * 2 - Math.max(2, dpr * 2), tw + pad * 2, Math.max(2, dpr * 2)); }
+    ctx.fillStyle = hot ? "#f6c445" : "#faf7ff"; ctx.textBaseline = "top";
+    ctx.fillText(text, sx + pad, sy + pad + Math.round(fontPx * 0.05));
+  };
+
+  let last = performance.now(), clock = 0;
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
+    if (!isOpen()) {
+      ents.forEach((e) => {
+        if (e.moving) {
+          e.t += dt / (e.npc ? STEP_T * 1.8 : STEP_T);
+          if (e.t >= 1) {
+            e.t = 1; e.moving = false;
+            if (e === player && map[e.y][e.x] === DR) { const b = buildings.find((b) => b.door.x === e.x && b.door.y === e.y); if (b) openB(b); }
+          }
+        }
+        if (!e.moving) {
+          if (e === player) { if (held.length) tryMove(e, held[held.length - 1]); }
+          else if ((e.wait -= dt) <= 0) { tryMove(e, ["up", "down", "left", "right"][Math.floor(Math.random() * 4)]); e.wait = 0.3 + Math.random() * 2.4; }
+        }
+      });
+    }
+
+    const [px, py] = pos(player);
+    const vw = viewW(), vh = viewH();
+    camX = W * T <= vw ? (W * T - vw) / 2 : Math.min(Math.max(px + 8 - vw / 2, 0), W * T - vw);
+    camY = H * T <= vh ? (H * T - vh) / 2 : Math.min(Math.max(py + 8 - vh / 2, 0), H * T - vh);
+    camX = Math.round(camX * S) / S; camY = Math.round(camY * S) / S;
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = "#256a3a"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const sx0 = Math.max(0, camX), sy0 = Math.max(0, camY);
+    const sw = Math.min(W * T - sx0, vw), sh = Math.min(H * T - sy0, vh);
+    ctx.drawImage(world, sx0, sy0, sw, sh, Math.round((sx0 - camX) * S), Math.round((sy0 - camY) * S), Math.round(sw * S), Math.round(sh * S));
+
+    const near = facingDoor();
+    if (near) {
+      const bob = Math.round(Math.sin(clock * 6) * 1.5);
+      const ax = (near.door.x * T + 5 - camX) * S, ay = (near.door.y * T - 10 + bob - camY) * S;
+      ctx.fillStyle = "#f6c445";
+      for (let k = 0; k < 3; k++) ctx.fillRect(Math.round(ax + (k) * S), Math.round(ay + (2 - k) * S), Math.round((6 - k * 2) * S), S);
+    }
+
+    ents.slice().sort((a, b) => pos(a)[1] - pos(b)[1]).forEach((e) => {
+      const [ex, ey] = pos(e);
+      const legs = e.moving ? (e.t < 0.5 ? 1 + e.parity : 2 - e.parity) : 0;
+      const sxp = Math.round((ex - camX) * S), syp = Math.round((ey - 3 - camY) * S);
+      ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.fillRect(sxp + 4 * S, syp + 17 * S, 8 * S, 2 * S);
+      ctx.drawImage(e.sprite[e.dir][legs], sxp, syp, 16 * S, 16 * S);
+    });
+
+    buildings.forEach((b) => drawLabel(labelOf(b), (b.x + b.w / 2) * T, b.y * T + 4, near === b));
+    signs.forEach((s) => drawLabel(s.text, s.x * T + 8, s.y * T + 2, false));
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  if (document.fonts && document.fonts.load) document.fonts.load('16px "Pixelify Sans"');
+}
 </script>

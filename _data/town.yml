@@ -1,10 +1,9 @@
 # Open Source in This Town: every episode shown on /studio/open-source-in-this-town/
 #
-# To add an episode, add one block to the right list (newest last), put its
+# To add an episode, add one block to the right list (newest last; it becomes the next house on that street), put its
 # files in assets/studio/town/, and push. Nothing else needs to change.
 #
-#   - no: 3                                  # episode number in its series
-#     title: "Thinking Is Illegal"           # episode title
+#   - title: "Thinking Is Illegal"           # episode title
 #     subject: "Strata"                      # project or company in the episode
 #     subject_url: https://github.com/...    # where viewers can find it (optional)
 #     duration: "0:57"                       # full length (optional)
@@ -19,8 +18,7 @@
 #     -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k out.mp4
 
 open_source:
-  - no: 1
-    title: "Thinking Is Illegal"
+  - title: "Thinking Is Illegal"
     subject: "Strata"
     subject_url: https://github.com/Niko1221/Strata
     duration: "0:57"
@@ -28,8 +26,7 @@ open_source:
     poster: /assets/studio/town/strata.jpg
     status: out
 
-  - no: 2
-    title: "Every TV Has Eyeballs"
+  - title: "Every TV Has Eyeballs"
     subject: "CleanYourTV"
     subject_url: https://github.com/Gathin23/cleanyourtv
     duration: "1:06"
@@ -39,15 +36,13 @@ open_source:
     status: preview
 
 business:
-  - no: 1
-    title: "The Five-Dollar First Order"
+  - title: "The Five-Dollar First Order"
     subject: "HeyGen"
     duration: "2:37"
     poster: /assets/studio/town/heygen.jpg
     status: soon
 
-  - no: 2
-    title: "Selling the Notes, Not the Recorder"
+  - title: "Selling the Notes, Not the Recorder"
     subject: "Plaud"
     duration: "2:41"
     poster: /assets/studio/town/plaud.jpg
