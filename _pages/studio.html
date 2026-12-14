@@ -8,6 +8,12 @@ permalink: /studio/
 <style>
   #studio { --paper: #f8f5ff; --body: #cbc4d7; --lime: #c8f28a; --line: #3a3447; max-width: 1280px; padding: 0 clamp(0.55rem, 2.5vw, 1.5rem); margin: clamp(0.65rem, 2vw, 1.5rem) auto 3rem; }
   #studio .studio-shell { isolation: isolate; color: var(--paper); background: radial-gradient(ellipse at 85% 0, #35234f, transparent 55%), #15111d; border: 1px solid #352a43; border-radius: clamp(0.8rem, 2vw, 1.5rem); padding: clamp(0.9rem, 3.8vw, 2.8rem); }
+  #studio .studio-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 clamp(0.9rem, 2.4vw, 1.5rem); }
+  #studio .studio-tab { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.34rem 0.75rem; border: 1px solid #4a3d58; border-radius: 999px; color: var(--body); background: #1d1726; font-size: 0.82rem; font-weight: 650; line-height: 1.2; text-decoration: none; transition: border-color 160ms ease, color 160ms ease; }
+  #studio .studio-tab:hover, #studio .studio-tab:focus-visible { color: var(--paper); border-color: var(--lime); }
+  #studio .studio-tab:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  #studio .studio-tab[aria-current="page"] { color: #15111d; background: var(--lime); border-color: var(--lime); }
+  #studio .studio-tab-block { width: 0.62rem; height: 0.62rem; border-radius: 0.14rem; background: #ffcf3f; box-shadow: inset 0 -2px 0 #c98f12; }
   #studio .studio-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.6rem 2rem; padding: 0.2rem 0 clamp(1rem, 3vw, 2rem); border-bottom: 1px solid var(--line); }
   #studio h1 { font-size: clamp(3.25rem, 9.2vw, 6.5rem); line-height: 0.92; letter-spacing: -0.08em; margin: 0; color: var(--paper); }
   #studio h1::after { content: "."; color: var(--lime); }
@@ -67,11 +73,12 @@ permalink: /studio/
   @media (max-width: 360px) {
     #studio .studio-film:not(.studio-film--next) .studio-film-header { flex-wrap: wrap; align-content: flex-start; height: 4.65rem; }
   }
-  @media (prefers-reduced-motion: reduce) { #studio .studio-skill { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { #studio .studio-skill, #studio .studio-tab { transition: none; } }
 </style>
 
 <main id="studio">
   <div class="studio-shell">
+    {% include studio-tabs.html current="studio" %}
     <header class="studio-header">
       <h1>Studio</h1>
       <p class="studio-lead">I make short films, then build tools to make the next one.</p>

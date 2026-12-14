@@ -1,0 +1,73 @@
+# Open Source in This Town: every episode shown on /studio/open-source-in-this-town/
+#
+# To add an episode, add one block to the right list (newest last; it becomes the next house on that street), put its
+# files in assets/studio/town/, and push. Nothing else needs to change.
+#
+#   - title: "Thinking Is Illegal"           # episode title
+#     subject: "Strata"                      # project or company in the episode
+#     subject_url: https://github.com/...    # where viewers can find it (optional)
+#     duration: "0:57"                       # full length (optional)
+#     video: /assets/studio/town/xxx.mp4     # 540x960 H.264, about 5 MB (optional)
+#     video_label: "Opening"                 # set when the clip is only part of the episode
+#     poster: /assets/studio/town/xxx.jpg    # 540x960 still or cover (required)
+#     watch_url: https://...                 # full cut elsewhere (optional)
+#     status: out                            # out | preview | soon
+#     house: computer                        # building style: computer | tv | banknote | recorder (optional;
+#                                            #   leave out for a plain cottage or shop)
+#     rumor: "..."                           # one line townsfolk say about this film (optional)
+#
+# Compress a finished cut with:
+#   ffmpeg -i in.mp4 -vf scale=540:960 -c:v libx264 -preset slow -crf 26 \
+#     -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k out.mp4
+
+open_source:
+  - title: "Thinking Is Illegal"
+    subject: "Strata"
+    subject_url: https://github.com/Niko1221/Strata
+    duration: "0:57"
+    video: /assets/studio/town/strata.mp4
+    poster: /assets/studio/town/strata.jpg
+    status: out
+    house: computer
+    rumor: "Someone opened the computer house. 24,000 tiny workers inside, and only ten were working."
+
+  - title: "Every TV Has Eyeballs"
+    subject: "CleanYourTV"
+    subject_url: https://github.com/Gathin23/cleanyourtv
+    duration: "1:06"
+    video: /assets/studio/town/cleanyourtv-opening.mp4
+    video_label: "Opening"
+    poster: /assets/studio/town/cleanyourtv.jpg
+    status: preview
+    house: tv
+    rumor: "Careful. Every TV in this town has eyes. You watch it, it watches you."
+
+business:
+  - title: "The Five-Dollar First Order"
+    subject: "HeyGen"
+    duration: "2:37"
+    poster: /assets/studio/town/heygen.jpg
+    status: soon
+    house: banknote
+    rumor: "The guy in the navy hoodie says his very first order was five dollars."
+
+  - title: "Selling the Notes, Not the Recorder"
+    subject: "Plaud"
+    duration: "2:41"
+    poster: /assets/studio/town/plaud.jpg
+    status: soon
+    house: recorder
+    rumor: "Same little recorder, three times the price. People still line up for it."
+
+# The "?" house: what visitors read when they open it.
+collab:
+  kicker: "Mail for you"
+  title: "This lot is still empty."
+  letter:
+    - "Every house on this street is a project I turned into a short film. The next one could be yours."
+    - "Send me your repo or your site and we'll find the story in it together. I make a one to two minute film with English narration and Chinese and English subtitles, and it goes out on RedNote as part of In This Town."
+    - "Then your house goes up right here, drawn in the style of your film."
+  sign: "Yuzhang"
+  role: "town builder"
+  ps: "P.S. Banban will come say hi. She says hi to everyone."
+  reply: "Write back on"

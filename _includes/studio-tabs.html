@@ -1,0 +1,4 @@
+<nav class="studio-tabs" aria-label="Studio sections">
+  <a class="studio-tab" href="{{ '/studio/' | relative_url }}"{% if include.current == "studio" %} aria-current="page"{% endif %}>Studio</a>
+  <a class="studio-tab studio-tab--town" href="{{ '/studio/open-source-in-this-town/' | relative_url }}"{% if include.current == "town" %} aria-current="page"{% endif %}><span class="studio-tab-block" aria-hidden="true"></span>Open Source in This Town</a>
+</nav>
