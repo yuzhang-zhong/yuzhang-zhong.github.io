@@ -1,20 +1,17 @@
 # Open Source in This Town: every episode shown on /studio/open-source-in-this-town/
 #
-# To add a new episode, add one block to the right list below (newest last),
-# put its files in assets/studio/town/, and push. Nothing else needs to change.
+# To add an episode, add one block to the right list (newest last), put its
+# files in assets/studio/town/, and push. Nothing else needs to change.
 #
 #   - no: 3                                  # episode number in its series
-#     title: "Thinking Is Illegal"           # English title
-#     title_zh: "思考违法"                    # Chinese title (optional)
+#     title: "Thinking Is Illegal"           # episode title
 #     subject: "Strata"                      # project or company in the episode
 #     subject_url: https://github.com/...    # where viewers can find it (optional)
-#     logline: "One sentence in English."
-#     logline_zh: "一句中文介绍。"            # optional
-#     duration: "0:57"                       # length shown on the card (optional)
+#     duration: "0:57"                       # full length (optional)
 #     video: /assets/studio/town/xxx.mp4     # 540x960 H.264, about 5 MB (optional)
-#     video_label: "Opening"                 # set this when the clip is only part of the episode
+#     video_label: "Opening"                 # set when the clip is only part of the episode
 #     poster: /assets/studio/town/xxx.jpg    # 540x960 still or cover (required)
-#     watch_url: https://...                 # RedNote post or other full cut (optional)
+#     watch_url: https://...                 # full cut elsewhere (optional)
 #     status: out                            # out | preview | soon
 #
 # Compress a finished cut with:
@@ -24,11 +21,8 @@
 open_source:
   - no: 1
     title: "Thinking Is Illegal"
-    title_zh: "思考违法"
     subject: "Strata"
     subject_url: https://github.com/Niko1221/Strata
-    logline: "In this town you rent your thoughts from the cloud castle. I run mine on one 12 GB gaming card."
-    logline_zh: "在这个小镇，想事情要去云端城堡租。我用一张 12G 游戏显卡在家想。"
     duration: "0:57"
     video: /assets/studio/town/strata.mp4
     poster: /assets/studio/town/strata.jpg
@@ -36,11 +30,8 @@ open_source:
 
   - no: 2
     title: "Every TV Has Eyeballs"
-    title_zh: "电视在偷看你"
     subject: "CleanYourTV"
     subject_url: https://github.com/Gathin23/cleanyourtv
-    logline: "Every TV in town watches you back and whispers to the Ad Man. Mine gets a sleep mask."
-    logline_zh: "全镇电视都长了眼睛，晚上偷偷向广告贩子汇报。我给它戴上了眼罩。"
     duration: "1:06"
     video: /assets/studio/town/cleanyourtv-opening.mp4
     video_label: "Opening"
@@ -50,26 +41,14 @@ open_source:
 business:
   - no: 1
     title: "The Five-Dollar First Order"
-    title_zh: "第一单只有 5 美元"
     subject: "HeyGen"
-    logline: "Before writing any code, the founder sold the service by hand on the town market for five dollars."
-    logline_zh: "还没写代码，创始人先在镇上集市挂单，第一单只赚 5 美元。"
     duration: "2:37"
     poster: /assets/studio/town/heygen.jpg
     status: soon
 
   - no: 2
     title: "Selling the Notes, Not the Recorder"
-    title_zh: "卖的不是录音笔，是笔记"
     subject: "Plaud"
-    logline: "Same hardware, three times the price. What the shop really sells is the notes you would have written yourself."
-    logline_zh: "硬件没怎么变，价格是旧款的 3 倍。这家店卖的，是你本来要自己写的笔记。"
     duration: "2:41"
     poster: /assets/studio/town/plaud.jpg
     status: soon
-
-# Video skills used to make the series (shown at the bottom of the page).
-tools:
-  - name: "Roblox Style Video"
-    url: https://github.com/yuzhang-zhong/roblox-style-video
-    note: "The Agent Skill that renders every blocky shot in these episodes."
