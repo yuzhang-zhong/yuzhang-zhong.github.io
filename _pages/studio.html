@@ -34,12 +34,6 @@ permalink: /studio/
   #studio .studio-repo-cta { display: inline-flex; align-items: center; gap: 0.22rem; padding: 0.19rem 0.38rem; border: 1px solid #645476; border-radius: 0.36rem; color: var(--lime); background: #231c2b; white-space: nowrap; font-size: 0.72rem; font-weight: 650; line-height: 1.25; }
   #studio .studio-skill:hover .studio-repo-cta { text-decoration: underline; text-underline-offset: 0.16em; }
   #studio .studio-repo-cta svg { width: 0.68rem; height: 0.68rem; }
-  #studio .studio-stars { margin: 0.8rem 0 0; padding: 0.7rem 0.75rem 0.75rem; border: 1px solid #534561; border-radius: 0.8rem; background: #211a2a; }
-  #studio .studio-stars figcaption { margin: 0 0 0.5rem; color: #cbbfd8; font-size: 0.78rem; line-height: 1.3; }
-  #studio .studio-stars figcaption strong { color: var(--paper); font-weight: 650; }
-  #studio .studio-stars a { display: block; border-radius: 0.5rem; overflow: hidden; }
-  #studio .studio-stars a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-  #studio .studio-stars img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
   #studio .studio-reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.55rem, 1.55vw, 1.02rem); }
   #studio .studio-film { overflow: hidden; min-width: 0; border: 1px solid var(--line); border-radius: clamp(0.55rem, 1.3vw, 0.95rem); background: #211b29; }
   #studio .studio-film-header { padding: 0.72rem 0.72rem 0.64rem; height: 3.86rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.35rem; }
@@ -169,12 +163,6 @@ permalink: /studio/
             </a>
           </li>
         </ul>
-        <figure class="studio-stars" hidden>
-          <figcaption><strong>Roblox Style Video</strong> star history</figcaption>
-          <a href="https://star-history.com/#yuzhang-zhong/roblox-style-video&amp;Date" aria-label="Roblox Style Video star history on star-history.com">
-            <img src="https://api.star-history.com/svg?repos=yuzhang-zhong/roblox-style-video&amp;type=Date&amp;theme=dark" width="800" height="533" alt="Line chart of GitHub stars for Roblox Style Video over time" decoding="async">
-          </a>
-        </figure>
       </section>
     </div>
   </div>
@@ -189,13 +177,6 @@ permalink: /studio/
       live.onload = () => { if (live.naturalWidth > 0) img.src = live.src; };
       live.src = "https://opengraph.githubassets.com/" + day + "/yuzhang-zhong/" + img.dataset.repo;
     });
-    /* Show the star history chart only once it has loaded. */
-    const stars = document.querySelector("#studio .studio-stars");
-    if (stars) {
-      const chart = stars.querySelector("img");
-      const show = () => { if (chart.naturalWidth > 0) stars.hidden = false; };
-      if (chart.complete) show(); else chart.addEventListener("load", show);
-    }
   })();
   (() => {
     const players = Array.from(document.querySelectorAll("#studio .studio-player"));
