@@ -61,8 +61,7 @@ projects I build, with 43k+ likes and favorites.
 ✈️ Outside research, I enjoy travelling, board games, singing, and movies. I have
 visited the United States, Canada, Singapore, Malaysia, and Thailand.
 
-🌶️ I am from Chengdu, and I love spicy food. Fellow spicy-food lovers are always
-welcome to reach out.
+🌶️ I am from Chengdu, and I love spicy food. Let’s eat something spicy together if you love spicy food!
 
 ## I Am Looking For
 
