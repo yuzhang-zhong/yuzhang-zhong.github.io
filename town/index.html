@@ -4,353 +4,366 @@ permalink: /town/
 sitemap: true
 ---
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>开源小镇 Open Source in this Town</title>
-<meta name="claude:search" content="开源小镇 Open Source in this Town 的品牌落地页：每集把一个免费开源项目拍成 Roblox 风格的小镇短剧。页面有最新一集的竖屏片段、已播出的剧集卡片、一集的五步写法、做片工具和合作入口。天蓝色小镇背景、墨黑粗体中文标题、红色集数标签。">
-<meta name="description" content="每集一个免费开源项目，拍成 Roblox 小镇短剧。不懂代码也能看笑，懂的人看完就能去 GitHub 找到它。">
-<link rel="canonical" href="https://yuzhang-zhong.github.io/town/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://yuzhang-zhong.github.io/town/">
-<meta property="og:title" content="开源小镇 Open Source in this Town">
-<meta property="og:description" content="每集一个免费开源项目，拍成 Roblox 小镇短剧。不懂代码也能看笑，懂的人看完就能去 GitHub 找到它。">
+<title>Open Source in this Town</title>
+<meta name="description" content="Move your project into town. We turn open-source projects into short Roblox-style films, and every project we film moves in as a resident.">
+<meta name="claude:search" content="Open Source in this Town, an English brand landing page: big headline 'Move your project into town.', a window into the pixel town you can click to walk around, resident cards, the latest episode playing in a phone frame, a dark 'Today in town' story, five beats of an episode, the free roblox-style-video tool, the mayor's workshop projects and a 'move in' call to action. Off-white paper, ink black, the pixel town's gold as the one accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;600&display=swap">
+<script>document.documentElement.classList.add("js")</script>
 <style>
-:root{color-scheme:light dark;
---ink:light-dark(#111827,#f5f2ea);--paper:light-dark(#f5f2ea,#0f141d);--card:light-dark(#fffdf8,#171e2a);
---sky:light-dark(#76e5fe,#123a52);--sky2:light-dark(#9aeeff,#174861);--line:light-dark(#111827,#f5f2ea);
---mute:light-dark(#4b5563,#aab3c2);--red:#ef4444;--yel:#fde047;--org:#fd6a00;--night:#111827;
---sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
---mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--ink:#16131a;--paper:#f6f3ec;--mute:#6a6470;--rule:rgba(22,19,26,.13);--gold:#f1c66a;--gold-d:#b98d32;
+--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--px:"Pixelify Sans",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
-img,video{max-width:100%;height:auto;display:block}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.tag{display:inline-flex;align-items:center;gap:.35em;background:var(--red);color:#fff;font-weight:900;border:2.5px solid var(--night);border-radius:10px;padding:.18em .6em .22em;line-height:1.2;white-space:nowrap}
-.mono{font-family:var(--mono);font-weight:500}
-h1,h2,h3{margin:0;line-height:1.12;font-weight:900;letter-spacing:-.01em}
-h2{font-size:clamp(30px,4.2vw,48px)}
-p{margin:0}
+h1,h2,h3,p,figure{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,20px)}
+h2{font-weight:700;font-size:clamp(32px,4.2vw,54px);line-height:1.05;letter-spacing:-.03em}
+.sub{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:36em;margin-top:16px}
+section{padding-block:clamp(72px,10vw,140px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:600;font-size:16px;text-decoration:none;transition:background .2s}
+.btn:hover{background:#000}
+.btn.light{background:var(--paper);color:var(--ink)}
+.more{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;min-height:44px;display:inline-flex;align-items:center}
+.more:hover{text-decoration-color:var(--gold-d)}
+:focus-visible{outline:3px solid var(--gold-d);outline-offset:3px;border-radius:6px}
 
-/* top bar */
-nav.top{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:2.5px solid var(--line)}
-nav.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand .tag{font-size:17px}
-.brand .mono{font-size:13px;color:var(--ink)}
-nav.top .links{display:flex;gap:4px;flex-wrap:wrap}
-nav.top .links a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
-nav.top .links a:hover,nav.top .links a:focus-visible{background:var(--paper);outline:none}
+nav{position:sticky;top:0;z-index:10;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(246,243,236,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.mark{margin-right:auto;font:600 19px/1 var(--px);text-decoration:none;white-space:nowrap}
+.mark span{color:var(--gold-d)}
+nav .links{display:flex;gap:26px;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
 
-/* hero */
-.hero{background:var(--sky);background-image:repeating-linear-gradient(180deg,transparent 0 46px,var(--sky2) 46px 92px);border-bottom:2.5px solid var(--line);padding-top:clamp(32px,5vw,72px);padding-bottom:0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:end}
-.hero .copy{padding-bottom:clamp(40px,6vw,88px)}
-.hero h1{font-size:clamp(36px,5.2vw,64px);line-height:1.08}
-.hero h1 span{display:block}
-.hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:30em;margin-top:22px;font-weight:500}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:2.5px solid var(--line);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;background:var(--paper);color:var(--ink);font-family:inherit;box-shadow:0 4px 0 var(--line);transition:transform .12s,box-shadow .12s}
-.btn.solid{background:var(--ink);color:var(--paper)}
-.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
-.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:14px;font-weight:700}
-.facts b{font-family:var(--mono);font-size:22px;margin-right:4px}
+.hero{padding-block:clamp(48px,7vw,96px) 0}
+.hero h1{font-weight:800;font-size:clamp(48px,8vw,116px);line-height:.95;letter-spacing:-.045em;max-width:9.5em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.05em}
+.hero h1 .ln>span{display:inline-block}
+.hero .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:28px}
+.hero .sub{margin-top:0}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 
-.screen{position:relative;justify-self:center;width:min(100%,340px);margin-bottom:-2.5px}
-.screen .frame{border:3px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;overflow:hidden;background:#000;aspect-ratio:9/13;box-shadow:12px 0 0 var(--line)}
-.screen video{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.screen .tag{position:absolute;left:-14px;top:22px;font-size:16px;transform:rotate(-4deg)}
-.sound{position:absolute;right:12px;top:12px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--night);background:var(--yel);color:var(--night);font:700 14px var(--sans);cursor:pointer}
-.sound:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.town{margin-top:clamp(40px,5vw,64px)}
+.window{position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:16/7;background:#3f6a37;text-decoration:none;color:#fff}
+.window img{position:absolute;inset:0;width:112%;max-width:none;height:100%;object-fit:cover;image-rendering:pixelated}
+.window .cap{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:14px;background:rgba(22,19,26,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:12px 16px;border-radius:12px;font:500 16px/1.2 var(--px)}
+.window .cap b{color:var(--gold);font-weight:600}
+.window:hover .cap{background:rgba(22,19,26,.92)}
+.town .note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:14px;font-size:14.5px;color:var(--mute)}
 
-/* episodes */
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(24px,3vw,40px)}
-.head p{max-width:34em;color:var(--mute);font-size:17px}
-.eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-.ep{background:var(--card);border:2.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--line)}
-.ep .pic{position:relative;aspect-ratio:3/4;background:#000;overflow:hidden}
-.ep .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ep .pic .tag{position:absolute;left:12px;bottom:12px;font-size:15px}
-.ep .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.ep h3{font-size:clamp(20px,1.9vw,24px)}
-.rumor{color:var(--mute);font-size:15px;flex:1}
-.rumor::before{content:"镇上传闻 ";font-weight:700;color:var(--ink)}
-.proj{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:2px dashed color-mix(in srgb,var(--line) 30%,transparent);padding-top:12px}
-.proj .mono{font-size:15px}
-.proj a{font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid var(--red);min-height:32px;display:inline-flex;align-items:center}
-.state{font-size:13px;font-weight:700;color:var(--mute)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,32px);margin-top:clamp(36px,4.5vw,64px)}
+.card{text-decoration:none;color:inherit}
+.card .ph{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#000}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .9s var(--ease)}
+.card:hover .ph img{transform:scale(1.04)}
+.card .no{font-size:13.5px;color:var(--mute);margin-top:16px}
+.card h3{font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+.card .role{margin-top:6px}
+.card .ep{font-size:14.5px;color:var(--mute);margin-top:10px}
+.card .gh{display:inline-block;font-size:14.5px;font-weight:600;margin-top:6px;text-underline-offset:3px}
+.card.empty .ph{background:transparent;border:1.5px dashed rgba(22,19,26,.4);display:grid;place-items:center;text-align:center;padding:24px;transition:border-color .3s}
+.card.empty:hover .ph{border-color:var(--ink)}
+.card.empty .ph p{font:500 18px/1.4 var(--px);color:var(--mute)}
 
-.street{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);align-items:start}
-.street h3{font-size:24px}
-.street p{color:var(--mute);margin-top:10px;font-size:15px}
-.biz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.bz{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border:2.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
-.bz img{width:96px;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 30%;border-radius:8px}
-.bz b{display:block;font-size:17px;line-height:1.3}
-.bz span{font-size:14px;color:var(--mute)}
-.bz .tag.blue{color:#fff}
-.tag.blue{background:#2563eb;font-size:13px;border-width:2px;padding:.1em .5em;margin-bottom:6px}
+.latest{border-top:1px solid var(--rule)}
+.latest .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.latest video{width:min(100%,340px);aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;justify-self:center}
+.latest .vid{position:relative;justify-self:center}
+.sound{position:absolute;right:12px;bottom:12px;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:rgba(22,19,26,.8);color:#fff;font:600 13px var(--sans);cursor:pointer}
+.latest .acts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;align-items:center}
 
-/* shops */
-.blocks{display:grid;gap:clamp(24px,3vw,36px)}
-.block{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px 32px;border-top:2.5px solid var(--line);padding-top:18px}
-.block h3{font-size:20px;line-height:1.3}
-.block h3 small{display:block;font-family:var(--mono);font-weight:500;font-size:13px;color:var(--mute);margin-top:4px}
-.shoplist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.shop{display:flex;flex-direction:column;gap:6px;border:2px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);text-decoration:none;color:inherit;box-shadow:0 3px 0 var(--line);transition:transform .12s,box-shadow .12s}
-.shop:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--line)}
-.shop:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.shop b{font-size:17px;line-height:1.3}
-.shop .mono{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
-.shop p{font-size:14.5px;color:var(--mute);line-height:1.55;flex:1}
-.shop .go{font-size:13px;font-weight:700;align-self:flex-start;border-bottom:2px solid var(--red)}
-.shop .award{align-self:flex-start;background:var(--yel);color:#111827;border:2px solid #111827;border-radius:6px;font-size:12px;font-weight:700;padding:0 .45em}
-@media (max-width:900px){.block{grid-template-columns:minmax(0,1fr)}.shoplist{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.shoplist{grid-template-columns:minmax(0,1fr)}}
+.today{background:var(--ink);color:var(--paper)}
+.today .when{font-size:15px;color:#a8a1ad}
+.today .who{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:15px;color:#d6d0da;flex-wrap:wrap}
+.today .who img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 25%}
+.story{font-weight:500;font-size:clamp(24px,3vw,40px);line-height:1.3;letter-spacing:-.015em;margin-top:28px;max-width:28em}
+.story .w{opacity:.18;transition:opacity .5s}
+.story .w.on{opacity:1}
+.past{margin-top:44px;display:grid;gap:16px;border-top:1px solid rgba(246,243,236,.15);padding-top:24px}
+.past p{color:#d6d0da;font-size:16px;max-width:52em}
+.past span{font-size:14px;color:#a8a1ad;display:block}
 
-/* recipe */
-.recipe{background:var(--night);color:#f5f2ea}
-.recipe .head p{color:#aab3c2}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.st figure{margin:0}
-.st img{aspect-ratio:9/14;width:100%;object-fit:cover;object-position:center 45%;border-radius:14px;border:2.5px solid #f5f2ea}
-.st figcaption{margin-top:12px}
-.st b{display:block;font-size:18px;font-weight:900;line-height:1.3}
-.st span{display:block;font-size:14px;color:#aab3c2;margin-top:4px}
-.st:nth-child(3) img{border-color:var(--yel)}
-.st:nth-child(3) b{color:var(--yel)}
-.origin{margin-top:36px;max-width:44em;font-size:16px;color:#d7dce4;border-left:4px solid var(--red);padding-left:16px}
+.beats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:clamp(36px,4.5vw,64px)}
+.beat img{aspect-ratio:9/14;width:100%;object-fit:cover;object-position:center 45%;border-radius:12px}
+.beat b{display:block;font-weight:700;font-size:17px;margin-top:14px}
+.beat p{color:var(--mute);font-size:14.5px;line-height:1.5;margin-top:2px}
 
-/* tool */
-.tool .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.tool img{border:2.5px solid var(--line);border-radius:18px;box-shadow:8px 8px 0 var(--line);width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
-.tool p.big{font-size:clamp(17px,1.6vw,19px);margin-top:18px}
-.tool ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.tool li{padding-left:22px;position:relative}
-.tool li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;background:var(--org);border:2px solid var(--line);border-radius:2px}
+.tool{border-top:1px solid var(--rule)}
+.tool .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.tool img{border-radius:16px;width:100%;aspect-ratio:2/1;object-fit:cover}
+.tool .acts{margin-top:28px}
 
-/* mail */
-.mail{background:var(--sky);background-image:repeating-linear-gradient(180deg,transparent 0 46px,var(--sky2) 46px 92px);border-top:2.5px solid var(--line)}
-.letter{max-width:760px;margin:0 auto;background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,48px);box-shadow:10px 10px 0 var(--line);position:relative}
-.letter .tag{position:absolute;top:-18px;right:24px;font-size:16px;transform:rotate(3deg)}
-.letter p{margin-top:16px;font-size:17px}
-.letter .sign{margin-top:24px;font-weight:700}
-.letter .cta{margin-top:30px}
+.shops{margin-top:clamp(32px,4vw,52px);border-top:1px solid var(--rule)}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) auto;gap:24px;align-items:baseline;padding-block:20px;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit}
+.shop b{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.shop p{color:var(--mute)}
+.shop span{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.shop:hover b{text-decoration:underline;text-underline-offset:4px}
+.shops+.more{margin-top:20px}
 
-footer{background:var(--night);color:#aab3c2;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
-footer .tag{font-size:15px;border-color:#f5f2ea}
-footer a{color:#f5f2ea}
+.movein{background:var(--gold)}
+.movein h2{font-size:clamp(40px,6.4vw,92px);line-height:.98;letter-spacing:-.04em;max-width:11em}
+.movein .sub{color:var(--ink);opacity:.8}
+.movein .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:36px}
+.movein .now{margin-top:20px;font-size:15px}
 
-@media (max-width:900px){
-.hero .wrap,.tool .wrap,.street{grid-template-columns:minmax(0,1fr)}
-.hero .copy{padding-bottom:8px}
-.screen{width:min(78%,300px)}
-.eps{grid-template-columns:repeat(2,minmax(0,1fr))}
-.steps{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(170px,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.st{scroll-snap-align:start}
+footer{padding-block:32px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes pan{from{transform:translateX(0)}to{transform:translateX(-10.7%)}}
+.js .hero h1 .ln>span{animation:rise .9s var(--ease) both}
+.js .hero h1 .ln:nth-child(2)>span{animation-delay:.08s}
+.window img{animation:pan 26s ease-in-out infinite alternate}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+.latest .wrap,.tool .wrap{grid-template-columns:minmax(0,1fr)}
+.res{grid-template-columns:repeat(2,minmax(0,1fr))}
+.beats{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(170px,40%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.beat{scroll-snap-align:start}
+nav .links{display:none}
+.window{aspect-ratio:4/3}
+.window img{width:150%}
+@keyframes pan{to{transform:translateX(-33.3%)}}
 }
 @media (max-width:600px){
-.biz{grid-template-columns:minmax(0,1fr)}
-.eps{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 14px;gap:14px}
-.ep{scroll-snap-align:start;box-shadow:4px 4px 0 var(--line)}
-.brand .mono{display:none}
-nav.top .wrap{flex-wrap:nowrap;gap:6px;padding-block:8px}
-.brand .tag{font-size:15px}
-nav.top .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}
-nav.top .links a{padding:6px 8px;font-size:14px;min-height:36px;white-space:nowrap}
+body{font-size:16px}
+.res{grid-template-columns:minmax(0,1fr)}
+.card .ph{aspect-ratio:5/4}
+.card.empty .ph{aspect-ratio:2/1}
+.shop{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.shop p{grid-column:1/-1;grid-row:2}
+.beats{grid-auto-columns:62%}
+.window{aspect-ratio:1/1}
+.window img{width:220%}
+@keyframes pan{to{transform:translateX(-54.5%)}}
+.mark{font-size:17px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.js .rv{opacity:1;transform:none}
+.story .w{opacity:1}
+}
 </style>
 </head>
 <body>
 
-<nav class="top" aria-label="主导航">
+<nav id="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="tag">开源小镇</span><span class="mono">Open Source in this Town</span></a>
+    <a class="mark" href="#top">Open Source <span>in this Town</span></a>
     <div class="links">
-      <a href="#episodes">剧集</a>
-      <a href="#shops">自家的店</a>
-      <a href="#recipe">怎么拍</a>
-      <a href="#mail">合作</a>
-      <a href="https://yuzhang-zhong.github.io/studio/open-source-in-this-town/">像素小镇 ↗</a>
+      <a href="#residents">Residents</a>
+      <a href="#today">Today</a>
+      <a href="#episode">How it's made</a>
+      <a href="#workshop">Workshop</a>
     </div>
+    <a class="btn" href="#move-in">Move in</a>
   </div>
 </nav>
 
-<header class="band hero" id="top">
+<header class="hero" id="top">
   <div class="wrap">
-    <div class="copy">
-      <h1><span>全镇都在开派对，</span><span>只有我在 huss huss huss。</span></h1>
-      <p class="lede">每集挑一个免费开源项目，拍成一部 Roblox 小镇短剧。不懂代码也能看笑，懂的人看完就能去 GitHub 找到它。</p>
-      <div class="cta">
-        <a class="btn solid" href="#episodes">看已播出的剧集</a>
-        <a class="btn" href="https://xhslink.com/m/7xuJfBEetua">去小红书关注</a>
+    <h1><span class="ln"><span>Move your project</span></span><span class="ln"><span>into town.</span></span></h1>
+    <div class="row">
+      <p class="sub">We make short Roblox-style films about open-source projects. Each project we film becomes a resident of this town.</p>
+      <div class="acts">
+        <a class="btn" href="#move-in">Move your project in</a>
+        <a class="more" href="#residents">Meet the residents</a>
       </div>
-      <div class="facts"><span><b>3</b>集已播出</span><span><b>1</b>分钟左右一集</span><span><b>21</b>个自家开源项目</span><span>小红书 · 抖音</span></div>
     </div>
-    <div class="screen">
-      <span class="tag">开源小镇 #3</span>
-      <div class="frame">
-        <video id="clip" src="media/yogurt.mp4" poster="media/f1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="开源小镇第 3 集 Yogurt 片段"></video>
-      </div>
-      <button class="sound" id="sound" type="button" aria-pressed="false">打开声音</button>
+    <div class="town rv">
+      <a class="window" href="https://yuzhang-zhong.github.io/studio/open-source-in-this-town/" aria-label="Walk around the pixel town">
+        <img src="media/town.jpg" alt="The pixel town: a computer-shaped house, a TV-shaped house, a cobblestone street and the fountain square with two townsfolk and Banban the cat" width="1227" height="560">
+        <span class="cap"><b>Walk around town</b> Arrow keys to walk, Space to talk</span>
+      </a>
+      <p class="note"><span>Every house is an episode. Walk in to watch it.</span><span>Works in any browser, nothing to install.</span></p>
     </div>
   </div>
 </header>
 
 <main>
-<section class="band" id="episodes">
+<section id="residents">
   <div class="wrap">
     <div class="head">
-      <h2>镇上已经播出的</h2>
-      <p>每一集都是一个镇民的麻烦，和一个没多少人知道的开源项目。片尾会告诉你去 GitHub 搜什么。</p>
-    </div>
-    <div class="eps" id="eps"></div>
-
-    <div class="street">
       <div>
-        <h3>隔壁商业街</h3>
-        <p>Business in this Town 是同一个镇上的另一条街，讲的是商业产品背后的生意。同一批居民，蓝色标签。</p>
+        <h2 class="rv">Residents</h2>
+        <p class="sub rv">Each card shows who the project is in town, the episode it appears in, and where to find it.</p>
       </div>
-      <div class="biz" id="biz"></div>
     </div>
+    <div class="res" id="res"></div>
   </div>
 </section>
 
-<section class="band" id="shops">
+<section class="latest" id="latest">
   <div class="wrap">
-    <div class="head">
-      <h2>镇上自家的店</h2>
-      <p>这些是造镇的人自己做的开源项目，全部免费。拍片的工具、给 Agent 用的工具、生活里的小东西，都在这条街上。</p>
+    <div class="vid rv">
+      <video id="clip" src="media/yogurt.mp4" poster="media/f1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A clip from episode 3, Yogurt"></video>
+      <button class="sound" id="sound" type="button" aria-pressed="false">Sound on</button>
     </div>
-    <div class="blocks" id="shopblocks"></div>
+    <div>
+      <p class="sub rv" style="margin-top:0">Latest episode</p>
+      <h2 class="rv" style="margin-top:8px">Everyone's computer went to the party. Except mine.</h2>
+      <p class="sub rv">During meetings, every computer in town runs off to a party in the cloud. One old laptop stays home and keeps the notes to itself. It's Yogurt, an app that takes meeting notes on your own computer.</p>
+      <div class="acts rv">
+        <a class="btn" href="https://xhslink.com/m/7xuJfBEetua">Watch on Xiaohongshu</a>
+        <a class="more" href="https://github.com/FrigadeHQ/yogurt">Yogurt on GitHub</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band recipe" id="recipe">
+<section class="today" id="today">
   <div class="wrap">
-    <div class="head">
-      <h2>一集是这样写成的</h2>
-      <p>每一集都走同一条路。下面是第 3 集 Yogurt 的真实画面。</p>
-    </div>
-    <div class="steps" id="steps"></div>
-    <p class="origin">这个梗来自 TikTok 上的 husshusshuss：别人都在开派对，一个 Roblox 小孩躲在角落练习，最后当众赢了。在开源小镇，练习换成了用开源项目，派对换成了付费、上云和老一套。</p>
+    <h2 class="rv">Today in town</h2>
+    <p class="when rv" style="margin-top:12px"><span id="tdate"></span> · The residents visit each other. A new story every day.</p>
+    <div class="who rv" id="twho"></div>
+    <p class="story" id="tstory"></p>
+    <div class="past" id="tpast" hidden></div>
   </div>
 </section>
 
-<section class="band tool" id="tool">
+<section id="episode">
+  <div class="wrap">
+    <h2 class="rv">How an episode is made</h2>
+    <p class="sub rv">One to two minutes long, with Chinese and English subtitles. Every episode follows the same five steps.</p>
+    <div class="beats" id="beats"></div>
+  </div>
+</section>
+
+<section class="tool" id="tool">
   <div class="wrap">
     <div>
-      <h2>拍这个小镇的工具，也是开源的</h2>
-      <p class="big">每一集都用 roblox-style-video 做出来。它是一个给编程助手用的技能：你写剧本，它安排镜头，在本地渲染出带声音和字幕的竖屏视频。</p>
-      <ul>
-        <li>支持 Claude Code、Codex、Cursor 和 GitHub Copilot</li>
-        <li>本地渲染免费，不需要 Roblox Studio</li>
-        <li>MIT 协议，可以拿去拍你自己的小镇</li>
-        <li>同一套做法还有我的世界风格和乐高风格两个版本</li>
-      </ul>
-      <div class="cta"><a class="btn solid" href="https://github.com/yuzhang-zhong/roblox-style-video">在 GitHub 上看</a></div>
+      <h2 class="rv">Make your own episode, free</h2>
+      <p class="sub rv">Every episode is made with roblox-style-video, an open-source skill for coding agents. You write the script. It plans the shots and renders a vertical video with voice and subtitles on your own computer. It works with Claude Code, Codex, Cursor and GitHub Copilot, and it's MIT licensed.</p>
+      <div class="acts rv"><a class="btn" href="https://github.com/yuzhang-zhong/roblox-style-video">Get it on GitHub</a></div>
     </div>
-    <img src="media/tool-collage.jpg?v=2" alt="用 roblox-style-video 拍出的五集画面：开源小镇第 1、2、3 集和商业街第 1、2 集" width="1600" height="800" loading="lazy">
+    <img class="rv" src="media/tool-collage.jpg?v=2" alt="Stills from five episodes made with roblox-style-video" width="1600" height="800" loading="lazy">
   </div>
 </section>
 
-<section class="band mail" id="mail">
-  <div class="letter">
-    <span class="tag">镇长信箱</span>
-    <h2>下一栋房子，可以是你的项目</h2>
-    <p>镇上每一栋房子，都是我拍成短片的一个项目。如果你做了一个开源项目或产品，把仓库或网站发给我，我们一起在里面找到它的故事。</p>
-    <p>我会做一部一到两分钟的小镇短剧，配中英文字幕，作为开源小镇的一集发在小红书。然后你的房子就会盖在像素小镇的街上。</p>
-    <p class="sign">Yuzhang，造镇的人</p>
-    <div class="cta">
-      <a class="btn solid" href="https://xhslink.com/m/7xuJfBEetua">小红书私信</a>
-      <a class="btn" href="https://github.com/yuzhang-zhong">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/yuzhang-zhong">LinkedIn</a>
+<section id="workshop">
+  <div class="wrap">
+    <h2 class="rv">From the mayor's workshop</h2>
+    <p class="sub rv">Open-source projects by Yuzhang, who makes the town. They haven't had their own episode yet.</p>
+    <div class="shops" id="shops"></div>
+    <a class="more rv" href="https://github.com/yuzhang-zhong?tab=repositories">All 21 projects on GitHub</a>
+  </div>
+</section>
+
+<section class="movein" id="move-in">
+  <div class="wrap">
+    <h2 class="rv">Your project could live here.</h2>
+    <p class="sub rv">Send us your repo. We'll work out who it is in town, film a one-to-two-minute episode with Chinese and English subtitles, and post it on Xiaohongshu. Then it moves in with its own resident card.</p>
+    <p class="now rv">Right now we're filming AI agents and Skills.</p>
+    <div class="acts rv">
+      <a class="btn" href="https://xhslink.com/m/7xuJfBEetua">Message us on Xiaohongshu</a>
+      <a class="more" href="https://github.com/yuzhang-zhong">GitHub</a>
+      <a class="more" href="https://www.linkedin.com/in/yuzhang-zhong">LinkedIn</a>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="band">
+<footer>
   <div class="wrap">
-    <span class="tag">开源小镇</span>
-    <span>一个镇，每集一个开源项目。由 Yuzhang 制作。</span>
-    <a href="https://yuzhang-zhong.github.io/studio/open-source-in-this-town/">去像素小镇逛逛 ↗</a>
+    <span>Open Source in this Town · Made by Yuzhang</span>
+    <a class="more" href="https://yuzhang-zhong.github.io/studio/open-source-in-this-town/">Walk around the pixel town</a>
   </div>
 </footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const eps=[
-  {n:3,title:"全镇电脑都去开派对，只有我的不去",proj:"Yogurt",url:"https://github.com/FrigadeHQ/yogurt",pic:"media/yogurt-cover.jpg",own:true,rumor:"开会的时候，全镇电脑都跑去云端开派对。只有一台旧电脑留在桌上，记下了每一句。",state:"12 月 14 日播出"},
-  {n:2,title:"镇上每台电视都长了眼睛",proj:"CleanYourTV",url:"https://github.com/Gathin23/cleanyourtv",pic:"media/cleanyourtv.jpg",rumor:"小心。这个镇上的电视都有眼睛，你看它，它也在看你。",state:""},
-  {n:1,title:"在这个镇上，思考是违法的",proj:"Strata",url:"https://github.com/Niko1221/Strata",pic:"media/strata.jpg",rumor:"有人打开了电脑屋，里面有两万四千个小工人，只有十个在干活。",state:""}
+const $=id=>document.getElementById(id);
+const R=[
+  {id:"strata",no:"001",st:"open",name:"Strata",role:"The one who thinks at home. Runs big AI models on your own computer.",ep:"Ep. 01 · In this town, thinking is illegal",url:"https://github.com/Niko1221/Strata",pic:"media/strata.jpg"},
+  {id:"cleanyourtv",no:"002",st:"open",name:"CleanYourTV",role:"Takes the eyes off every TV in town. Turns off ads and tracking on Android and Google TVs.",ep:"Ep. 02 · Every TV in town grew eyes",url:"https://github.com/Gathin23/cleanyourtv",pic:"media/cleanyourtv.jpg"},
+  {id:"yogurt",no:"003",st:"open",name:"Yogurt",role:"The old computer that skipped the party. Meeting notes that stay on your machine.",ep:"Ep. 03 · Everyone's computer went to the party. Except mine",url:"https://github.com/FrigadeHQ/yogurt",pic:"media/yogurt-cover.jpg"},
+  {id:"plaud",no:"B02",st:"biz",name:"Plaud",role:"The recorder at the corner of the table. Knows who should do the work.",ep:"Business St. 02 · After the meeting, who does the work?",pic:"media/plaud.jpg"},
+  {id:"heygen",no:"B01",st:"biz",name:"HeyGen",role:"The stand-in who goes on camera. Its first job paid five dollars.",ep:"Business St. 01 · Coming soon",pic:"media/heygen.jpg"}
 ];
-document.getElementById("eps").innerHTML=eps.map(e=>`<article class="ep">
-  <div class="pic"><img src="${esc(e.pic)}" alt="开源小镇第 ${e.n} 集封面" loading="lazy">${e.own?"":`<span class="tag">开源小镇 #${e.n}</span>`}</div>
-  <div class="body"><span class="state">${esc(e.state)}</span><h3>${esc(e.title)}</h3><p class="rumor">${esc(e.rumor)}</p>
-  <div class="proj"><span class="mono">${esc(e.proj)} · 免费开源</span><a href="${esc(e.url)}">GitHub ↗</a></div></div></article>`).join("");
+const byId=Object.fromEntries(R.map(r=>[r.id,r]));
+const nextNo=String(R.filter(r=>r.st==="open").length+1).padStart(3,"0");
+$("res").innerHTML=R.map((r,i)=>`<article class="card rv" style="--d:${i%3}">
+  <div class="ph"><img src="${esc(r.pic)}" alt="Cover of the ${esc(r.name)} episode" loading="lazy"></div>
+  <p class="no">No. ${esc(r.no)} · ${r.st==="biz"?"Business Street":"Open Source Street"}</p>
+  <h3>${esc(r.name)}</h3><p class="role">${esc(r.role)}</p>
+  <p class="ep">${esc(r.ep)}</p>${r.url?`<a class="gh" href="${esc(r.url)}">GitHub</a>`:""}</article>`).join("")+
+  `<a class="card empty rv" style="--d:2" href="#move-in"><div class="ph"><p>This house is empty.<br>It could be yours.</p></div><p class="no">No. ${nextNo} · Open Source Street</p><h3>Your project</h3><p class="role">The next project we film moves in here.</p></a>`;
 
-const biz=[
-  {n:2,title:"开完会，到底谁干活？",proj:"Plaud",pic:"media/plaud.jpg",state:"12 月 15 日播出"},
-  {n:1,title:"第一单只有五美元",proj:"HeyGen",pic:"media/heygen.jpg",state:"即将播出"}
+
+const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const drawToday=list=>{
+  list=list.filter(v=>v&&v.date&&byId[v.from]&&byId[v.to]).sort((x,y)=>y.date.localeCompare(x.date));
+  if(!list.length)return;
+  const t=list[0],a=byId[t.from],b=byId[t.to];
+  $("tdate").textContent=fmt(t.date);
+  $("twho").innerHTML=`<img src="${esc(a.pic)}" alt="">${esc(a.name)} visited <img src="${esc(b.pic)}" alt="">${esc(b.name)}`;
+  $("tstory").innerHTML=t.text.split(/\s+/).map(w=>`<span class="w">${esc(w)}</span>`).join(" ");
+  const past=list.slice(1,4);
+  $("tpast").hidden=!past.length;
+  $("tpast").innerHTML=past.map(v=>`<div><span>${esc(fmt(v.date))} · ${esc(byId[v.from].name)} → ${esc(byId[v.to].name)}</span><p>${esc(v.text)}</p></div>`).join("");
+  wordsIn();
+};
+let storyObs;
+const wordsIn=()=>{
+  const ws=[...document.querySelectorAll("#tstory .w")];
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){ws.forEach(w=>w.classList.add("on"));return}
+  storyObs&&storyObs.disconnect();
+  storyObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ws.forEach((w,i)=>setTimeout(()=>w.classList.add("on"),i*45));storyObs.disconnect()}},{threshold:.3});
+  storyObs.observe($("tstory"));
+};
+drawToday([{date:"2026-12-17",from:"yogurt",to:"cleanyourtv",text:"Yogurt knocked on CleanYourTV's door with today's meeting notes. \"During the meeting, the TV in the living room seemed to be listening.\" CleanYourTV switched the TV's eyes off. \"Now you're the only one taking notes.\" They sat on the doorstep until dark. Neither of them went to the cloud."}]);
+fetch("today.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d)&&d.length)drawToday(d)}).catch(()=>{});
+
+const beats=[
+  ["f1.jpg","The town","One odd rule: in this town, every computer\u2026"],
+  ["f2.jpg","It gets worse","Three things, each one worse. Even the goldfish is on the cloud."],
+  ["f3.jpg","The fix","The hero quietly uses an open-source project. huss huss huss."],
+  ["f4.jpg","The turn","The boss asks. Only one person in town has the answer."],
+  ["f5.jpg","The card","What the project is, and where to get it."]
 ];
-document.getElementById("biz").innerHTML=biz.map(b=>`<div class="bz"><img src="${esc(b.pic)}" alt="商业街第 ${b.n} 集封面" loading="lazy"><div><span class="tag blue">商业街 #${b.n}</span><b>${esc(b.title)}</b><span>${esc(b.proj)} · ${esc(b.state)}</span></div></div>`).join("");
+$("beats").innerHTML=beats.map((b,i)=>`<figure class="beat rv" style="--d:${i}"><img src="media/${b[0]}" alt="" loading="lazy"><b>${i+1}. ${esc(b[1])}</b><p>${esc(b[2])}</p></figure>`).join("");
 
 const H="https://yuzhang-zhong.github.io/",G="https://github.com/yuzhang-zhong/";
 const shops=[
-  {name:"做视频",en:"video skills",items:[
-    {t:"Roblox 风格短片",r:"roblox-style-video",d:"写好剧本，出一部带配音和字幕的 Roblox 风格竖屏短片，本地渲染免费。开源小镇就是用它拍的。",u:H+"roblox-style-video/"},
-    {t:"我的世界风格短片",r:"minecraft-style-video",d:"方块世界的短片，角色、怪物和方块在每个镜头里都长得一样。",u:H+"minecraft-style-video/"},
-    {t:"乐高定格短片",r:"lego-style-video",d:"从一个故事做出乐高定格动画，小人从头到尾保持一致。",u:H+"lego-style-video/"}]},
-  {name:"给 Agent 用",en:"agent tools",items:[
-    {t:"AnyAPP to Personal Agents",r:"AnyAPP-to-PersonalAgents",d:"把每天在 App 里做的事，变成个人 Agent 能反复用的技能和流程。附 30 个国内外例子。",u:G+"AnyAPP-to-PersonalAgents"},
-    {t:"Relay",r:"Relay",d:"本地的多 Agent 协作台：几个 Agent 一起干活，关键一步等你批准，交接都有版本。",u:H+"Relay/"},
-    {t:"TraceFork",r:"TraceFork",d:"把两次网页或界面 Agent 的操作并排对齐，看它们从哪一步走岔、又在哪里汇合。",u:H+"TraceFork/",a:"EMNLP 2026 Demo"},
-    {t:"README GEO Editor",r:"README-GEO-editor",d:"一句一句审 README 的改写，让人和 AI 都更容易读懂、引用你的项目。",u:G+"README-GEO-editor"},
-    {t:"skill-onboarding",r:"skill-onboarding",d:"装好一个 Agent 技能后，给它生成一页本机用法速查卡，缺什么依赖一眼看到。",u:H+"skill-onboarding/"},
-    {t:"API Guard",r:"API-Guard",d:"API 密钥存在系统钥匙串里，要用的时候才交给程序，不再写进明文文件。",u:H+"API-Guard/"},
-    {t:"论文笔记",r:"yuzhang-style-notion",d:"让 AI 把论文整理成图文对应、扫一眼就懂的 Notion 研究笔记。",u:H+"yuzhang-style-notion/"},
-    {t:"RunbookPilot",r:"runbookpilot",d:"AI 运维演练场：只读诊断，回滚要人批准，最后再验证有没有恢复。",u:H+"runbookpilot/"}]},
-  {name:"生活小工具",en:"everyday",items:[
-    {t:"留子厨房",r:"liuzi-kitchen",d:"按冰箱里剩的、手上的厨具和预算，排好采购单和一日三餐。",u:H+"liuzi-kitchen/"},
-    {t:"电影搭子",r:"MovieCompanion.skill",d:"陪你看片的 AI 只读到当前播放的那句字幕，聊剧情不剧透。",u:H+"MovieCompanion.skill/"},
-    {t:"高性价比关系指南",r:"HowToGetAlong",d:"18 章 274 条沟通建议，按研究证据和要花的力气来查。",u:H+"HowToGetAlong/"}]},
-  {name:"好玩的",en:"games & toys",items:[
-    {t:"薯条建筑师",r:"mcd-fries-architect",d:"用薯条搭塔，迎着风稳住 5 秒。浏览器里就能玩的 3D 小游戏。",u:H+"mcd-fries-architect/"},
-    {t:"后会狼人杀",r:"duolingo-werewolf",d:"4 到 8 个人拿手机就能开的聚会推理游戏，局域网建房。",u:H+"duolingo-werewolf/"},
-    {t:"像素斑斑",r:"banban-desktop-releases",d:"Windows 上的像素三花猫桌宠，会爬窗口、玩玩具、解锁小故事。",u:G+"banban-desktop-releases/releases/latest"}]},
-  {name:"研究和人文",en:"research",items:[
-    {t:"RewindAI",r:"RewindAI-release",d:"一个可以翻看、可以改的自传式 AI 分身，放在校园模拟里看它怎么做选择。",u:H+"RewindAI-release/",a:"UIST 2026 Poster"},
-    {t:"红楼梦情绪地景图",r:"Dream-of-the-Red-Chamber-Emotional-Map",d:"按 120 回对照大观园的院落、人物行踪和情绪注解。",u:H+"Dream-of-the-Red-Chamber-Emotional-Map/"},
-    {t:"词渡",r:"passage-of-meaning",d:"用带年份的原句和出处，看一个汉语词的意思是怎么变过来的。",u:H+"passage-of-meaning/"},
-    {t:"RobotLearnLab",r:"RobotLearnLab",d:"一门交互课：看画面和姿态数据，判断人形机器人为什么摔倒、怎么站回来。",u:H+"RobotLearnLab/"}]}
+  ["AnyAPP to Personal Agents","Turn what you do in everyday apps into skills your personal agent can reuse.",G+"AnyAPP-to-PersonalAgents",""],
+  ["TraceFork","Line up two runs of a web agent and see the exact step where they split.",H+"TraceFork/","EMNLP 2026 Demo"],
+  ["Relay","A local desk where several agents work together and wait for your approval.",H+"Relay/",""],
+  ["README GEO Editor","Review README rewrites line by line, so people and AI can cite your project.",G+"README-GEO-editor",""],
+  ["API Guard","Keep API keys in the system keychain instead of plain text files.",H+"API-Guard/",""],
+  ["RewindAI","An autobiographical AI twin you can rewind and edit.",H+"RewindAI-release/","UIST 2026 Poster"]
 ];
-document.getElementById("shopblocks").innerHTML=shops.map(g=>`<div class="block"><h3>${esc(g.name)}<small>${esc(g.en)} · ${g.items.length}</small></h3><div class="shoplist">${g.items.map(i=>`<a class="shop" href="${esc(i.u)}"><b>${esc(i.t)}</b><span class="mono">${esc(i.r)}</span>${i.a?`<span class="award">${esc(i.a)}</span>`:""}<p>${esc(i.d)}</p><span class="go">去看看 ↗</span></a>`).join("")}</div></div>`).join("");
+$("shops").innerHTML=shops.map((s,i)=>`<a class="shop rv" style="--d:${i}" href="${esc(s[2])}"><b>${esc(s[0])}</b><p>${esc(s[1])}</p><span>${s[3]?esc(s[3]):""}</span></a>`).join("");
 
-const steps=[
-  ["f1.jpg","开场","「在这个镇上，所有电脑都……」"],
-  ["f2.jpg","三件事层层升级","连鱼缸里的金鱼都连上了云端"],
-  ["f3.jpg","huss huss huss","主角一本正经地用上开源项目"],
-  ["f4.jpg","当众反转","老板问起，全镇只有我答得上来"],
-  ["f5.jpg","项目卡","免费开源，去 GitHub 搜它"]
-];
-document.getElementById("steps").innerHTML=steps.map(s=>`<div class="st"><figure><img src="media/${s[0]}" alt="${esc(s[1])}的画面" loading="lazy"><figcaption><b>${esc(s[1])}</b><span>${esc(s[2])}</span></figcaption></figure></div>`).join("");
+const nav=$("nav");
+const onScroll=()=>nav.classList.toggle("scrolled",scrollY>8);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
 
-const v=document.getElementById("clip"),b=document.getElementById("sound");
-b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.textContent=v.muted?"打开声音":"关掉声音";b.setAttribute("aria-pressed",String(!v.muted))});
+const rvs=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  rvs.forEach(el=>io.observe(el));
+}else rvs.forEach(el=>el.classList.add("in"));
+
+const v=$("clip"),b=$("sound");
+b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.textContent=v.muted?"Sound on":"Sound off";b.setAttribute("aria-pressed",String(!v.muted))});
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}
 }
 </script>
 </body>
+</html>
