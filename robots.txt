@@ -1,0 +1,14 @@
+---
+layout: null
+permalink: /robots.txt
+sitemap: false
+---
+User-agent: *
+Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml
+{%- for proj in site.data.project_pages %}
+  {%- if proj.sitemap %}
+Sitemap: {{ site.url }}/{{ proj.repo }}/sitemap.xml
+  {%- endif %}
+{%- endfor %}

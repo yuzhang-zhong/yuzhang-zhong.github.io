@@ -1,23 +1,34 @@
 ---
 layout: null
 permalink: /sitemap.xml
+sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.html_pages %}
+  {%- unless p.sitemap == false or p.url == "/404.html" %}
   <url>
-    <loc>{{ site.url }}/</loc>
+    <loc>{{ site.url }}{{ p.url | replace: "index.html", "" | xml_escape }}</loc>
   </url>
+  {%- endunless %}
+{%- endfor %}
+{%- for c in site.collections %}
+  {%- if c.output %}
+    {%- for d in c.docs %}
+      {%- unless d.sitemap == false %}
   <url>
-    <loc>{{ site.url }}/publications/</loc>
+    <loc>{{ site.url }}{{ d.url | xml_escape }}</loc>
+    {%- if d.date %}
+    <lastmod>{{ d.date | date_to_xmlschema }}</lastmod>
+    {%- endif %}
   </url>
+      {%- endunless %}
+    {%- endfor %}
+  {%- endif %}
+{%- endfor %}
+{%- for proj in site.data.project_pages %}
   <url>
-    <loc>{{ site.url }}/publication/2026-sns-grasp</loc>
-    <lastmod>2026-03-14</lastmod>
+    <loc>{{ site.url }}/{{ proj.repo | xml_escape }}/</loc>
   </url>
-  <url>
-    <loc>{{ site.url }}/portfolio/</loc>
-  </url>
-  <url>
-    <loc>{{ site.url }}/sitemap/</loc>
-  </url>
+{%- endfor %}
 </urlset>

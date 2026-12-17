@@ -1,0 +1,47 @@
+# Public project sites served under https://yuzhang-zhong.github.io/<repo>/
+# sitemap: true means the project site publishes its own /<repo>/sitemap.xml,
+# which robots.txt points crawlers to.
+- repo: roblox-style-video
+  sitemap: true
+- repo: minecraft-style-video
+  sitemap: true
+- repo: lego-style-video
+  sitemap: true
+- repo: mcd-fries-architect
+  sitemap: true
+- repo: TraceFork
+  sitemap: false
+- repo: AnyAPP-to-PersonalAgents
+  sitemap: true
+- repo: README-GEO-editor
+  sitemap: false
+- repo: API-Guard
+  sitemap: true
+- repo: RewindAI-release
+  sitemap: true
+- repo: RobotLearnLab
+  sitemap: true
+- repo: Dream-of-the-Red-Chamber-Emotional-Map
+  sitemap: true
+- repo: HowToGetAlong
+  sitemap: true
+- repo: skill-onboarding
+  sitemap: true
+- repo: MovieCompanion.skill
+  sitemap: true
+- repo: Relay
+  sitemap: true
+- repo: runbookpilot
+  sitemap: true
+- repo: banban-desktop-releases
+  sitemap: true
+- repo: yuzhang-style-notion
+  sitemap: true
+- repo: liuzi-kitchen
+  sitemap: true
+- repo: socialmedia-gpthalf
+  sitemap: true
+- repo: passage-of-meaning
+  sitemap: false
+- repo: duolingo-werewolf
+  sitemap: false
