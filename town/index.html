@@ -25,7 +25,7 @@ sitemap: true
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -72,8 +72,8 @@ nav.top .links a:hover,nav.top .links a:focus-visible{background:var(--paper);ou
 .head p{max-width:34em;color:var(--mute);font-size:17px}
 .eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
 .ep{background:var(--card);border:2.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--line)}
-.ep .pic{position:relative;aspect-ratio:3/4;background:#000}
-.ep .pic img{width:100%;height:100%;object-fit:cover}
+.ep .pic{position:relative;aspect-ratio:3/4;background:#000;overflow:hidden}
+.ep .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ep .pic .tag{position:absolute;left:12px;bottom:12px;font-size:15px}
 .ep .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .ep h3{font-size:clamp(20px,1.9vw,24px)}
@@ -89,9 +89,10 @@ nav.top .links a:hover,nav.top .links a:focus-visible{background:var(--paper);ou
 .street p{color:var(--mute);margin-top:10px;font-size:15px}
 .biz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .bz{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border:2.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
-.bz img{width:96px;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.bz img{width:96px;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 30%;border-radius:8px}
 .bz b{display:block;font-size:17px;line-height:1.3}
 .bz span{font-size:14px;color:var(--mute)}
+.bz .tag.blue{color:#fff}
 .tag.blue{background:#2563eb;font-size:13px;border-width:2px;padding:.1em .5em;margin-bottom:6px}
 
 /* shops */
@@ -126,7 +127,7 @@ nav.top .links a:hover,nav.top .links a:focus-visible{background:var(--paper);ou
 
 /* tool */
 .tool .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.tool img{border:2.5px solid var(--line);border-radius:18px;box-shadow:8px 8px 0 var(--line);width:100%}
+.tool img{border:2.5px solid var(--line);border-radius:18px;box-shadow:8px 8px 0 var(--line);width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
 .tool p.big{font-size:clamp(17px,1.6vw,19px);margin-top:18px}
 .tool ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .tool li{padding-left:22px;position:relative}
@@ -154,9 +155,14 @@ footer a{color:#f5f2ea}
 .st{scroll-snap-align:start}
 }
 @media (max-width:600px){
-.eps,.biz{grid-template-columns:minmax(0,1fr)}
+.biz{grid-template-columns:minmax(0,1fr)}
+.eps{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 14px;gap:14px}
+.ep{scroll-snap-align:start;box-shadow:4px 4px 0 var(--line)}
 .brand .mono{display:none}
-nav.top .links a{padding:8px 9px;font-size:14px}
+nav.top .wrap{flex-wrap:nowrap;gap:6px;padding-block:8px}
+.brand .tag{font-size:15px}
+nav.top .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}
+nav.top .links a{padding:6px 8px;font-size:14px;min-height:36px;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
@@ -282,12 +288,12 @@ nav.top .links a{padding:8px 9px;font-size:14px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eps=[
-  {n:3,title:"全镇电脑都去开派对，只有我的不去",proj:"Yogurt",url:"https://github.com/FrigadeHQ/yogurt",pic:"media/yogurt-cover.jpg",rumor:"开会的时候，全镇电脑都跑去云端开派对。只有一台旧电脑留在桌上，记下了每一句。",state:"12 月 14 日播出"},
+  {n:3,title:"全镇电脑都去开派对，只有我的不去",proj:"Yogurt",url:"https://github.com/FrigadeHQ/yogurt",pic:"media/yogurt-cover.jpg",own:true,rumor:"开会的时候，全镇电脑都跑去云端开派对。只有一台旧电脑留在桌上，记下了每一句。",state:"12 月 14 日播出"},
   {n:2,title:"镇上每台电视都长了眼睛",proj:"CleanYourTV",url:"https://github.com/Gathin23/cleanyourtv",pic:"media/cleanyourtv.jpg",rumor:"小心。这个镇上的电视都有眼睛，你看它，它也在看你。",state:""},
   {n:1,title:"在这个镇上，思考是违法的",proj:"Strata",url:"https://github.com/Niko1221/Strata",pic:"media/strata.jpg",rumor:"有人打开了电脑屋，里面有两万四千个小工人，只有十个在干活。",state:""}
 ];
 document.getElementById("eps").innerHTML=eps.map(e=>`<article class="ep">
-  <div class="pic"><img src="${esc(e.pic)}" alt="开源小镇第 ${e.n} 集封面" loading="lazy"><span class="tag">开源小镇 #${e.n}</span></div>
+  <div class="pic"><img src="${esc(e.pic)}" alt="开源小镇第 ${e.n} 集封面" loading="lazy">${e.own?"":`<span class="tag">开源小镇 #${e.n}</span>`}</div>
   <div class="body"><span class="state">${esc(e.state)}</span><h3>${esc(e.title)}</h3><p class="rumor">${esc(e.rumor)}</p>
   <div class="proj"><span class="mono">${esc(e.proj)} · 免费开源</span><a href="${esc(e.url)}">GitHub ↗</a></div></div></article>`).join("");
 
