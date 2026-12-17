@@ -72,7 +72,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
 .card .role{margin-top:6px}
 .card .ep{font-size:14.5px;color:var(--mute);margin-top:10px}
 .card .gh{display:inline-block;font-size:14.5px;font-weight:600;margin-top:6px;text-underline-offset:3px}
-.card.empty .ph{background:transparent;border:1.5px dashed rgba(22,19,26,.4);display:grid;place-items:center;text-align:center;padding:24px;transition:border-color .3s}
+.card.empty .ph{background:transparent;border:1.5px dashed rgba(22,19,26,.4);display:grid;place-items:center;align-content:center;text-align:center;padding:24px;transition:border-color .3s}
 .card.empty:hover .ph{border-color:var(--ink)}
 .card.empty .ph p{font:500 18px/1.4 var(--px);color:var(--mute)}
 
@@ -148,6 +148,7 @@ body{font-size:16px}
 .shop p{grid-column:1/-1;grid-row:2}
 .beats{grid-auto-columns:62%}
 .window{aspect-ratio:1/1}
+.window .keys{display:none}
 .window img{width:220%}
 @keyframes pan{to{transform:translateX(-54.5%)}}
 .mark{font-size:17px}
@@ -188,7 +189,7 @@ html{scroll-behavior:auto}
     <div class="town rv">
       <a class="window" href="https://yuzhang-zhong.github.io/studio/open-source-in-this-town/" aria-label="Walk around the pixel town">
         <img src="media/town.jpg" alt="The pixel town: a computer-shaped house, a TV-shaped house, a cobblestone street and the fountain square with two townsfolk and Banban the cat" width="1227" height="560">
-        <span class="cap"><b>Walk around town</b> Arrow keys to walk, Space to talk</span>
+        <span class="cap"><b>Walk around town</b><span class="keys">Arrow keys to walk, Space to talk</span></span>
       </a>
       <p class="note"><span>Every house is an episode. Walk in to watch it.</span><span>Works in any browser, nothing to install.</span></p>
     </div>
