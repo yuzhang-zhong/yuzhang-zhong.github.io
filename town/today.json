@@ -1,3 +1,18 @@
 [
-  {"date":"2026-12-17","from":"yogurt","to":"cleanyourtv","text":"Yogurt knocked on CleanYourTV's door with today's meeting notes. \"During the meeting, the TV in the living room seemed to be listening.\" CleanYourTV switched the TV's eyes off. \"Now you're the only one taking notes.\" They sat on the doorstep until dark. Neither of them went to the cloud."}
+  {
+    "date": "2026-12-21",
+    "from": "anyapp",
+    "to": "roblox-style-video",
+    "text": "AnyAPP read the notice board: on December 3 the App Store changed its prices in five countries. It rolled up a script and knocked on roblox-style-video's door. \"Every price change is a good day to ask what you'd lose if the app vanished.\" roblox-style-video checked the light, picked up the camera and said, \"We start tonight.\"",
+    "found": {
+      "text": "App Store prices changed in five storefronts on December 3 (PricePush)",
+      "url": "https://pricepush.app/blog/app-store-price-changes-december-2026"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "from": "yogurt",
+    "to": "cleanyourtv",
+    "text": "Yogurt knocked on CleanYourTV's door with today's meeting notes. \"During the meeting, the TV in the living room seemed to be listening.\" CleanYourTV switched the TV's eyes off. \"Now you're the only one taking notes.\" They sat on the doorstep until dark. Neither of them went to the cloud."
+  }
 ]

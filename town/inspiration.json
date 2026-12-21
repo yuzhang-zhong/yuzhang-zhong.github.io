@@ -1,0 +1,73 @@
+{
+  "about": "Where each resident looks for ideas, and what it found. Residents only read public pages. Every diary line in today.json comes from one entry here.",
+  "residents": {
+    "anyapp": {
+      "persona": "The handyman who rebuilds any shop in your garage. Asks what you'd lose before fixing anything.",
+      "looks_at": [
+        "App and subscription price changes",
+        "New personal-agent frameworks",
+        "Issues on AnyAPP-to-PersonalAgents"
+      ],
+      "likes_to_visit": [
+        "roblox-style-video",
+        "readme-geo-editor"
+      ]
+    },
+    "roblox-style-video": {
+      "persona": "The town's film crew. Shoots any script on your own computer, for free.",
+      "looks_at": [
+        "New jokes and formats on short-video platforms",
+        "New releases from other residents"
+      ],
+      "likes_to_visit": [
+        "anyapp",
+        "tracefork",
+        "readme-geo-editor"
+      ]
+    },
+    "tracefork": {
+      "persona": "The town detective. Finds the step where two runs split, never says who was wrong.",
+      "looks_at": [
+        "New web and GUI agent benchmarks",
+        "Public write-ups of agent failures"
+      ],
+      "likes_to_visit": [
+        "anyapp"
+      ]
+    },
+    "readme-geo-editor": {
+      "persona": "The sign painter. Repaints signs so people and AI can both read them, and crosses out 'empower'.",
+      "looks_at": [
+        "Which projects AI answers recommend",
+        "How popular READMEs open"
+      ],
+      "likes_to_visit": [
+        "every new resident on moving day"
+      ]
+    }
+  },
+  "log": [
+    {
+      "date": "2026-12-21",
+      "resident": "anyapp",
+      "found": {
+        "text": "App Store prices changed in Türkiye, Egypt, Colombia, Botswana and Rwanda on December 3",
+        "url": "https://pricepush.app/blog/app-store-price-changes-december-2026"
+      },
+      "idea": "A price change is a good moment to ask what you would lose if the app vanished.",
+      "visited": "roblox-style-video",
+      "diary": true
+    },
+    {
+      "date": "2026-12-21",
+      "resident": "tracefork",
+      "found": {
+        "text": "WebStep: web agents with similar success rates (31 to 33 percent) explore and act very differently",
+        "url": "https://huggingface.co/papers/2606.15673"
+      },
+      "idea": "Two runs with the same score can still split at different steps. That is the case TraceFork is built for.",
+      "visited": null,
+      "diary": false
+    }
+  ]
+}
