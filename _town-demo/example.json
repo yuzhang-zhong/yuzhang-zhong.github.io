@@ -1,0 +1,14 @@
+{
+  "id": 1505207534,
+  "full_name": "yuzhang-zhong/everyday-AIsafety-advisor",
+  "name": "everyday-AIsafety-advisor",
+  "html_url": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
+  "description": "Daily AI safety for personal agents: 100 ordered, verifiable actions; English by default, Chinese optional.",
+  "topics": [],
+  "language": "Python",
+  "stargazers_count": 0,
+  "pushed_at": "2026-12-22T07:00:56Z",
+  "license": {
+    "spdx_id": "MIT"
+  }
+}
