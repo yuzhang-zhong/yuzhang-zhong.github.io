@@ -43,5 +43,3 @@
   sitemap: true
 - repo: passage-of-meaning
   sitemap: false
-- repo: duolingo-werewolf
-  sitemap: false
