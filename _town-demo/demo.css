@@ -45,12 +45,13 @@
 #town-demo .td-zoom button { width: 40px; height: 40px; padding: 0; border: 0; background: none; font-size: 20px; font-weight: 600; line-height: 1; } #town-demo .td-zoom button + button { border-top: 1px solid var(--line); } #town-demo .td-zoom button:hover { background: var(--paper-2); }
 #town-demo .td-card { position: absolute; z-index: 1; top: 0; left: 0; width: 264px; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 6px 24px rgba(42, 32, 48, 0.22); font-size: 15px; line-height: 1.4; }
 #town-demo .td-card::before { content: ""; position: absolute; bottom: -7px; left: var(--tip, 50%); width: 15px; height: 15px; margin-left: -7px; background: inherit; transform: rotate(45deg); }
-#town-demo .td-card h3 { margin-right: 28px; font: 600 var(--text)/1.3 var(--font-text); } #town-demo .td-card p { margin-top: 4px; } #town-demo .td-links { display: flex; flex-wrap: wrap; gap: 4px 16px; } #town-demo .td-links:empty { display: none; }
+#town-demo .td-card h3 { margin-right: 28px; font: 600 var(--text)/1.3 var(--font-text); } #town-demo .td-card p { margin-top: 4px; } #town-demo .td-role { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } #town-demo .td-links { display: flex; flex-wrap: wrap; gap: 4px 16px; } #town-demo .td-links:empty { display: none; }
 #town-demo .td-card.is-docked { top: auto; right: 64px; bottom: 12px; left: 12px; width: auto; } #town-demo .td-card.is-docked::before { display: none; }
 #town-demo .td-x { position: absolute; top: 4px; right: 4px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--mute); font-size: 20px; line-height: 1; } #town-demo .td-x:hover { background: var(--paper-2); }
 
 #town-demo .td-list { grid-area: list; }
 #town-demo .td-list > :is(h2, h3) { padding: 14px 0 8px; border-bottom: 1px solid var(--line); font-size: var(--h3); }
+#town-demo .td-list h3 small { margin-top: 4px; font: 400 var(--second)/1.4 var(--font-text); }
 #town-demo .td-list ul { list-style: none; } #town-demo .td-list li { border-bottom: 1px solid var(--line); }
 #town-demo:not(.is-ready) .td-list li { padding: 10px 0; }
 #town-demo .td-list button { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; width: calc(100% + 16px); margin: 0 -8px; padding: 9px 8px; border: 0; border-radius: 8px; background: none; text-align: left; }
@@ -61,7 +62,7 @@
 #town-demo .td-film { width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 14px; border: 0; border-radius: 14px; background: var(--paper); color: var(--ink); }
 #town-demo .td-film::backdrop { background: rgba(24, 17, 31, 0.7); }
 #town-demo .td-film form { position: relative; min-height: 36px; padding: 6px 40px 8px 0; } #town-demo .td-film .td-x { top: 0; right: -4px; } #town-demo .td-film h3 { font-size: var(--h3); }
-#town-demo .td-film video { display: block; width: 100%; max-height: calc(100dvh - 150px); border-radius: 8px; background: #000; } #town-demo .td-film video + p { margin-top: 8px; }
+#town-demo .td-film video { display: block; width: 100%; max-height: calc(100dvh - 150px); border-radius: 8px; background: #000; } #town-demo .td-film video + p:not(:empty) { margin-top: 8px; }
 
 /* Banban walks in the town on this page, so the floating one stays away */
 #banban-pet, .banban-toggle { display: none !important; }

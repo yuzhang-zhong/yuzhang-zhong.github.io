@@ -53,7 +53,7 @@ function choose(id) {
   const resident = find(id), lot = life.homes[id], page = pageOf(resident), playable = resident.episode?.video;
   if (resident === me) return clear();
   talking++; chosen = id; mark();
-  showCard({ x: lot.x + 2.5, y: lot.y }, resident.name, h("p", {}, resident.role), h("p", { class: "td-small" }, standing(resident)),
+  showCard({ x: lot.x + 2.5, y: lot.y }, resident.name, h("p", { class: "td-role" }, resident.role), h("p", { class: "td-small" }, isClaimed(resident) || !page ? standing(resident) : "From a town film, not claimed yet."),
     h("p", { class: "td-links" }, page && outside(page, "Its page in the real town"), playable && filmButton(resident.episode)));
 }
 function tell(place, spot) {
@@ -73,7 +73,7 @@ const mark = () => list.querySelectorAll("button").forEach((button) => button.se
 function watch(episode) {
   const video = h("video", { src: origin + episode.video, poster: origin + episode.poster, controls: true, autoplay: true, playsinline: true });
   video.onerror = () => film.querySelector("p").replaceChildren("The film did not load here. ", outside(episode.video, "Open it in the real town"));
-  film.replaceChildren(h("form", { method: "dialog" }, h("h3", {}, episode.title), h("button", { class: "td-x", "aria-label": "Close" }, "×")), video, h("p", { class: "td-small" }, "Films play straight from the real town."));
+  film.replaceChildren(h("form", { method: "dialog" }, h("h3", {}, episode.title), h("button", { class: "td-x", "aria-label": "Close" }, "×")), video, h("p", { class: "td-small", role: "status" }));
   film.showModal();
 }
 film.addEventListener("close", () => film.replaceChildren());
@@ -82,8 +82,8 @@ film.addEventListener("click", (event) => { if (event.target === film) film.clos
 /* The list says the same as the map, for everyone who would rather read than walk. */
 function writeList() {
   const row = (resident) => h("li", {}, h("button", { type: "button", value: resident.id, "aria-pressed": "false", onclick: () => { choose(resident.id); mapBox.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }); } }, face(resident.look), h("span", {}, h("b", {}, resident.name), h("small", {}, resident.role)), h("em", {}, NEIGHBORHOODS[resident.neighborhood].name)));
-  const group = (title, people) => people.length > 0 && [h("h3", {}, title), h("ul", {}, people.map(row))];
-  list.replaceChildren(...[group("Projects that live here", neighbors.filter(isClaimed)), group("Houses from the town's films", neighbors.filter((resident) => !isClaimed(resident)))].flat().filter(Boolean));
+  const group = (title, note, people) => people.length > 0 && [h("h3", {}, title, note && h("small", {}, note)), h("ul", {}, people.map(row))];
+  list.replaceChildren(...[group("Projects that live here", "", neighbors.filter(isClaimed)), group("Houses from the town's films", "The town drew these for its short films. Their makers have not moved in and had no part in them.", neighbors.filter((resident) => !isClaimed(resident)))].flat().filter(Boolean));
 }
 
 /* Trying a project on. The town gives a project the same house every time, so the one seen here is the one waiting in the real town. */
@@ -104,6 +104,7 @@ async function tryOn(text) {
   if (home) { problem.textContent = `${home.name} already has a house here.`; return choose(home.id); }
   me = { ...draftResident(project), neighborhood: neighborhoodFor(project), id: "you" };
   clear(); settle(); walked = false; introduce(project, Boolean(known));
+  const { step } = life.homes.you; scene.lookAt({ x: step.x + 0.5, y: step.y + 5 }); // with the street and the neighbors in view, until the visitor moves
   const [first, second] = life.people.filter((person) => person.resident.neighborhood === me.neighborhood && isClaimed(person.resident));
   scene.converse([[life.player, `Hi, I'm ${me.name}.`], first && [first, `Welcome, ${me.name}!`], second && [second, "Nice house."]].filter(Boolean), 0.8);
 }
@@ -160,7 +161,7 @@ let running = false;
 canvas.addEventListener("keydown", (event) => {
   running = event.shiftKey; if (event.ctrlKey || event.metaKey || event.altKey) return;
   const dir = KEYS[event.code];
-  if (dir) { event.preventDefault(); if (anchor) clear(); life.player.sitting = false; if (!held.includes(dir)) held.push(dir); }
+  if (dir) { event.preventDefault(); if (anchor) clear(); else scene.lookAt(null); life.player.sitting = false; if (!held.includes(dir)) held.push(dir); }
   else if ((event.code === "Space" || event.code === "Enter") && !event.repeat) { event.preventDefault(); const near = life.nearby(); if (life.player.sitting) life.player.sitting = false; else if (near && !anchor) use(near); }
   else if (event.key === "+" || event.key === "=") scene.zoomBy(1); else if (event.key === "-") scene.zoomBy(-1);
 });
