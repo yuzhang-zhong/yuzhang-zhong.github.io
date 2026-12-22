@@ -1,0 +1,364 @@
+{
+ "town": "cfa16cc",
+ "version": "5d790e01b8",
+ "origin": "https://opensource-inthistown.com",
+ "icon": "/assets/town-demo/house.svg",
+ "links": [
+  {
+   "name": "Strata",
+   "role": "Runs big AI models on ordinary computers. One-click install for Windows, Linux and Mac.",
+   "street": "Home Lane",
+   "url": "https://opensource-inthistown.com/p/Strata",
+   "claimed": false
+  },
+  {
+   "name": "cleanyourtv",
+   "role": "Takes the bloat off Android and Google TVs over Wi-Fi and gives them a simple home screen.",
+   "street": "Home Lane",
+   "url": "https://opensource-inthistown.com/p/cleanyourtv",
+   "claimed": false
+  },
+  {
+   "name": "yogurt",
+   "role": "AI meeting notes that stay on your computer, with no meeting bot. For Mac, Windows and Linux.",
+   "street": "Home Lane",
+   "url": "https://opensource-inthistown.com/p/yogurt",
+   "claimed": false
+  },
+  {
+   "name": "AnyAPP-to-PersonalAgents",
+   "role": "The handyman who rebuilds any shop in your garage. Turns apps you pay for into workflows your own agent runs.",
+   "street": "Agent Row",
+   "url": "https://opensource-inthistown.com/p/AnyAPP-to-PersonalAgents",
+   "claimed": true
+  },
+  {
+   "name": "roblox-style-video",
+   "role": "The town's film crew. Turns a script into a Roblox-style video on your own computer, for free.",
+   "street": "Studio Street",
+   "url": "https://opensource-inthistown.com/p/roblox-style-video",
+   "claimed": true
+  },
+  {
+   "name": "README-GEO-editor",
+   "role": "The sign painter. Reviews README rewrites line by line, so people and AI can both read them.",
+   "street": "Tool Yard",
+   "url": "https://opensource-inthistown.com/p/README-GEO-editor",
+   "claimed": true
+  },
+  {
+   "name": "Relay",
+   "role": "A local desk where several agents work together and wait for your approval.",
+   "street": "Agent Row",
+   "url": "https://opensource-inthistown.com/p/Relay",
+   "claimed": true
+  },
+  {
+   "name": "minecraft-style-video",
+   "role": "Make Minecraft-style voxel shorts with the same characters, mobs and blocks in every shot.",
+   "street": "Studio Street",
+   "url": "https://opensource-inthistown.com/p/minecraft-style-video",
+   "claimed": true
+  },
+  {
+   "name": "lego-style-video",
+   "role": "Make LEGO-style stop-motion films from a story, rendered free on your own computer.",
+   "street": "Studio Street",
+   "url": "https://opensource-inthistown.com/p/lego-style-video",
+   "claimed": true
+  }
+ ],
+ "map": {
+  "origin": "https://opensource-inthistown.com",
+  "cat": "/assets/town-demo/cat.png",
+  "poster": "/assets/town-demo/now-showing.jpg",
+  "icon": "/assets/town-demo/house.svg",
+  "latest": {
+   "title": "Everyone's computer went to the party. Except mine",
+   "status": "out",
+   "duration": "0:57",
+   "poster": "/assets/f1.jpg",
+   "video": "/video/yogurt.mp4"
+  },
+  "example": {
+   "id": 1505207534,
+   "repo": "yuzhang-zhong/everyday-AIsafety-advisor",
+   "name": "everyday-AIsafety-advisor",
+   "url": "https://github.com/yuzhang-zhong/everyday-AIsafety-advisor",
+   "description": "Daily AI safety for personal agents: 100 ordered, verifiable actions; English by default, Chinese optional.",
+   "topics": [],
+   "language": "Python",
+   "stars": 0,
+   "pushed": "2026-12-22T07:00:56Z",
+   "license": "MIT"
+  },
+  "residents": [
+   {
+    "id": "strata",
+    "name": "Strata",
+    "project": "https://github.com/Niko1221/Strata",
+    "neighborhood": "home",
+    "role": "Runs big AI models on ordinary computers. One-click install for Windows, Linux and Mac.",
+    "house": "computer",
+    "look": {
+     "skin": "tan",
+     "hair": "#3a2a24",
+     "hairStyle": "hardhat",
+     "hat": "#ffd23f",
+     "hatBand": "#3b6fd1",
+     "top": "#f08a3a",
+     "outfit": "vest",
+     "pants": "#3a5a9a",
+     "shoe": "#3a2f3f",
+     "trim": "#f1c66a"
+    },
+    "episode": {
+     "title": "In this town, thinking is illegal",
+     "status": "out",
+     "duration": "0:57",
+     "poster": "/assets/strata.jpg",
+     "video": "/video/strata.mp4"
+    }
+   },
+   {
+    "id": "cleanyourtv",
+    "name": "cleanyourtv",
+    "project": "https://github.com/Gathin23/cleanyourtv",
+    "neighborhood": "home",
+    "role": "Takes the bloat off Android and Google TVs over Wi-Fi and gives them a simple home screen.",
+    "house": "tv",
+    "look": {
+     "skin": "light",
+     "hair": "#f08fb4",
+     "hairStyle": "long",
+     "bow": "#ffffff",
+     "top": "#ef6f9c",
+     "outfit": "collar",
+     "trim": "#c8366e",
+     "skirt": "#d9558a",
+     "pants": "#f6d2b0",
+     "shoe": "#ffffff",
+     "hat": "#ef6f9c"
+    },
+    "episode": {
+     "title": "Every TV in town grew eyes",
+     "status": "preview",
+     "duration": "0:17",
+     "poster": "/assets/cleanyourtv.jpg",
+     "video": "/video/cleanyourtv-opening.mp4"
+    }
+   },
+   {
+    "id": "yogurt",
+    "name": "yogurt",
+    "project": "https://github.com/FrigadeHQ/yogurt",
+    "neighborhood": "home",
+    "role": "AI meeting notes that stay on your computer, with no meeting bot. For Mac, Windows and Linux.",
+    "house": "retro",
+    "look": {
+     "skin": "light",
+     "hair": "#8a6a4c",
+     "hairStyle": "bun",
+     "glasses": "#3a3340",
+     "top": "#f3ead8",
+     "outfit": "collar",
+     "trim": "#ef8aa2",
+     "pants": "#7a6a58",
+     "shoe": "#3a2f3f",
+     "hat": "#f3ead8"
+    },
+    "episode": {
+     "title": "Everyone's computer went to the party. Except mine",
+     "status": "out",
+     "duration": "0:57",
+     "poster": "/assets/f1.jpg",
+     "video": "/video/yogurt.mp4"
+    }
+   },
+   {
+    "id": "anyapp-to-personalagents",
+    "name": "AnyAPP-to-PersonalAgents",
+    "project": "https://github.com/yuzhang-zhong/AnyAPP-to-PersonalAgents",
+    "neighborhood": "agents",
+    "role": "The handyman who rebuilds any shop in your garage. Turns apps you pay for into workflows your own agent runs.",
+    "house": "garage",
+    "look": {
+     "skin": "deep",
+     "hair": "#2a1f1a",
+     "hairStyle": "beanie",
+     "hat": "#e2643a",
+     "top": "#5d8878",
+     "outfit": "vest",
+     "pants": "#3b4466",
+     "shoe": "#2a2030",
+     "pack": "#a8774f",
+     "trim": "#f1c66a"
+    },
+    "maker": {
+     "name": "Yuzhang"
+    }
+   },
+   {
+    "id": "roblox-style-video",
+    "name": "roblox-style-video",
+    "project": "https://github.com/yuzhang-zhong/roblox-style-video",
+    "neighborhood": "studio",
+    "role": "The town's film crew. Turns a script into a Roblox-style video on your own computer, for free.",
+    "house": "studio",
+    "look": {
+     "pants": "#2c3047",
+     "shoe": "#f7f1e6",
+     "trim": "#f1c66a",
+     "hat": "#2a2a3a",
+     "skin": "light",
+     "hairStyle": "short",
+     "outfit": "collar",
+     "hair": "#2a2030",
+     "top": "#2a2a3a"
+    },
+    "keys": "maker",
+    "maker": {
+     "name": "yuzhang-zhong"
+    }
+   },
+   {
+    "id": "readme-geo-editor",
+    "name": "README-GEO-editor",
+    "project": "https://github.com/yuzhang-zhong/README-GEO-editor",
+    "neighborhood": "tools",
+    "role": "The sign painter. Reviews README rewrites line by line, so people and AI can both read them.",
+    "house": "painter",
+    "look": {
+     "skin": "tan",
+     "hair": "#1f1822",
+     "hairStyle": "bun",
+     "glasses": "#6a4bc4",
+     "top": "#f7f1e6",
+     "outfit": "collar",
+     "trim": "#3b6fd1",
+     "pants": "#5a6a9a",
+     "shoe": "#2a2030",
+     "pack": "#f2d064",
+     "hat": "#f7f1e6"
+    },
+    "maker": {
+     "name": "Yuzhang"
+    }
+   },
+   {
+    "id": "relay",
+    "name": "Relay",
+    "project": "https://github.com/yuzhang-zhong/Relay",
+    "neighborhood": "agents",
+    "role": "A local desk where several agents work together and wait for your approval.",
+    "house": {
+     "body": "workshop",
+     "roof": "green",
+     "emblem": "chat"
+    },
+    "look": {
+     "skin": "tan",
+     "hair": "#2a2030",
+     "hairStyle": "short",
+     "top": "#7458b8",
+     "outfit": "scarf",
+     "trim": "#ffc83d",
+     "pants": "#8a7a66",
+     "shoe": "#2a2030",
+     "hat": "#5d8878"
+    },
+    "maker": {
+     "name": "Yuzhang"
+    }
+   },
+   {
+    "id": "minecraft-style-video",
+    "name": "minecraft-style-video",
+    "project": "https://github.com/yuzhang-zhong/minecraft-style-video",
+    "neighborhood": "studio",
+    "role": "Make Minecraft-style voxel shorts with the same characters, mobs and blocks in every shot.",
+    "house": {
+     "body": "cottage",
+     "roof": "teal",
+     "emblem": "cube"
+    },
+    "look": {
+     "skin": "deep",
+     "hair": "#2a1f1a",
+     "hairStyle": "spiky",
+     "top": "#3f8a8c",
+     "outfit": "hoodie",
+     "trim": "#f7f1e6",
+     "pants": "#3b4466",
+     "shoe": "#2a2030",
+     "hat": "#3f8a8c"
+    },
+    "maker": {
+     "name": "Yuzhang"
+    }
+   },
+   {
+    "id": "lego-style-video",
+    "name": "lego-style-video",
+    "project": "https://github.com/yuzhang-zhong/lego-style-video",
+    "neighborhood": "studio",
+    "role": "Make LEGO-style stop-motion films from a story, rendered free on your own computer.",
+    "house": {
+     "body": "shop",
+     "roof": "amber",
+     "emblem": "blocks"
+    },
+    "look": {
+     "skin": "tan",
+     "hair": "#3a2a24",
+     "hairStyle": "bun",
+     "top": "#c48f45",
+     "outfit": "collar",
+     "trim": "#c8463c",
+     "pants": "#3b4466",
+     "shoe": "#2a2030",
+     "hat": "#c48f45"
+    },
+    "maker": {
+     "name": "Yuzhang"
+    }
+   },
+   {
+    "id": "heygen",
+    "name": "HeyGen",
+    "neighborhood": "business",
+    "role": "Makes AI videos with avatars that speak.",
+    "house": "banknote",
+    "look": {
+     "skin": "tan",
+     "hair": "#1f1822",
+     "hairStyle": "short",
+     "top": "#1f2440",
+     "outfit": "logo",
+     "trim": "#c8366e",
+     "pants": "#2c3047",
+     "shoe": "#3a2f3f",
+     "hat": "#1f2440"
+    }
+   },
+   {
+    "id": "plaud",
+    "name": "Plaud",
+    "neighborhood": "business",
+    "role": "Makes AI voice recorders and the software that writes up the notes.",
+    "house": "recorder",
+    "look": {
+     "skin": "light",
+     "hair": "#c9772f",
+     "hairStyle": "beanie",
+     "hat": "#e2643a",
+     "top": "#e88b3d",
+     "outfit": "hoodie",
+     "trim": "#fff2d6",
+     "pants": "#4a3a2a",
+     "shoe": "#3a2f3f"
+    }
+   }
+  ]
+ }
+}
