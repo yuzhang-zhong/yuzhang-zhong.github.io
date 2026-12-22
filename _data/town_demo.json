@@ -1,6 +1,6 @@
 {
  "town": "cfa16cc",
- "version": "ac78a9381b",
+ "version": "442bc28309",
  "origin": "https://opensource-inthistown.com",
  "icon": "/assets/town-demo/house.svg",
  "links": [
@@ -206,18 +206,19 @@
     "role": "The town's film crew. Turns a script into a Roblox-style video on your own computer, for free.",
     "house": "studio",
     "look": {
-     "skin": "light",
-     "hair": "#2a2030",
-     "hairStyle": "beanie",
-     "hat": "#c8463c",
-     "top": "#2a2a3a",
-     "outfit": "hoodie",
-     "trim": "#f1c66a",
      "pants": "#2c3047",
-     "shoe": "#f7f1e6"
+     "shoe": "#f7f1e6",
+     "trim": "#f1c66a",
+     "hat": "#2a2a3a",
+     "skin": "light",
+     "hairStyle": "short",
+     "outfit": "collar",
+     "hair": "#2a2030",
+     "top": "#2a2a3a"
     },
+    "keys": "maker",
     "maker": {
-     "name": "Yuzhang"
+     "name": "yuzhang-zhong"
     }
    },
    {

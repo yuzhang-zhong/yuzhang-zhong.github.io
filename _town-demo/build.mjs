@@ -1,7 +1,7 @@
 // Makes the town demo from the town itself, so the two never drift apart.
 //
 //   cd _town-demo && npm install
-//   npm run build -- <folder with a checkout of the town>
+//   npm run build -- <folder with a checkout of the town> [saved copy of the town's /api/town answer, where this computer cannot reach it]
 //
 // The town's own code draws the town, its brand file sets fonts and colors, and its list says who lives there. After the town changes, run this again and commit
 // what it wrote: assets/town-demo/ and _data/town_demo.json. Neither is edited by hand. What visitors can do in the demo is in demo.js and demo.css, the words
@@ -21,6 +21,12 @@ const { withNewcomers, isFilmedOnly, pageOf, isClaimed } = await import(pathToFi
 const { factsFrom } = await import(pathToFileURL(join(town, "site/core/project.js")));
 const { NEIGHBORHOODS } = await import(pathToFileURL(join(town, "site/core/neighborhoods.js")));
 
+/* Who lives there: the first residents, and everyone who moved in since, as the town tells any visitor */
+const { origin } = json(town, "sites/global.json"), content = json(town, "content/town.json"), founders = json(town, "content/residents.json");
+const { residents: moved } = process.argv[3] ? json(resolve(process.argv[3])) : await fetch(`${origin}/api/town`).then((response) => response.json());
+const keep = ({ id, name, project, neighborhood, role, house, look, keys, maker, episode }) => ({ id, name, project, neighborhood, role, house, look, keys, maker: maker && { name: maker.name }, episode: episode?.video && { title: episode.title, status: episode.status, duration: episode.duration, poster: episode.poster, video: episode.video } });
+const everyone = withNewcomers(founders, moved), latest = everyone.find((resident) => resident.id === content.latest_episode).episode;
+
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, "fonts"), { recursive: true });
 
 /* Code */
@@ -34,11 +40,7 @@ const style = `${read(town, "site/brand.css")}\n${read(here, "demo.css")}`.repla
 writeFileSync(join(out, "demo.css"), `${style}\n`);
 for (const license of ["atkinson-mono-OFL.txt", "atkinson-next-OFL.txt", "source-serif-OFL.txt"]) copyFileSync(join(town, "site/static/fonts", license), join(out, "fonts", license));
 
-/* Who lives there: the first residents, and everyone who moved in since, as the town tells any visitor */
-const { origin } = json(town, "sites/global.json"), content = json(town, "content/town.json"), founders = json(town, "content/residents.json");
-const moved = await fetch(`${origin}/api/town`).then((response) => response.json()).then((answer) => answer.residents).catch(() => { console.warn(`${origin} did not answer, so newcomers are missing from this build.`); return []; });
-const keep = ({ id, name, project, neighborhood, role, house, look, keys, maker, episode }) => ({ id, name, project, neighborhood, role, house, look, keys, maker: maker && { name: maker.name }, episode: episode?.video && { title: episode.title, status: episode.status, duration: episode.duration, poster: episode.poster, video: episode.video } });
-const everyone = withNewcomers(founders, moved), latest = everyone.find((resident) => resident.id === content.latest_episode).episode;
+/* What the page needs to know */
 const media = (from, to) => { copyFileSync(join(town, "content/media", from), join(out, to)); return `${PUBLIC}/${to}`; };
 const pictures = { cat: media(content.cat, "cat.png"), poster: media(latest.poster, "now-showing.jpg"), icon: media("/assets/house.svg", "house.svg") };
 const map = { origin, ...pictures, latest: { title: latest.title, status: latest.status, duration: latest.duration, poster: latest.poster, video: latest.video }, example: factsFrom(json(here, "example.json")), residents: everyone.map(keep) };
