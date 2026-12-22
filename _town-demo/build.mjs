@@ -42,7 +42,7 @@ for (const license of ["atkinson-mono-OFL.txt", "atkinson-next-OFL.txt", "source
 
 /* What the page needs to know */
 const media = (from, to) => { copyFileSync(join(town, "content/media", from), join(out, to)); return `${PUBLIC}/${to}`; };
-const pictures = { cat: media(content.cat, "cat.png"), poster: media(latest.poster, "now-showing.jpg"), icon: media("/assets/house.svg", "house.svg") };
+const pictures = { ...(content.cat && { cat: media(content.cat, "cat.png") }), poster: media(latest.poster, "now-showing.jpg"), icon: media("/assets/house.svg", "house.svg") };
 const map = { origin, ...pictures, latest: { title: latest.title, status: latest.status, duration: latest.duration, poster: latest.poster, video: latest.video }, example: factsFrom(json(here, "example.json")), residents: everyone.map(keep) };
 // for readers without scripts, such as search engines: the same neighbors as plain links
 const links = everyone.filter((resident) => !isFilmedOnly(resident)).map((resident) => ({ name: resident.name, role: resident.role, street: NEIGHBORHOODS[resident.neighborhood].name, url: origin + pageOf(resident), claimed: isClaimed(resident) }));

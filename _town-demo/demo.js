@@ -146,7 +146,7 @@ function promptFor(near) {
 const targetAt = (event) => {
   const [wx, wy] = scene.toWorld(event), tx = Math.floor(wx / T), ty = Math.floor(wy / T), within = (x, y, w, high) => tx >= x && tx < x + w && ty >= y && ty < y + high;
   const touches = (who) => { const [x, y] = position(who); return Math.abs(wx - x - 8) < 11 && wy > y - PERSON.above && wy < y + 18; };
-  if (touches(life.cat)) return () => life.walkToPerson(life.cat, pet);
+  if (life.cat && touches(life.cat)) return () => life.walkToPerson(life.cat, pet);
   const person = life.people.find(touches); if (person) return () => life.walkToPerson(person, talk);
   const lot = life.insideHouse(tx, ty); if (lot) return () => { life.walkToDoor(lot.resident); choose(lot.resident); };
   if (within(map.hall.x, map.hall.y - 1, 5, 6)) return () => { life.walkToDoor("hall"); tell(PLACES.hall); };
