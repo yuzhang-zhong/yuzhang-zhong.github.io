@@ -93,6 +93,7 @@ const SAY = {
 };
 async function tryOn(text) {
   const asked = parseProject(text); problem.textContent = "";
+  problem.classList.remove("is-news");
   const refuse = (why) => { problem.textContent = SAY[why]; form.elements.project.focus(); };
   if (!asked) return refuse(text.trim() ? "unreadable" : "empty");
   if (asked.kind !== "github") return refuse("elsewhere");
@@ -101,7 +102,7 @@ async function tryOn(text) {
   if (answer.reason === "missing") return refuse("missing");
   const known = answer instanceof Error ? (projectKey(asked.url) === projectKey(example.url) ? example : null) : answer, project = known ?? asked;
   const home = neighbors.find((resident) => resident.project && projectKey(resident.project) === projectKey(project.url));
-  if (home) { problem.textContent = `${home.name} already has a house here.`; return choose(home.id); }
+  if (home) { problem.classList.add("is-news"); problem.textContent = `${home.name} already has a house here.`; return choose(home.id); }
   me = { ...draftResident(project), neighborhood: neighborhoodFor(project), id: "you" };
   clear(); settle(); walked = false; introduce(project, Boolean(known));
   const { step } = life.homes.you; scene.lookAt({ x: step.x + 0.5, y: step.y + 5 }); // with the street and the neighbors in view, until the visitor moves
