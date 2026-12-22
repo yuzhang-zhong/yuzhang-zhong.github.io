@@ -76,8 +76,8 @@
 #town-demo .td-list { margin-top: 8px; }
 }
 @media (max-width: 560px) {
-#town-demo .td-head { flex-wrap: wrap; } #town-demo .td-head img { width: 36px; height: 36px; } #town-demo .td-head p { font-size: 18px; } #town-demo .td-head .td-btn { width: 100%; margin: 4px 0 0; }
-#town-demo .td-field { flex-direction: column; }
+#town-demo .td-head { flex-wrap: wrap; gap: 8px; } #town-demo .td-head img { width: 32px; height: 32px; } #town-demo .td-head p { font-size: 16px; } #town-demo .td-head .td-btn { width: 100%; }
+#town-demo .td-field input { padding: 0 10px; } #town-demo .td-field .td-btn { padding: 0 14px; } #town-demo .td-problem { min-height: 12px; }
 #town-demo .td-result { grid-template-columns: minmax(0, 1fr); } #town-demo .td-result canvas { max-width: 260px; }
 #town-demo .td-list button { grid-template-columns: 40px minmax(0, 1fr); } #town-demo .td-list em { grid-column: 2; }
 }
