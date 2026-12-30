@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Open Source in this Town, the demo"
-description: "Try your open-source project on as a house in a pixel town, walk around and meet the neighbors. A demo of opensource-inthistown.com."
+description: "See your open-source project as a house in a pixel town, walk around and meet the neighbors. A demo of opensource-inthistown.com."
 permalink: /studio/open-source-in-this-town/
 ---
 
@@ -12,42 +12,37 @@ permalink: /studio/open-source-in-this-town/
 <main id="town-demo">
   {% include studio-tabs.html current="town" %}
 
-  <div class="td-page">
-    <header class="td-head">
-      <img src="{{ demo.icon | relative_url }}" alt="" width="44" height="44">
-      <p>Open Source <span>in this Town</span></p>
-      <b class="td-tag">Demo</b>
-      <a class="td-btn td-btn--quiet" href="{{ demo.origin }}/" target="_blank" rel="noopener">Open the real town</a>
-    </header>
+  <header class="td-head">
+    <img src="{{ demo.icon | relative_url }}" alt="" width="40" height="40">
+    <p>Open Source in this Town <b class="td-tag">Demo</b></p>
+    <a class="td-btn" href="{{ demo.origin }}/" target="_blank" rel="noopener">Open the real town</a>
+  </header>
 
-    <section class="td-intro" aria-live="polite">
-      <form data-demo="form" novalidate>
-        <h1>See your project as a house in town.</h1>
-        <p>In the real town, every house is an open-source project. Here you can try yours on, walk around and meet the neighbors. This demo saves nothing.</p>
-        <label for="td-project">Your project on GitHub</label>
-        <div class="td-field">
-          <input id="td-project" name="project" type="text" placeholder="github.com/you/your-project" autocomplete="off" autocapitalize="none" spellcheck="false">
-          <button class="td-btn" type="submit">Try it on</button>
-        </div>
-        <p class="td-problem" data-demo="problem" role="alert"></p>
-        <p class="td-small">No project at hand? <button class="td-link" type="button" data-demo="example">Borrow {{ demo.map.example.name }}</button></p>
-      </form>
-      <div class="td-result" data-demo="result" hidden></div>
-    </section>
+  <div class="td-town">
+    <form class="td-hello" data-demo="form" novalidate>
+      <h1>See your project as a house in town.</h1>
+      <p>Every house here is an open-source project.</p>
+      <div class="td-field">
+        <input name="project" type="text" aria-label="GitHub name or project address" placeholder="GitHub name or project address" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="td-btn is-gold" type="submit">Show the house</button>
+      </div>
+      <p class="td-problem" data-demo="problem" role="status"></p>
+      <p class="td-small">Or try <button class="td-link" type="button" data-demo="example">{{ demo.map.example.name }}</button></p>
+    </form>
 
     <section class="td-map" data-demo="map" aria-label="The town">
-      <canvas data-demo="town" tabindex="0" aria-label="A pixel town with a house for every project. Walk with the arrow keys and press Space to visit or talk. The list of neighbors says the same in words."></canvas>
-      <div class="td-card" data-demo="card" role="status" hidden></div>
+      <canvas data-demo="town" tabindex="0" aria-label="The town. Walk with the arrow keys and press Space to visit or talk. The list below says who lives here."></canvas>
       <div class="td-zoom"><button type="button" data-demo="in" aria-label="Zoom in">+</button><button type="button" data-demo="out" aria-label="Zoom out">−</button></div>
-    </section>
-
-    <section class="td-list" data-demo="list" aria-label="Neighbors">
-      <h2>Who lives in town</h2>
-      <ul>
-        {% for neighbor in demo.links %}<li><a href="{{ neighbor.url }}">{{ neighbor.name }}</a>, {{ neighbor.street }}. {{ neighbor.role }}{% unless neighbor.claimed %} From a town film, its maker has not moved in.{% endunless %}</li>{% endfor %}
-      </ul>
+      <section class="td-card" data-demo="card" aria-label="What you picked" hidden></section>
     </section>
   </div>
+
+  <section class="td-list" data-demo="list" aria-label="Neighbors">
+    <h2>Who lives here</h2>
+    <ul>
+      {% for neighbor in demo.links %}<li><a href="{{ neighbor.url }}">{{ neighbor.name }}</a> {{ neighbor.role }}{% unless neighbor.claimed %} Its maker has not moved in.{% endunless %}</li>{% endfor %}
+    </ul>
+  </section>
 
   <dialog class="td-film" data-demo="film"></dialog>
   <script type="application/json" data-demo="data">{{ demo.map | jsonify | replace: "</", "<\/" }}</script>
