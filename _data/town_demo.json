@@ -1,6 +1,6 @@
 {
  "town": "dc2f354",
- "version": "94eac882f7",
+ "version": "fe58b6ae6d",
  "origin": "https://opensource-inthistown.com",
  "icon": "/assets/town-demo/icon.svg",
  "links": [
@@ -127,6 +127,11 @@
      "shoe": "#3a2f3f",
      "trim": "#f1c66a"
     },
+    "plants": [
+     "3/3/C++",
+     "3/2/C++",
+     "3/1/C++"
+    ],
     "episode": {
      "title": "In this town, thinking is illegal",
      "status": "out",
@@ -156,6 +161,11 @@
      "shoe": "#ffffff",
      "hat": "#ef6f9c"
     },
+    "plants": [
+     "4/3/Python",
+     "4/2/Python",
+     "4/2/Python"
+    ],
     "episode": {
      "title": "Every TV in town grew eyes",
      "status": "preview",
@@ -184,6 +194,11 @@
      "shoe": "#3a2f3f",
      "hat": "#f3ead8"
     },
+    "plants": [
+     "4/3/TypeScript",
+     "4/2/TypeScript",
+     "4/2/TypeScript"
+    ],
     "episode": {
      "title": "Everyone's computer went to the party. Except mine",
      "status": "out",
@@ -215,7 +230,12 @@
     "maker": {
      "name": "yuzhang-zhong"
     },
-    "founder": true
+    "founder": true,
+    "plants": [
+     "2/2/Docs",
+     "2/2/Docs",
+     "2/2/Docs"
+    ]
    },
    {
     "id": "roblox-style-video",
@@ -239,7 +259,12 @@
     "maker": {
      "name": "yuzhang-zhong"
     },
-    "founder": true
+    "founder": true,
+    "plants": [
+     "2/3/JavaScript",
+     "2/2/Docs",
+     "2/2/JavaScript"
+    ]
    },
    {
     "id": "readme-geo-editor",
@@ -265,7 +290,12 @@
     "maker": {
      "name": "yuzhang-zhong"
     },
-    "founder": true
+    "founder": true,
+    "plants": [
+     "0/2/Docs",
+     "0/2/Docs",
+     "0/2/Docs"
+    ]
    },
    {
     "id": "relay",
@@ -293,7 +323,12 @@
     "maker": {
      "name": "yuzhang-zhong"
     },
-    "founder": true
+    "founder": true,
+    "plants": [
+     "3/2/Docs",
+     "3/2/Docs",
+     "3/2/Docs"
+    ]
    },
    {
     "id": "minecraft-style-video",
@@ -321,7 +356,12 @@
     "maker": {
      "name": "yuzhang-zhong"
     },
-    "founder": true
+    "founder": true,
+    "plants": [
+     "1/2/Docs",
+     "1/2/Docs",
+     "1/2/JavaScript"
+    ]
    },
    {
     "id": "lego-style-video",
@@ -349,7 +389,12 @@
     "maker": {
      "name": "yuzhang-zhong"
     },
-    "founder": true
+    "founder": true,
+    "plants": [
+     "5/2/Docs",
+     "5/2/Docs",
+     "5/2/JavaScript"
+    ]
    },
    {
     "id": "howtogetalong",
@@ -376,7 +421,12 @@
     },
     "maker": {
      "name": "yuzhang-zhong"
-    }
+    },
+    "plants": [
+     "0/2/Docs",
+     "0/2/Docs",
+     "0/2/HTML"
+    ]
    },
    {
     "id": "chiangyuhsin-github-io",
@@ -419,7 +469,12 @@
     "maker": {
      "name": "ChiangYuhsin"
     },
-    "first": 1
+    "first": 1,
+    "plants": [
+     "1/2/HTML",
+     "1/2/HTML",
+     "1/0/HTML"
+    ]
    },
    {
     "id": "agentbar",
@@ -461,7 +516,8 @@
     "maker": {
      "name": "tangziyi1226-lab"
     },
-    "first": 2
+    "first": 2,
+    "plants": []
    },
    {
     "id": "yuzhang-zhong-github-io",
@@ -508,7 +564,12 @@
     },
     "maker": {
      "name": "yuzhang-zhong"
-    }
+    },
+    "plants": [
+     "4/2/HTML",
+     "4/2/HTML",
+     "4/2/HTML"
+    ]
    }
   ]
  }

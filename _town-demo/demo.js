@@ -51,6 +51,7 @@ function settle() {
   if (life) life.settle({ ...now, arrives: Boolean(me) }); else life = createLife({ ...now, onEnter: enter, kept: (person) => fireworks.guest() === person });
   for (const game of [ball, fountain]) game.settle(map, life); fireworks.settle(life);
   scene.setTown(map, life, residents(), undefined, { keep: true, land: Boolean(me) }); scene.resize();
+  scene.put(map.spots.filter(({ kind }) => kind === "patch").flatMap(({ resident, x, y }) => (find(resident).plants ?? []).map((v, i) => ({ key: `${resident} ${i}`, kind: "crop", v, tx: x + i, ty: y, oy: 1, lies: false }))));
 }
 
 /* The card: beside the map's right edge where there is room, along its lower edge where there is none. The view of the town makes way for it. */
@@ -91,7 +92,7 @@ film.addEventListener("click", (event) => { if (event.target === film) film.clos
 
 /* The list under the map says the same, for everyone who would rather read than walk. */
 function writeList() {
-  const bring = (id) => { choose(id); if (canvas.getBoundingClientRect().top < 0) canvas.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); };
+  const bring = (id) => { choose(id); const { top, bottom } = canvas.getBoundingClientRect(); if (top < 70 || bottom > innerHeight) $("map").scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); };
   const row = (one) => h("li", {}, h("button", { type: "button", value: one.id, "aria-pressed": "false", onclick: () => bring(one.id) }, face(one.look), h("span", {}, h("b", {}, one.name), h("small", {}, one.role))));
   const group = (title, people) => people.length > 0 && [h("h2", {}, title), h("ul", {}, people.map(row))];
   list.replaceChildren(...[group("Who lives here", neighbors.filter(isClaimed)), group("Waiting for their makers", neighbors.filter((one) => !isClaimed(one)))].flat().filter(Boolean));

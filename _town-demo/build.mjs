@@ -1,7 +1,7 @@
 // Makes the town demo from the town itself, so the two never drift apart.
 //
 //   cd _town-demo && npm install
-//   npm run build -- <folder with a checkout of the town> [saved copy of the town's /api/town answer, where this computer cannot reach it]
+//   npm run build -- <folder with a checkout of the town> [saved answers of the town, where this computer cannot reach it: /api/town, with /api/play in it as "play"]
 //
 // The town's own code draws the town, its brand file sets fonts and colors, and its list says who lives there. After the town changes, run this again and commit
 // what it wrote: assets/town-demo/ and _data/town_demo.json. Neither is edited by hand. What visitors can do in the demo is in demo.js and demo.css, the words
@@ -18,14 +18,18 @@ const here = dirname(fileURLToPath(import.meta.url)), town = resolve(process.arg
 if (!existsSync(join(town, "site/town/scene.js"))) { console.error(`No town in ${town}. Give the folder of its checkout.`); process.exit(1); }
 const read = (...parts) => readFileSync(join(...parts), "utf8"), json = (...parts) => JSON.parse(read(...parts));
 const { withNewcomers, pageOf, isClaimed } = await import(pathToFileURL(join(town, "site/core/resident.js")));
+const { kinOf, standing } = await import(pathToFileURL(join(town, "site/core/garden.js")));
 const { factsFrom } = await import(pathToFileURL(join(town, "site/core/project.js")));
 
 /* Who lives there: the first residents, and everyone who moved in since, as the town tells any visitor */
 const { origin } = json(town, "sites/global.json"), content = json(town, "content/town.json"), founders = json(town, "content/residents.json");
-const { residents: moved } = process.argv[3] ? json(resolve(process.argv[3])) : await fetch(`${origin}/api/town`).then((response) => response.json());
+const ask = (path) => fetch(origin + path).then((response) => response.json());
+const { residents: moved, facts, play } = process.argv[3] ? json(resolve(process.argv[3])) : { ...(await ask("/api/town")), play: await ask("/api/play") };
 // Whoever says it in Chinese and then in English is quoted in English, like the rest of this site.
 const english = (role) => role.replace(/^.*[\p{Script=Han}。，、！？]\s*(?=\p{Script=Latin})/u, "");
-const keep = ({ id, name, project, neighborhood, street, lot, role, house, look, maker, founder, first, episode }) => ({ id, name, project, neighborhood, street, lot, role: english(role), house, look, maker: maker && { name: maker.name }, founder, first, episode: episode?.video && { title: episode.title, status: episode.status, duration: episode.duration, poster: episode.poster, video: episode.video } });
+// What stands on the plot beside a house on the day of this build, as the town draws it: kind, stage and language.
+const grown = (id) => standing({ days: play[id]?.days, release: facts[id]?.release, language: facts[id]?.language }, id).map(({ stage, language }) => `${kinOf(id)}/${stage}/${language ?? ""}`);
+const keep = ({ id, name, project, neighborhood, street, lot, role, house, look, maker, founder, first, episode }) => ({ id, name, project, neighborhood, street, lot, role: english(role), house, look, maker: maker && { name: maker.name }, founder, first, plants: grown(id), episode: episode?.video && { title: episode.title, status: episode.status, duration: episode.duration, poster: episode.poster, video: episode.video } });
 const everyone = withNewcomers(founders, moved), latest = everyone.find((resident) => resident.id === content.latest_episode).episode;
 
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, "fonts"), { recursive: true });
