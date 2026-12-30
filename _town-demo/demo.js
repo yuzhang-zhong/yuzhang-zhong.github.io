@@ -105,6 +105,7 @@ async function look(text) {
   const refuse = (why) => { problem.textContent = why; field.focus({ preventScroll: true }); };
   if (!project && !owner) return refuse("Not a GitHub name or a project's address. Try github.com/you/your-project.");
   if (project && project.kind !== "github") return refuse("Only projects on GitHub for now.");
+  if (project && atHome(project.url)) return;
   problem.textContent = "Asking GitHub…"; const { found, problem: silent } = await askGitHub(project ? `/repos/${project.repo}` : `/users/${owner}/repos?type=owner&sort=pushed&per_page=100`); if (mine !== turn) return; problem.textContent = "";
   if (project) {
     if (silent === "missing") return refuse("GitHub cannot find that project. Check the spelling, and that it is public.");
@@ -115,8 +116,10 @@ async function look(text) {
   if (!own.length) return refuse(`GitHub shows no active public project of ${owner}'s own. Paste an address instead.`);
   show(null, { x: life.player.x, y: life.player.y }, h("h2", { tabindex: -1 }, "Which one?"), h("ul", { class: "td-own" }, own.map((one) => h("li", {}, h("button", { type: "button", onclick: () => build(one) }, h("b", {}, one.name), one.description && h("small", {}, one.description)))))); arrive();
 }
+// A project that lives here already has a house. GitHub may also answer with a new name for a moved one, so this is asked twice.
+const atHome = (url) => { const home = neighbors.find((one) => projectKey(one.project) === projectKey(url)); if (home) { choose(home.id); arrive(); } return Boolean(home); };
 function build(facts, project = facts) {
-  const home = neighbors.find((one) => projectKey(one.project) === projectKey((facts ?? project).url)); if (home) { choose(home.id); return arrive(); }
+  if (facts && atHome(facts.url)) return;
   known = facts; me = { ...draftResident(facts ?? project), neighborhood: neighborhoodFor(facts ?? project), id: "you" }; walked = true; settle(); introduce(); arrive();
   const [first, second] = life.people.filter((w) => isClaimed(w.resident) && near(w) < 30).sort((a, b) => near(a) - near(b));
   if (first) scene.say(first, `Welcome, ${me.name}!`, 1); if (second) scene.say(second, "Nice house.", 2.6);

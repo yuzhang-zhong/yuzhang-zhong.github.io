@@ -30,9 +30,9 @@ const everyone = withNewcomers(founders, moved), latest = everyone.find((residen
 
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, "fonts"), { recursive: true });
 
-/* Code. The page is in English, so the town's tables of Chinese words stay out of it. */
+/* Code. The page is in English, so the town's tables of Chinese words stay out of it: every line is said as it is. */
 const WORDS = join(town, "site/words/");
-const bundle = await rollup({ input: join(here, "demo.js"), plugins: [{ name: "town", resolveId: (id) => (id.startsWith("@site/") ? join(town, "site", id.slice(6)) : null), load: (id) => (id.startsWith(WORDS) ? "export const ZH = {}, TOLD = {};" : null) }] });
+const bundle = await rollup({ input: join(here, "demo.js"), plugins: [{ name: "town", resolveId: (id) => (id.startsWith("@site/") ? join(town, "site", id.slice(6)) : null), load: (id) => (id.startsWith(WORDS) ? "export const ZH = new Proxy({}, { get: (_, line) => line }), TOLD = {};" : null) }] });
 const { output: [{ code }] } = await bundle.generate({ format: "es" });
 const script = (await minify(code, { module: true, ecma: 2022, format: { comments: false } })).code;
 writeFileSync(join(out, "demo.js"), script);
