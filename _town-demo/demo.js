@@ -1,187 +1,199 @@
 // The demo of Open Source in this Town on /studio/open-source-in-this-town/.
-// Everything that decides what the town looks like and who lives in it comes from the town itself (@site/...). This file only says what a visitor can do here:
-// try a project on, look around and meet the neighbors. Keeping a house, posting and leaving notes belong to the real town, so those lead there.
-import { neighborhoodFor, NEIGHBORHOODS } from "@site/core/neighborhoods.js";
-import { parseProject, projectKey } from "@site/core/project.js";
-import { draftResident, isClaimed, isFilmedOnly, pageOf, standing } from "@site/core/resident.js";
+// What the town looks like, who lives in it and how people move comes from the town itself (@site/...). This file only says what a visitor can do here:
+// see the house of a project, look around, meet the neighbors and play a little. Keeping a house, writing and signing in belong to the real town, so those lead there.
+import { pageOf as placeOf } from "@site/core/buildings.js";
+import { neighborhoodFor } from "@site/core/neighborhoods.js";
+import { factsFrom, parseOwner, parseProject, projectKey, whose } from "@site/core/project.js";
+import { draftResident, isClaimed, pageOf, rank, standing } from "@site/core/resident.js";
+import { skyAt, skyNow } from "@site/core/sky.js";
+import { onTheSquare } from "@site/town/arrival.js";
+import { createCritters } from "@site/town/critters.js";
 import { PERSON } from "@site/town/draw/people.js";
 import { T } from "@site/town/draw/pixels.js";
-import { face, scene as portrait } from "@site/town/draw/portrait.js";
-import { ago, count, createGitHub } from "@site/town/github.js";
-import { createLife, position } from "@site/town/life.js";
-import { buildMap } from "@site/town/map.js";
+import { face, scene as portrait, VIEWS } from "@site/town/draw/portrait.js";
+import { createLife, pass, position } from "@site/town/life.js";
+import { buildMap, HOUSE_H, HOUSE_W } from "@site/town/map.js";
+import { moveAround } from "@site/town/move-around.js";
+import { createBall } from "@site/town/play/ball.js";
+import { createDucks } from "@site/town/play/ducks.js";
+import { createFireworks } from "@site/town/play/fireworks.js";
+import { createFountain } from "@site/town/play/fountain.js";
+import { createMoves, JOY } from "@site/town/play/moves.js";
 import { createScene } from "@site/town/scene.js";
-import { h } from "@site/town/ui/dom.js";
+import { h, shut } from "@site/ui/dom.js";
+import { askGitHub } from "@site/ui/github.js";
 
 const root = document.querySelector("#town-demo"), $ = (name) => root.querySelector(`[data-demo="${name}"]`);
-const { origin, residents: neighbors, example, cat, poster, latest } = JSON.parse($("data").textContent);
-const canvas = $("town"), mapBox = $("map"), card = $("card"), form = $("form"), result = $("result"), list = $("list"), film = $("film"), problem = $("problem");
-const touch = matchMedia("(pointer: coarse)").matches, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const { origin, residents: neighbors, example, poster, latest } = JSON.parse($("data").textContent);
+const canvas = $("town"), card = $("card"), form = $("form"), field = form.elements.project, problem = $("problem"), list = $("list"), film = $("film");
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = () => canvas.clientWidth < 700; // the same question as in demo.css: there the card lies along the lower edge
 const outside = (path, text, props) => h("a", { href: origin + path, target: "_blank", rel: "noopener", ...props }, text);
+const button = (text, onclick) => h("button", { type: "button", class: "td-link", onclick }, text);
 
-const memory = new Map(), storage = { getItem: (key) => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, value) }; // the demo keeps nothing after the page closes
-const github = createGitHub(storage), scene = createScene(canvas, { cat, poster });
-let me = null, map, life, facts = new Map(), chosen = null, marker = null, walked = false, talking = 0;
+/* The town, drawn like the real one, by the clock of whoever looks. ?hour=12 shows it at that hour. */
+const hour = Number.parseFloat(new URLSearchParams(location.search).get("hour")), critters = createCritters();
+const scene = createScene(canvas, { poster, critters, sky: hour >= 0 && hour < 24 ? () => skyAt("", hour, [0.25, 0]) : skyNow });
+const feel = (name, x, y) => { scene.burst(name, x, y); if (name === "splash") scene.jolt(); }, near = (w) => Math.hypot(w.x - life.player.x, w.y - life.player.y);
+const cheer = (reach) => { scene.jolt(); for (const w of life.people) if (near(w) < reach) { w.waving = 1.4; moves.play(w, 1, JOY); } };
+const moves = createMoves({ calm }), play = moves.play, ducks = createDucks({ feel, calm }), fountain = createFountain({ feel, play, calm });
+const ball = createBall({ play, feel, shake: (x, y) => scene.shake(x, y), onGoal: () => cheer(24) });
+const fireworks = createFireworks({ feel, calm, top: () => scene.view().y * T, burst: () => cheer(24) });
+const games = [moves, ball, fireworks, fountain, ducks];
 
-/* The town: the same residents, map, people and drawing as the real one, plus the visitor's project once it is tried on. */
-const residents = () => (me ? [...neighbors, me] : neighbors);
-const find = (id) => residents().find((resident) => resident.id === id);
-const factOf = (resident) => facts.get(parseProject(resident.project)?.repo.toLowerCase());
-const newsOf = (resident) => { const fact = factOf(resident); return !isClaimed(resident) ? "The town drew this house for a film. Nobody has moved in yet." : fact ? `Last push was ${ago(fact.pushed)}.` : resident.role.split(/(?<=\.)\s/)[0]; };
+const chance = Math.random(); // where on the square somebody arrives
+const WORKS = new Set(["fountain", "fire", "screen", "board", "seat", "lamp", "mailbox", "plot"]); // what can be used here. The rest of the things only stand there
+let me = null, map, life, chosen = null, marker = null, walked = false, talking = 0;
+const residents = () => (me ? [...neighbors, me] : neighbors), find = (id) => residents().find((resident) => resident.id === id);
+
 function settle() {
-  map = buildMap(residents(), { tall: true });
-  life = createLife({ map, residents: residents(), me, newsOf, converse: scene.converse, onEnter: (id) => (id === "hall" ? tell(PLACES.hall) : choose(id)) });
-  scene.resize(); scene.setTown(map, life, residents());
+  map = buildMap(residents()); for (const spot of map.spots) if (!WORKS.has(spot.kind)) spot.act = null;
+  const now = { map, residents: residents(), me, start: onTheSquare(map, chance), calm: calm() };
+  if (life) life.settle({ ...now, arrives: Boolean(me) }); else life = createLife({ ...now, onEnter: enter, kept: (person) => fireworks.guest() === person });
+  for (const game of [ball, fountain]) game.settle(map, life); fireworks.settle(life);
+  scene.setTown(map, life, residents(), undefined, { keep: true, land: Boolean(me) }); scene.resize();
+  scene.put(map.spots.filter(({ kind }) => kind === "patch").flatMap(({ resident, x, y }) => (find(resident).plants ?? []).map((v, i) => ({ key: `${resident} ${i}`, kind: "crop", v, tx: x + i, ty: y, oy: 1, lies: false }))));
 }
 
-/* The card on the map: who lives in a house, or what a place is for in the real town. */
-const PLACES = {
-  hall: { at: () => ({ x: map.hall.x + 2.5, y: map.hall.y }), title: "Town hall", text: "Projects sign in with GitHub and get their keys here, in the real town.", go: ["/", "Move in for real"] },
-  board: { title: "Town feed", text: "What the projects really shipped, and the stories the town makes up about them.", go: ["/", "Open the real town"] },
-  screen: { title: "Now showing", text: `${latest.title}.`, film: latest },
-  set: { title: "The film set", text: "Some neighbors have their own short film. Pick one from the list to watch it.", go: ["/about/", "About the films"] },
-  mailbox: { title: "Mailbox", text: "In the real town, a project that lives there can leave this neighbor a note.", go: ["/", "Open the real town"] },
-};
-let anchor = null;
-function showCard(at, title, ...content) {
-  anchor = at; card.replaceChildren(h("button", { type: "button", class: "td-x", "aria-label": "Close", onclick: () => clear(true) }, "×"), h("h3", {}, title), ...content.flat().filter(Boolean)); card.hidden = false;
-  scene.lookAt({ x: at.x, y: at.y + (canvas.clientWidth < 560 ? 4 : 1) }); place();
+/* The card: beside the map's right edge where there is room, along its lower edge where there is none. The view of the town makes way for it. */
+function show(id, look, ...content) {
+  talking++; life.stop(); marker = null; chosen = id; mark();
+  card.replaceChildren(shut(() => { close(); canvas.focus({ preventScroll: true }); }), ...content.flat().filter(Boolean)); card.hidden = false; card.scrollTop = 0; makeRoom();
+  scene.mark({ picked: id }); scene.aim({ focus: look });
 }
-function clear(refocus) { life.stop(); marker = null; chosen = anchor = null; talking++; card.hidden = true; scene.lookAt(null); mark(); if (refocus) canvas.focus({ preventScroll: true }); }
-const filmButton = (episode) => h("button", { type: "button", class: "td-link", onclick: () => watch(episode) }, `${episode.status === "preview" ? "Watch the opening" : "Watch the film"} · ${episode.duration}`);
+function close() { talking++; if (card.hidden) return; card.hidden = true; chosen = null; mark(); makeRoom(); scene.mark({ picked: null }); scene.aim(); }
+const makeRoom = () => { const [w, h] = card.hidden ? [0, 0] : [card.offsetWidth + 12, card.offsetHeight + 12]; if (narrow()) scene.setRoom(0, h); else scene.setRoom(w, 0); };
+const mark = () => { for (const one of list.querySelectorAll("button")) one.setAttribute("aria-pressed", String(one.value === chosen)); };
+const middleOf = ({ x, y, w = HOUSE_W }) => ({ x: x + w / 2, y: y + HOUSE_H / 2 });
+const about = (resident) => [h("div", { class: "td-cover" }, portrait(resident, null, VIEWS.house)), h("h2", { tabindex: -1 }, resident.name), whose(resident) && h("p", { class: "td-repo" }, whose(resident))];
+
 function choose(id) {
-  const resident = find(id), lot = life.homes[id], page = pageOf(resident), playable = resident.episode?.video;
-  if (resident === me) return clear();
-  talking++; chosen = id; mark();
-  showCard({ x: lot.x + 2.5, y: lot.y }, resident.name, h("p", { class: "td-role" }, resident.role), h("p", { class: "td-small" }, isClaimed(resident) || !page ? standing(resident) : "From a town film, not claimed yet."),
-    h("p", { class: "td-links" }, page && outside(page, "Its page in the real town"), playable && filmButton(resident.episode)));
+  const resident = find(id); if (resident === me) return introduce();
+  const { episode } = resident;
+  show(id, middleOf(life.homes[id]), about(resident), rank(resident) && h("p", { class: "td-rank" }, rank(resident)), h("p", {}, resident.role), !isClaimed(resident) && h("p", { class: "td-small" }, standing(resident)),
+    h("p", { class: "td-actions" }, outside(pageOf(resident), "Visit in the real town", { class: "td-btn" }), episode && button(episode.status === "preview" ? "Watch the opening" : "Watch its film", () => watch(episode))));
 }
-function tell(place, spot) {
-  chosen = null; mark();
-  showCard(place.at?.() ?? { x: spot.x + spot.w / 2, y: spot.y - (spot.kind === "screen" || spot.kind === "board" ? 2 : 0) }, place.title, h("p", {}, place.text),
-    h("p", { class: "td-links" }, place.go && outside(...place.go), place.film && filmButton(place.film)));
-}
-// it hangs above the house on a wide map and lies at the bottom of a narrow one
-function place() {
-  const view = scene.view(); if (!anchor || !view) return;
-  const narrow = canvas.clientWidth < 560; card.classList.toggle("is-docked", narrow); if (narrow) { card.style.transform = ""; return; }
-  const px = canvas.clientWidth / view.w, x = (anchor.x - view.x) * px, y = (anchor.y - 1.6 - view.y) * px, half = card.offsetWidth / 2, left = Math.min(Math.max(x, half + 8), canvas.clientWidth - half - 8);
-  card.style.setProperty("--tip", `${Math.round(x - left + half)}px`); card.style.transform = `translate(${Math.round(left - half)}px, ${Math.round(Math.max(y - card.offsetHeight - 10, 8))}px)`;
-}
-const mark = () => list.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.value === chosen)));
+const PLACES = {
+  hall: { title: "Town hall", text: "Sign in with GitHub and your project moves in.", go: ["/move-in/", "Move in for real"] },
+  court: { title: "Court", text: "Can't decide? Ask here, and people take sides.", go: [placeOf("court"), "Open the court"] },
+  clinic: { title: "Clinic", text: "Every README in town gets a check-up once a week.", go: [placeOf("clinic"), "Open the clinic"] },
+  board: { title: "Town feed", text: "What the projects have been up to.", go: ["/updates/", "Read the updates"] },
+};
+const tell = (id, look) => { const { title, text, go } = PLACES[id]; show(id, look, h("h2", {}, title), h("p", {}, text), h("p", { class: "td-actions" }, outside(...go, { class: "td-btn" }))); };
+// through a door, or by a press on the house
+function enter(id) { if (id === "hall") return tell(id, middleOf(map.hall)); const place = map.publics.find((one) => one.id === id); return place ? tell(id, middleOf(place)) : choose(id); }
 
 function watch(episode) {
-  const video = h("video", { src: origin + episode.video, poster: origin + episode.poster, controls: true, autoplay: true, playsinline: true });
-  video.onerror = () => film.querySelector("p").replaceChildren("The film did not load here. ", outside(episode.video, "Open it in the real town"));
-  film.replaceChildren(h("form", { method: "dialog" }, h("h3", {}, episode.title), h("button", { class: "td-x", "aria-label": "Close" }, "×")), video, h("p", { class: "td-small", role: "status" }));
-  film.showModal();
+  const video = h("video", { src: origin + episode.video, poster: origin + episode.poster, controls: true, autoplay: true, playsinline: true }), note = h("p", { class: "td-small", role: "status" });
+  video.onerror = () => note.replaceChildren("The film did not load. ", outside(episode.video, "Open it in the real town"));
+  film.replaceChildren(h("form", { method: "dialog" }, h("h2", {}, episode.title), shut(() => film.close())), video, note); film.showModal();
 }
 film.addEventListener("close", () => film.replaceChildren());
 film.addEventListener("click", (event) => { if (event.target === film) film.close(); });
 
-/* The list says the same as the map, for everyone who would rather read than walk. */
+/* The list under the map says the same, for everyone who would rather read than walk. */
 function writeList() {
-  const row = (resident) => h("li", {}, h("button", { type: "button", value: resident.id, "aria-pressed": "false", onclick: () => { choose(resident.id); mapBox.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }); } }, face(resident.look), h("span", {}, h("b", {}, resident.name), h("small", {}, resident.role)), h("em", {}, NEIGHBORHOODS[resident.neighborhood].name)));
-  const group = (title, note, people) => people.length > 0 && [h("h3", {}, title, note && h("small", {}, note)), h("ul", {}, people.map(row))];
-  list.replaceChildren(...[group("Projects that live here", "", neighbors.filter(isClaimed)), group("Houses from the town's films", "The town drew these for its short films. Their makers have not moved in and had no part in them.", neighbors.filter((resident) => !isClaimed(resident)))].flat().filter(Boolean));
+  const bring = (id) => { choose(id); const { top, bottom } = canvas.getBoundingClientRect(); if (top < 70 || bottom > innerHeight) $("map").scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); };
+  const row = (one) => h("li", {}, h("button", { type: "button", value: one.id, "aria-pressed": "false", onclick: () => bring(one.id) }, face(one.look), h("span", {}, h("b", {}, one.name), h("small", {}, one.role))));
+  const group = (title, people) => people.length > 0 && [h("h2", {}, title), h("ul", {}, people.map(row))];
+  list.replaceChildren(...[group("Who lives here", neighbors.filter(isClaimed)), group("Waiting for their makers", neighbors.filter((one) => !isClaimed(one)))].flat().filter(Boolean));
 }
 
-/* Trying a project on. The town gives a project the same house every time, so the one seen here is the one waiting in the real town. */
-const SAY = {
-  empty: "Paste the address of your project first.", unreadable: "That does not look like a project address. Try github.com/you/your-project.",
-  elsewhere: "The town can only look up projects on GitHub for now.", missing: "GitHub cannot find that project. Check the spelling, and that it is public.",
-};
-async function tryOn(text) {
-  const asked = parseProject(text); problem.textContent = "";
-  problem.classList.remove("is-news");
-  const refuse = (why) => { problem.textContent = SAY[why]; form.elements.project.focus(); };
-  if (!asked) return refuse(text.trim() ? "unreadable" : "empty");
-  if (asked.kind !== "github") return refuse("elsewhere");
-  const button = form.querySelector("[type=submit]"); button.disabled = true;
-  const answer = await github.project(asked.repo).catch((error) => error); button.disabled = false;
-  if (answer.reason === "missing") return refuse("missing");
-  const known = answer instanceof Error ? (projectKey(asked.url) === projectKey(example.url) ? example : null) : answer, project = known ?? asked;
-  const home = neighbors.find((resident) => resident.project && projectKey(resident.project) === projectKey(project.url));
-  if (home) { problem.classList.add("is-news"); problem.textContent = `${home.name} already has a house here.`; return choose(home.id); }
-  me = { ...draftResident(project), neighborhood: neighborhoodFor(project), id: "you" };
-  clear(); settle(); walked = false; introduce(project, Boolean(known));
-  const { step } = life.homes.you; scene.lookAt({ x: step.x + 0.5, y: step.y + 5 }); // with the street and the neighbors in view, until the visitor moves
-  const [first, second] = life.people.filter((person) => person.resident.neighborhood === me.neighborhood && isClaimed(person.resident));
-  scene.converse([[life.player, `Hi, I'm ${me.name}.`], first && [first, `Welcome, ${me.name}!`], second && [second, "Nice house."]].filter(Boolean), 0.8);
+/* The house of a project. The town draws the same one for a project every time, so the one seen here is the one waiting in the real town. */
+let known = null, turn = 0; // known: what GitHub said about the project, null when it said nothing
+const MANY = 12; // projects to choose from under one name
+async function look(text) {
+  const mine = ++turn, project = parseProject(text), owner = project ? null : parseOwner(text); problem.textContent = "";
+  const refuse = (why) => { problem.textContent = why; field.focus({ preventScroll: true }); };
+  if (!project && !owner) return refuse("Not a GitHub name or a project's address. Try github.com/you/your-project.");
+  if (project && project.kind !== "github") return refuse("Only projects on GitHub for now.");
+  if (project && atHome(project.url)) return;
+  problem.textContent = "Asking GitHub…"; const { found, problem: silent } = await askGitHub(project ? `/repos/${project.repo}` : `/users/${owner}/repos?type=owner&sort=pushed&per_page=100`); if (mine !== turn) return; problem.textContent = "";
+  if (project) {
+    if (silent === "missing") return refuse("GitHub cannot find that project. Check the spelling, and that it is public.");
+    return build(found ? factsFrom(found) : projectKey(project.url) === projectKey(example.url) ? example : null, project);
+  }
+  if (silent) return refuse(silent === "missing" ? `GitHub knows nobody called ${owner}. Check the spelling.` : "GitHub does not answer right now. Paste the project's address instead.");
+  const own = found.filter((repo) => !repo.fork && !repo.archived).slice(0, MANY).map(factsFrom); if (own.length === 1) return build(own[0]);
+  if (!own.length) return refuse(`GitHub shows no active public project of ${owner}'s own. Paste an address instead.`);
+  show(null, { x: life.player.x, y: life.player.y }, h("h2", { tabindex: -1 }, "Which one?"), h("ul", { class: "td-own" }, own.map((one) => h("li", {}, h("button", { type: "button", onclick: () => build(one) }, h("b", {}, one.name), one.description && h("small", {}, one.description)))))); arrive();
 }
-function introduce(project, sure) {
-  const { repo } = parseProject(me.project), copied = h("p", { class: "td-small", role: "status" });
-  const go = outside("/", "Move in for real", { class: "td-btn", onclick: () => navigator.clipboard?.writeText(me.project).then(() => { copied.textContent = "Its address is copied. Paste it in the real town."; }, () => {}) });
-  result.replaceChildren(portrait(me), h("div", {},
-    h("p", { class: "td-small" }, NEIGHBORHOODS[me.neighborhood].name), h("h2", { tabindex: -1 }, me.name), h("p", { class: "td-code" }, repo),
-    me.role && h("p", {}, me.role),
-    sure ? h("p", { class: "td-small" }, [project.stars > 0 && `${count(project.stars)} ${project.stars === 1 ? "star" : "stars"}`, project.language, project.license].filter(Boolean).join(" · ")) : h("p", { class: "td-small" }, "GitHub did not answer just now, so this house comes from the name alone."),
-    h("p", { class: "td-actions" }, go, h("button", { type: "button", class: "td-link", onclick: startOver }, "Try another")), copied,
-    h("p", { class: "td-small" }, `${sure ? "The same house is waiting in the real town." : "The house in the real town may look different."} There you prove the project is yours, change the roof or your outfit, and keep it.`)));
-  form.hidden = true; result.hidden = false; result.querySelector("h2").focus({ preventScroll: true });
+// A project that lives here already has a house. GitHub may also answer with a new name for a moved one, so this is asked twice.
+const atHome = (url) => { const home = neighbors.find((one) => projectKey(one.project) === projectKey(url)); if (home) { choose(home.id); arrive(); } return Boolean(home); };
+function build(facts, project = facts) {
+  if (facts && atHome(facts.url)) return;
+  known = facts; me = { ...draftResident(facts ?? project), neighborhood: neighborhoodFor(facts ?? project), id: "you" }; walked = true; settle(); introduce(); arrive();
+  const [first, second] = life.people.filter((w) => isClaimed(w.resident) && near(w) < 30).sort((a, b) => near(a) - near(b));
+  if (first) scene.say(first, `Welcome, ${me.name}!`, 1); if (second) scene.say(second, "Nice house.", 2.6);
 }
-function startOver() { me = null; result.hidden = true; form.hidden = false; clear(); settle(); form.reset(); if (!touch) form.elements.project.focus(); }
-form.addEventListener("submit", (event) => { event.preventDefault(); tryOn(form.elements.project.value); });
-$("example").addEventListener("click", () => { form.elements.project.value = parseProject(example.url).repo; tryOn(example.url); });
+function introduce() {
+  show(me.id, middleOf(life.homes[me.id]), about(me), me.role && h("p", {}, me.role), !known && h("p", { class: "td-small" }, "GitHub is busy, so this house goes by the name alone."),
+    h("p", { class: "td-actions" }, outside(`/move-in/?project=${encodeURIComponent(parseProject(me.project).repo)}`, "Move in for real", { class: "td-btn is-gold" })), h("p", { class: "td-small" }, "The first 100 projects get a number."));
+}
+// whoever asked sees the answer: the map comes into view on a phone, where the form stands above it
+const arrive = () => { card.querySelector("h2").focus({ preventScroll: true }); $("map").scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" }); };
+form.addEventListener("submit", (event) => { event.preventDefault(); look(field.value); });
+$("example").addEventListener("click", () => { field.value = parseProject(example.url).repo; look(field.value); });
 
 /* Walking, talking and using things */
-const pet = () => { scene.heart(life.cat); scene.say(life.cat, "Purrrr."); };
-const talk = (person) => { const turn = ++talking; life.lookAt(person, life.player); if (person.mood === "home") person.wait = 5; scene.say(person, newsOf(person.resident), 0, 3.4); setTimeout(() => turn === talking && choose(person.resident.id), 1500); };
-const useSpot = (spot) => {
-  if (spot.kind === "bench") life.player.sitting = !life.player.sitting;
-  else if (spot.kind === "sign") { const area = NEIGHBORHOODS[spot.area]; tell({ title: area.name, text: area.about }, spot); }
-  else if (spot.kind === "plot") { if (me) return tell({ title: "Free lot", text: "This one is waiting for the next project." }, spot); clear(); form.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); form.elements.project.focus({ preventScroll: true }); }
-  else if (PLACES[spot.kind]) tell(PLACES[spot.kind], spot);
-};
-const use = (near) => ({ door: () => (near.id === "hall" ? tell(PLACES.hall) : choose(near.id)), spot: () => useSpot(near.spot), person: () => talk(near.person), cat: pet })[near.type]();
-function promptFor(near) {
-  if (anchor) return null;
-  if (!walked && (touch || !near)) return { key: touch ? "Tap" : "Arrow keys", act: touch ? "to walk or visit" : "or click to walk", x: (life.player.x + 0.5) * T, y: (life.player.y + 3.2) * T };
-  if (!near || touch) return null;
-  const at = (x, y, act) => ({ key: "Space", act, x: x * T, y: y * T, who: near.person });
-  if (near.type === "door") return near.id === me?.id ? null : at(life.player.x + 0.5, life.player.y - 1.6, near.id === "hall" ? "Look in" : "Visit");
-  if (near.type === "spot") return at(near.spot.x + near.spot.w / 2, near.spot.y - (["screen", "board"].includes(near.spot.kind) ? 2.2 : 0.8), near.spot.act);
-  const [x, y] = position(near.cat ?? near.person); return at(x / T + 0.5, y / T - (near.cat ? 0.4 : 1.7), near.cat ? "Pet Banban" : "Talk");
+const talk = (person) => { const mine = ++talking; life.lookAt(person, life.player); person.wait = 5; scene.say(person, isClaimed(person.resident) ? person.resident.role.split(/(?<=\.)\s/)[0] : standing(person.resident), 0, 3.4); setTimeout(() => mine === talking && choose(person.resident.id), 1500); };
+const useSpot = (spot) => ({
+  fountain() { const [x, y] = position(life.player); if (fountain.toss(x + 8, y)) life.player.waving = 0.6; }, fire() { if (fireworks.start(spot.x, spot.y)) life.player.waving = 1.2; }, screen: () => watch(latest), board: () => tell("board", { x: spot.x + 1.5, y: spot.y }),
+  seat() { if (life.player.seat) life.rise(); else life.sit(spot); }, lamp() { spot.power.off = !spot.power.off; }, mailbox: () => choose(spot.resident), plot() { close(); field.focus(); },
+})[spot.kind]();
+const use = (one) => ({ door: () => enter(one.id), spot: () => useSpot(one.spot), person: () => talk(one.person) })[one.type]();
+const usable = () => { const one = life.nearby(); return one && one.type === "door" && one.id === chosen ? null : one; };
+let touch = matchMedia("(pointer: coarse)").matches; addEventListener("pointerdown", (event) => { touch = event.pointerType === "touch"; }, true);
+function prompt() {
+  const [x, y] = position(life.player), under = { x: x + T / 2, y: y + 1.4 * T }, one = usable(); if (!walked && !one) return { key: "Press", act: "the ground to walk", ...under };
+  if (!one || touch || !card.hidden || fountain.busy() || ball.playing()) return null;
+  return { key: "Space", act: one.type === "person" ? "Talk" : one.type === "door" ? (find(one.id) ? "Visit" : "Go in") : life.player.seat ? "Stand up" : one.spot.act, who: one.person, ...under };
 }
-const targetAt = (event) => {
-  const [wx, wy] = scene.toWorld(event), tx = Math.floor(wx / T), ty = Math.floor(wy / T), within = (x, y, w, high) => tx >= x && tx < x + w && ty >= y && ty < y + high;
-  const touches = (who) => { const [x, y] = position(who); return Math.abs(wx - x - 8) < 11 && wy > y - PERSON.above && wy < y + 18; };
-  if (life.cat && touches(life.cat)) return () => life.walkToPerson(life.cat, pet);
-  const person = life.people.find(touches); if (person) return () => life.walkToPerson(person, talk);
-  const lot = life.insideHouse(tx, ty); if (lot) return () => { life.walkToDoor(lot.resident); choose(lot.resident); };
-  if (within(map.hall.x, map.hall.y - 1, 5, 6)) return () => { life.walkToDoor("hall"); tell(PLACES.hall); };
-  const spot = map.spots.find((s) => s.act && within(...(s.hit ?? [s.x, s.y - 1, s.w, s.h + 1]))); if (spot) return () => life.walkToSpot(spot, useSpot);
+// What lies under a press, and what it does. Houses open where they are, everything else is walked to.
+function targetAt(event) {
+  const [wx, wy] = scene.toWorld(event), tx = Math.floor(wx / T), ty = Math.floor(wy / T), within = (one, w = one.w) => tx >= one.x && tx < one.x + w && ty >= one.y - 1 && ty < one.y + HOUSE_H;
+  if (scene.near()) { const person = life.people.find((w) => { const [x, y] = position(w); return !w.off && Math.abs(wx - x - 8) < 11 && wy > y - PERSON.above && wy < y + 18; }); if (person) return () => life.walkToPerson(person, talk); }
+  const house = life.insideHouse(tx, ty)?.resident ?? (within(map.hall, HOUSE_W) ? "hall" : map.publics.find((one) => within(one))?.id); if (house) return () => enter(house);
+  const at = ({ base, x, image }) => [Math.floor((x + image.width / 2) / T), Math.round((base - 15) / T)], spotOf = (thing) => { const [x, y] = at(thing); return map.spots.find((s) => s.act && x >= s.x && x < s.x + s.w && y >= s.y && y < s.y + s.h); };
+  const thing = scene.thingAt(wx, wy, spotOf), spot = thing && spotOf(thing); if (spot) return () => (spot.kind === "plot" ? useSpot(spot) : life.walkToSpot(spot, useSpot));
+  const duck = ducks.at(map.props, wx, wy, T); if (duck) return () => life.walkTo((x, y) => Math.hypot(x - duck.tx, y - duck.ty) < 5, () => { life.lookAt(life.player, { x: duck.tx, y: duck.ty }); const [x, y] = position(life.player); if (ducks.feed(duck, x + 8, y, T)) life.player.waving = 0.8; });
   return null;
-};
-// a click and not a press, so a finger can still scroll the page across the map
-canvas.addEventListener("click", (event) => { const act = targetAt(event); clear(); life.player.sitting = false; if (act) return act(); const [x, y] = scene.toWorld(event); if (life.walkToTile(Math.floor(x / T), Math.floor(y / T))) marker = life.player.path.at(-1); });
-canvas.addEventListener("pointermove", (event) => { if (event.pointerType === "mouse" && scene.view()) canvas.style.cursor = targetAt(event) ? "pointer" : "default"; });
+}
+// The page keeps its own scrolling: the wheel zooms the map only with Ctrl held, or by a pinch, and a finger moves it sideways.
+canvas.addEventListener("wheel", (event) => { if (!event.ctrlKey && !event.metaKey) event.stopImmediatePropagation(); });
+moveAround(canvas, scene, {
+  start() { canvas.focus({ preventScroll: true }); }, hover(event) { if (scene.view()) canvas.style.cursor = targetAt(event) ? "pointer" : "grab"; },
+  click(event) { const act = targetAt(event); close(); if (act) act(); else { const [x, y] = scene.toWorld(event); life.walkToTile(Math.floor(x / T), Math.floor(y / T)); marker = life.player.path.at(-1) ?? null; } if (card.hidden) scene.follow(); },
+});
+canvas.style.touchAction = "pan-y";
+
 const KEYS = { ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right" }, held = [];
-let running = false;
-// keys walk only while the map has the focus, so the arrow keys go on scrolling the page everywhere else
+let running = false, tapped = null; // tapped: a key that was pressed and has not moved anybody yet, however short the press was
+// keys walk only while the map has the focus, so everywhere else the arrow keys go on scrolling the page
 canvas.addEventListener("keydown", (event) => {
-  running = event.shiftKey; if (event.ctrlKey || event.metaKey || event.altKey) return;
-  const dir = KEYS[event.code];
-  if (dir) { event.preventDefault(); if (anchor) clear(); else scene.lookAt(null); life.player.sitting = false; if (!held.includes(dir)) held.push(dir); }
-  else if ((event.code === "Space" || event.code === "Enter") && !event.repeat) { event.preventDefault(); const near = life.nearby(); if (life.player.sitting) life.player.sitting = false; else if (near && !anchor) use(near); }
+  running = event.shiftKey; if (event.ctrlKey || event.metaKey || event.altKey) return; const dir = KEYS[event.code];
+  if (dir) { event.preventDefault(); close(); scene.follow(); if (!held.includes(dir)) { held.push(dir); tapped = dir; } }
+  else if ((event.code === "Space" || event.code === "Enter") && !event.repeat) { event.preventDefault(); const one = usable(); if (one && card.hidden) use(one); }
   else if (event.key === "+" || event.key === "=") scene.zoomBy(1); else if (event.key === "-") scene.zoomBy(-1);
 });
 canvas.addEventListener("keyup", (event) => { running = event.shiftKey; const i = held.indexOf(KEYS[event.code]); if (i >= 0) held.splice(i, 1); });
-canvas.addEventListener("blur", () => { held.length = 0; });
-root.addEventListener("keydown", (event) => { if (event.key === "Escape" && anchor && !film.open) clear(card.contains(document.activeElement)); });
+canvas.addEventListener("blur", () => { held.length = 0; tapped = null; });
+root.addEventListener("keydown", (event) => { if (event.key !== "Escape" || film.open || card.hidden) return; const back = card.contains(document.activeElement); close(); if (back) canvas.focus({ preventScroll: true }); });
 $("in").addEventListener("click", () => scene.zoomBy(1)); $("out").addEventListener("click", () => scene.zoomBy(-1));
 
 /* The town stands still while nobody can see it. */
 let seen = true, last = performance.now();
 new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }).observe(canvas);
-new ResizeObserver(() => { scene.resize(); place(); }).observe(canvas);
+new ResizeObserver(() => { scene.resize(); makeRoom(); }).observe(canvas);
+function step(part) {
+  const { player } = life, { x, y } = player; life.update(part, held.at(-1) ?? tapped, running); if (player.t >= 1 || player.x !== x || player.y !== y) tapped = null;
+  for (const game of games) game.update(part); const { night, rain } = scene.sky();
+  if (!calm()) critters.update(part, { map, player, view: scene.view(), people: [position(player)], day: !night && rain < 0.4 });
+}
 function tick(now) {
-  requestAnimationFrame(tick);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!seen) return;
+  requestAnimationFrame(tick); const dt = Math.min(0.5, (now - last) / 1000); last = now; if (!seen) return;
   if (life.player.t < 1) walked = true;
-  life.update(dt, held.at(-1), running);
-  if (marker && !life.player.path.length && life.player.t >= 1) marker = null;
-  scene.draw(dt, { near: promptFor(life.nearby()), me, marker }); place();
+  const dark = scene.sky().lamps > 0.3; for (const spot of map.spots) if (spot.kind === "lamp") spot.act = dark ? (spot.power.off ? "Lamp on" : "Lamp off") : null;
+  pass(dt, step); if (marker && !life.player.path.length && life.player.t >= 1) marker = null;
+  scene.draw(dt, { near: prompt(), me, marker, still: calm(), loose: [...ball.loose(), ...fountain.loose()], lamps: fireworks.lamps(), aloft: fireworks.draw, over: (tools) => { ducks.draw(tools); ball.over(tools); } });
 }
 settle(); writeList(); root.classList.add("is-ready"); requestAnimationFrame(tick);
-github.all(neighbors.map((resident) => parseProject(resident.project)?.repo).filter(Boolean)).then((found) => { facts = found; }, () => {});
