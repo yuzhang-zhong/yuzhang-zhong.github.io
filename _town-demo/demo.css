@@ -54,11 +54,13 @@
 /* the homepage's floating pet would stand on the map */
 #banban-pet, .banban-toggle { display: none !important; }
 
-/* No room beside the town any more: the greeting stands above it, and what somebody picked lies along its lower edge. demo.js asks the same question of the map's width. */
-@media (max-width: 760px) {
+/* Less room, in two steps: first the greeting moves off the map and stands above it, then what somebody picked lies along the map's lower edge. demo.js asks the second question of the map's width. */
+@media (max-width: 960px) {
   #town-demo .td-hello { position: static; width: auto; margin-bottom: 12px; border: 1px solid var(--line); box-shadow: none; }
   #town-demo .td-field { grid-template-columns: minmax(0, 1fr) auto; }
   #town-demo .td-map { height: clamp(440px, calc(100vh - 220px), 620px); }
+}
+@media (max-width: 760px) {
   #town-demo .td-card { inset: auto 0 0; width: auto; max-height: 68%; padding-inline: 18px; border-radius: 12px 12px 0 0; } #town-demo .td-cover { margin-inline: -18px; }
   #town-demo .td-cover { height: 118px; overflow: hidden; } #town-demo .td-cover canvas { width: auto; height: 170px; margin: -52px auto 0; }
   #town-demo .td-map:has(.td-card:not([hidden])) .td-zoom { display: none; }

@@ -55,10 +55,12 @@
 #town-demo .td-film form { position: relative; min-height: 40px; padding: 6px 44px 8px 0; } #town-demo .td-film .shut { top: 0; right: 0; } #town-demo .td-film h2 { font-size: var(--h3); }
 #town-demo .td-film video { display: block; width: 100%; max-height: calc(100dvh - 150px); border-radius: 8px; background: #000; } #town-demo .td-film video + p:not(:empty) { margin-top: 8px; }
 #banban-pet, .banban-toggle { display: none !important; }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
 #town-demo .td-hello { position: static; width: auto; margin-bottom: 12px; border: 1px solid var(--line); box-shadow: none; }
 #town-demo .td-field { grid-template-columns: minmax(0, 1fr) auto; }
 #town-demo .td-map { height: clamp(440px, calc(100vh - 220px), 620px); }
+}
+@media (max-width: 760px) {
 #town-demo .td-card { inset: auto 0 0; width: auto; max-height: 68%; padding-inline: 18px; border-radius: 12px 12px 0 0; } #town-demo .td-cover { margin-inline: -18px; }
 #town-demo .td-cover { height: 118px; overflow: hidden; } #town-demo .td-cover canvas { width: auto; height: 170px; margin: -52px auto 0; }
 #town-demo .td-map:has(.td-card:not([hidden])) .td-zoom { display: none; }
