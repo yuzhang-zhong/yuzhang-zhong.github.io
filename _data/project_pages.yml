@@ -43,3 +43,7 @@
   sitemap: true
 - repo: passage-of-meaning
   sitemap: false
+# Not a project site: the search page of everyday-AIsafety-advisor, kept in this repository.
+# Generated there. To update it, run `python tools/publish.py <this clone>` in that repository.
+- repo: how-to-stay-safe
+  sitemap: false
